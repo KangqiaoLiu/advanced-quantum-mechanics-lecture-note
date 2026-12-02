@@ -257,21 +257,31 @@ We obtain the exact eigenvalues
  \pm\sqrt{J^2-\left(\frac{\kappa}{4}\right)^2}.}
 \label{eq:nh-complex-spectrum}
 \end{equation}
-For either eigenmode, write its complex eigenvalue as
+For each eigenmode, write its complex eigenvalue as
 \begin{equation}
-\lambda=E-\frac{\ii\Gamma}{2},\qquad
-E\equiv\operatorname{Re}\lambda,\quad
-\Gamma\equiv-2\operatorname{Im}\lambda.
+\lambda_\pm=E_\pm-\frac{\ii\Gamma_\pm}{2}.
 \end{equation}
-Here $E$ is the angular frequency of the eigenmode (its energy in
-units of $\hbar=1$), and $\Gamma$ is its intensity decay rate.
-An initial state in this eigenmode evolves with the amplitude factor
-$\exp(-\ii\lambda t)=\exp(-\ii Et)\exp(-\Gamma t/2)$.
-Its squared modulus is $\exp(-\Gamma t)$, so the amplitude
-decay rate is $\Gamma/2$ and the intensity decay rate is $\Gamma$.
-While $\kappa$ describes the photon loss rate of cavity $A$,
-$\Gamma$ describes the decay of a coupled eigenmode and is
-determined by its complex eigenvalue.
+The real quantities $E_\pm$ and $\Gamma_\pm$ are obtained directly
+from Eq.~\eqref{eq:nh-complex-spectrum}. When $0\leq\kappa\leq4J$,
+the square root is real, and
+\begin{equation}
+E_\pm=\omega_0\pm\sqrt{J^2-\frac{\kappa^2}{16}},
+\qquad \Gamma_\pm=\frac{\kappa}{2}.
+\end{equation}
+When $\kappa>4J$, the square root is imaginary, and
+\begin{equation}
+E_\pm=\omega_0,\qquad
+\Gamma_\pm=\frac{\kappa}{2}\mp2\sqrt{\frac{\kappa^2}{16}-J^2}.
+\end{equation}
+Here $E_\pm$ are the angular frequencies of the eigenmodes (their
+energies in units of $\hbar=1$), and $\Gamma_\pm$ are their
+intensity decay rates. An initial state in either eigenmode
+evolves with the amplitude factor
+$\exp(-\ii\lambda_\pm t)=\exp(-\ii E_\pm t)\exp(-\Gamma_\pm t/2)$.
+Its squared modulus is $\exp(-\Gamma_\pm t)$, so the amplitude
+decay rate is $\Gamma_\pm/2$. While $\kappa$ describes the
+photon loss rate of cavity $A$, $\Gamma_\pm$ describe the decay
+of the coupled eigenmodes.
 
 \paragraph{Construct the right eigenvectors explicitly.}
 The top component of $(H_{\mathrm{eff}}-\lambda \mathbf1)\vect v=0$
