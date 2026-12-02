@@ -257,11 +257,21 @@ We obtain the exact eigenvalues
  \pm\sqrt{J^2-\left(\frac{\kappa}{4}\right)^2}.}
 \label{eq:nh-complex-spectrum}
 \end{equation}
-An eigenamplitude with eigenvalue
-$\lambda=E-\ii\Gamma/2$ evolves as
-$\exp(-\ii Et-\Gamma t/2)$, so its \emph{intensity}
-decays as $\exp(-\Gamma t)$. The factor of two between
-amplitude and intensity decay is essential.
+For either eigenmode, write its complex eigenvalue as
+\begin{equation}
+\lambda=E-\frac{\ii\Gamma}{2},\qquad
+E\equiv\operatorname{Re}\lambda,\quad
+\Gamma\equiv-2\operatorname{Im}\lambda.
+\end{equation}
+Here $E$ is the angular frequency of the eigenmode (its energy in
+units of $\hbar=1$), and $\Gamma$ is its intensity decay rate.
+An initial state in this eigenmode evolves with the amplitude factor
+$\exp(-\ii\lambda t)=\exp(-\ii Et)\exp(-\Gamma t/2)$.
+Its squared modulus is $\exp(-\Gamma t)$, so the amplitude
+decay rate is $\Gamma/2$ and the intensity decay rate is $\Gamma$.
+While $\kappa$ describes the photon loss rate of cavity $A$,
+$\Gamma$ describes the decay of a coupled eigenmode and is
+determined by its complex eigenvalue.
 
 \paragraph{Construct the right eigenvectors explicitly.}
 The top component of $(H_{\mathrm{eff}}-\lambda \mathbf1)\vect v=0$
