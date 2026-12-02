@@ -453,7 +453,146 @@ at the marked EP.}
 \label{fig:nh-eigenvalue-curves}
 \end{figure}
 
-\paragraph{Connection to PT symmetry.}
+\subsection*{5) Solve the dynamics even at the exceptional point}
+The eigenvector expansion breaks down at the EP, so we use
+the matrix exponential directly. To simplify the calculation,
+separate the common frequency and amplitude decay from the
+two-mode Hamiltonian:
+\begin{equation}
+H_{\mathrm{eff}}=
+\left(\omega_0-\frac{\ii\kappa}{4}\right)\mathbf1+
+K,\qquad
+K=\begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}.
+\label{eq:nh-traceless}
+\end{equation}
+The shifted matrix $K$ has a useful algebraic property:
+
+\begin{equation}
+\begin{aligned}
+K^2&=\begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}
+     \begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}\\
+&=\begin{pmatrix}J^2-\kappa^2/16&0\\0&J^2-\kappa^2/16\end{pmatrix}
+=\Omega^2 \mathbf1.
+\end{aligned}
+\end{equation}
+Hence $K^{2m}=\Omega^{2m}\mathbf1$ and
+$K^{2m+1}=\Omega^{2m}K$. Splitting the exponential series,
+\begin{align}
+e^{-\ii Kt}
+&=\sum_{m=0}^\infty\frac{(-1)^m(\Omega t)^{2m}}{(2m)!}\mathbf1
+ -\ii\sum_{m=0}^\infty
+     \frac{(-1)^m(\Omega t)^{2m+1}}{(2m+1)!}
+     \frac{K}{\Omega}\notag\\
+&=\boxed{\mathbf1\cos(\Omega t)-\ii\frac{K}{\Omega}\sin(\Omega t)}.
+\label{eq:nh-exp-k}
+\end{align}
+Since $\mathbf1$ commutes with $K$, the common diagonal shift
+in Eq.~\eqref{eq:nh-traceless} factors out:
+\begin{equation}
+e^{-\ii H_{\mathrm{eff}}t}
+=e^{-\ii\omega_0t-\kappa t/4}e^{-\ii Kt}.
+\end{equation}
+Prepare a single photon in cavity $A$,
+$(a(0),b(0))^{\mathsf T}=(1,0)^{\mathsf T}$.
+Multiplication by the first column of
+Eq.~\eqref{eq:nh-exp-k} gives
+\begin{align}
+a(t)&=e^{-\ii\omega_0t-\kappa t/4}
+ \left[\cos(\Omega t)-\frac{\kappa}{4\Omega}\sin(\Omega t)\right],
+\label{eq:nh-amplitude-a}\\
+b(t)&=-\ii e^{-\ii\omega_0t-\kappa t/4}
+ \frac{J}{\Omega}\sin(\Omega t).
+\label{eq:nh-amplitude-b}
+\end{align}
+At $\kappa>4J$, $\Omega$ is imaginary.
+Use $\sin(\ii x)=\ii\sinh x$ and
+$\cos(\ii x)=\cosh x$ to obtain real-valued
+decay envelopes; the formulas themselves remain valid
+by analytic continuation.
+
+Exactly at the EP, $\Omega=0$.
+The limit $\lim_{\Omega\to0}\sin(\Omega t)/\Omega=t$
+and $\cos 0=1$ yield
+\begin{equation}
+a_{\mathrm{EP}}(t)=e^{-\ii\omega_0t-Jt}(1-Jt),
+\qquad
+b_{\mathrm{EP}}(t)=-\ii e^{-\ii\omega_0t-Jt}Jt.
+\label{eq:nh-ep-time}
+\end{equation}
+The polynomial factor multiplying the exponential is a
+signature of the non-diagonalizable Jordan structure.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.24cm,y=2.7cm,>=Latex,font=\footnotesize]
+ \draw[->] (0,0)--(4.4,0) node[right] {$Jt$};
+ \draw[->] (0,0)--(0,1.16) node[above]
+      {$P_{\mathrm{no\ jump}}$};
+ \foreach \x in {0,1,2,3,4}{
+   \draw (\x,-.012)--(\x,.012);
+   \node[below] at (\x,-.028) {\x};
+ }
+ \foreach \y in {0,.5,1}{
+   \draw (-.02,\y)--(.02,\y);
+   \node[left] at (-.07,\y) {\y};
+ }
+ \draw[gray!75!black,thick,densely dashed] (0,1)--(4,1);
+ \draw[blue!75!black,very thick] plot[domain=0:4,samples=130]
+  (\x,{exp(-\x)*((cos(deg(sqrt(.75)*\x))-
+  .5/sqrt(.75)*sin(deg(sqrt(.75)*\x)))^2+
+  (sin(deg(sqrt(.75)*\x))/sqrt(.75))^2)});
+ \draw[orange!80!black,very thick] plot[domain=0:4,samples=130]
+  (\x,{exp(-2*\x)*((1-\x)^2+\x^2)});
+ \draw[gray!75!black,thick,densely dashed] (2.10,1.03)--(2.45,1.03);
+ \node[anchor=west] at (2.51,1.03) {$\kappa=0$};
+ \draw[blue!75!black,very thick] (2.10,.88)--(2.45,.88);
+ \node[anchor=west] at (2.51,.88) {$\kappa=2J$};
+ \draw[orange!80!black,very thick] (2.10,.73)--(2.45,.73);
+ \node[anchor=west] at (2.51,.73) {$\kappa=4J$ (EP)};
+\end{tikzpicture}
+\caption{Exact no-emission survival probability
+$|a(t)|^2+|b(t)|^2$ for a photon initially in cavity $A$,
+computed from Eqs.~\eqref{eq:nh-amplitude-a} and
+\eqref{eq:nh-amplitude-b}. The Hermitian limit conserves
+norm. For $\kappa=2J$ the survival decays smoothly;
+at the EP $\kappa=4J$,
+$P_{\mathrm{no\ jump}}=e^{-2Jt}[(1-Jt)^2+(Jt)^2]$.
+The curves use dimensionless time $Jt$.}
+\label{fig:nh-survival-curves}
+\end{figure}
+
+\subsection*{6) Essential consistency checks}
+\begin{enumerate}
+\item \textbf{Hermitian limit.}
+For $\kappa=0$ we have $\Omega=J$,
+$a(t)=e^{-\ii\omega_0t}\cos Jt$,
+$b(t)=-\ii e^{-\ii\omega_0t}\sin Jt$.
+The norm is exactly $\cos^2 Jt+\sin^2 Jt=1$.
+\item \textbf{Uncoupled lossy cavity.}
+Set $J=0$ in the \emph{original} component equations.
+Then $a(t)=a(0)e^{-\ii\omega_0t-\kappa t/2}$
+and $b(t)=b(0)e^{-\ii\omega_0t}$.
+An initial photon in $A$ has survival probability
+$e^{-\kappa t}$: this checks that $\kappa$ means
+\emph{intensity} decay rate.
+\item \textbf{Probability in the larger system.}
+The norm lost by the no-jump branch is the accumulated
+probability of emission, so
+$P_{\mathrm{no\ jump}}(t)+P_{\mathrm{emission}}(t)=1$
+for the initial one-photon state. There is no loss of
+probability in the full system plus environment.
+\end{enumerate}
+\paragraph{Checkpoint.}
+At $\kappa=4J$, show directly that the characteristic
+polynomial equals $(\lambda-\omega_0+\ii J)^2$.
+Compute the nullspace of
+$H_{\mathrm{eff}}-(\omega_0-\ii J)\mathbf1$.
+Why does the EP provide only one eigenvector?
+Finally take the $\Omega\to0$ limit in
+Eq.~\eqref{eq:nh-exp-k} and verify
+$e^{-\ii Kt}=\mathbf1-\ii Kt$ using $K^2=0$.
+
+\subsection*{7) Balanced gain and loss: PT symmetry}
 Can a non-Hermitian Hamiltonian nevertheless have an entirely
 real spectrum? Consider two coupled optical modes with balanced
 gain and loss, described by the effective optical-field matrix
@@ -582,15 +721,8 @@ exceptional point marks the boundary between the two distinct
 regimes described above.
 
 Return now to the passive apparatus of
-Fig.~\ref{fig:nh-physical-system}. Factoring out the common
-frequency and amplitude decay yields
-\begin{equation}
-H_{\mathrm{eff}}=
-\left(\omega_0-\frac{\ii\kappa}{4}\right)\mathbf1+
-K,\qquad
-K=\begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}.
-\label{eq:nh-traceless}
-\end{equation}
+Fig.~\ref{fig:nh-physical-system}. Recall the shifted matrix $K$
+introduced in Eq.~\eqref{eq:nh-traceless} to solve its dynamics.
 The shifted matrix satisfies $\sigma_xK^*\sigma_x=K$ and has
 eigenvalues $\pm\Omega$. It has the same balanced gain--loss
 structure as the pumped system after exchanging the two
@@ -605,134 +737,6 @@ Eq.~\eqref{eq:nh-survival}. The same competition between
 coherent coupling and differential attenuation thus connects
 the exceptional point of the passive system with the transition
 between real and complex spectra of the PT-symmetric matrix.
-
-\subsection*{5) Solve the dynamics even at the exceptional point}
-The eigenvector expansion breaks down at the EP, so we use
-the matrix exponential directly. From Eq.~\eqref{eq:nh-traceless},
-\begin{equation}
-\begin{aligned}
-K^2&=\begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}
-     \begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}\\
-&=\begin{pmatrix}J^2-\kappa^2/16&0\\0&J^2-\kappa^2/16\end{pmatrix}
-=\Omega^2 \mathbf1.
-\end{aligned}
-\end{equation}
-Hence $K^{2m}=\Omega^{2m}\mathbf1$ and
-$K^{2m+1}=\Omega^{2m}K$. Splitting the exponential series,
-\begin{align}
-e^{-\ii Kt}
-&=\sum_{m=0}^\infty\frac{(-1)^m(\Omega t)^{2m}}{(2m)!}\mathbf1
- -\ii\sum_{m=0}^\infty
-     \frac{(-1)^m(\Omega t)^{2m+1}}{(2m+1)!}
-     \frac{K}{\Omega}\notag\\
-&=\boxed{\mathbf1\cos(\Omega t)-\ii\frac{K}{\Omega}\sin(\Omega t)}.
-\label{eq:nh-exp-k}
-\end{align}
-Since $\mathbf1$ commutes with $K$, the common diagonal shift
-in Eq.~\eqref{eq:nh-traceless} factors out:
-\begin{equation}
-e^{-\ii H_{\mathrm{eff}}t}
-=e^{-\ii\omega_0t-\kappa t/4}e^{-\ii Kt}.
-\end{equation}
-Prepare a single photon in cavity $A$,
-$(a(0),b(0))^{\mathsf T}=(1,0)^{\mathsf T}$.
-Multiplication by the first column of
-Eq.~\eqref{eq:nh-exp-k} gives
-\begin{align}
-a(t)&=e^{-\ii\omega_0t-\kappa t/4}
- \left[\cos(\Omega t)-\frac{\kappa}{4\Omega}\sin(\Omega t)\right],
-\label{eq:nh-amplitude-a}\\
-b(t)&=-\ii e^{-\ii\omega_0t-\kappa t/4}
- \frac{J}{\Omega}\sin(\Omega t).
-\label{eq:nh-amplitude-b}
-\end{align}
-At $\kappa>4J$, $\Omega$ is imaginary.
-Use $\sin(\ii x)=\ii\sinh x$ and
-$\cos(\ii x)=\cosh x$ to obtain real-valued
-decay envelopes; the formulas themselves remain valid
-by analytic continuation.
-
-Exactly at the EP, $\Omega=0$.
-The limit $\lim_{\Omega\to0}\sin(\Omega t)/\Omega=t$
-and $\cos 0=1$ yield
-\begin{equation}
-a_{\mathrm{EP}}(t)=e^{-\ii\omega_0t-Jt}(1-Jt),
-\qquad
-b_{\mathrm{EP}}(t)=-\ii e^{-\ii\omega_0t-Jt}Jt.
-\label{eq:nh-ep-time}
-\end{equation}
-The polynomial factor multiplying the exponential is a
-signature of the non-diagonalizable Jordan structure.
-
-\begin{figure}[tbp]
-\centering
-\begin{tikzpicture}[x=1.24cm,y=2.7cm,>=Latex,font=\footnotesize]
- \draw[->] (0,0)--(4.4,0) node[right] {$Jt$};
- \draw[->] (0,0)--(0,1.16) node[above]
-      {$P_{\mathrm{no\ jump}}$};
- \foreach \x in {0,1,2,3,4}{
-   \draw (\x,-.012)--(\x,.012);
-   \node[below] at (\x,-.028) {\x};
- }
- \foreach \y in {0,.5,1}{
-   \draw (-.02,\y)--(.02,\y);
-   \node[left] at (-.07,\y) {\y};
- }
- \draw[gray!75!black,thick,densely dashed] (0,1)--(4,1);
- \draw[blue!75!black,very thick] plot[domain=0:4,samples=130]
-  (\x,{exp(-\x)*((cos(deg(sqrt(.75)*\x))-
-  .5/sqrt(.75)*sin(deg(sqrt(.75)*\x)))^2+
-  (sin(deg(sqrt(.75)*\x))/sqrt(.75))^2)});
- \draw[orange!80!black,very thick] plot[domain=0:4,samples=130]
-  (\x,{exp(-2*\x)*((1-\x)^2+\x^2)});
- \draw[gray!75!black,thick,densely dashed] (2.10,1.03)--(2.45,1.03);
- \node[anchor=west] at (2.51,1.03) {$\kappa=0$};
- \draw[blue!75!black,very thick] (2.10,.88)--(2.45,.88);
- \node[anchor=west] at (2.51,.88) {$\kappa=2J$};
- \draw[orange!80!black,very thick] (2.10,.73)--(2.45,.73);
- \node[anchor=west] at (2.51,.73) {$\kappa=4J$ (EP)};
-\end{tikzpicture}
-\caption{Exact no-emission survival probability
-$|a(t)|^2+|b(t)|^2$ for a photon initially in cavity $A$,
-computed from Eqs.~\eqref{eq:nh-amplitude-a} and
-\eqref{eq:nh-amplitude-b}. The Hermitian limit conserves
-norm. For $\kappa=2J$ the survival decays smoothly;
-at the EP $\kappa=4J$,
-$P_{\mathrm{no\ jump}}=e^{-2Jt}[(1-Jt)^2+(Jt)^2]$.
-The curves use dimensionless time $Jt$.}
-\label{fig:nh-survival-curves}
-\end{figure}
-
-\subsection*{6) Essential consistency checks}
-\begin{enumerate}
-\item \textbf{Hermitian limit.}
-For $\kappa=0$ we have $\Omega=J$,
-$a(t)=e^{-\ii\omega_0t}\cos Jt$,
-$b(t)=-\ii e^{-\ii\omega_0t}\sin Jt$.
-The norm is exactly $\cos^2 Jt+\sin^2 Jt=1$.
-\item \textbf{Uncoupled lossy cavity.}
-Set $J=0$ in the \emph{original} component equations.
-Then $a(t)=a(0)e^{-\ii\omega_0t-\kappa t/2}$
-and $b(t)=b(0)e^{-\ii\omega_0t}$.
-An initial photon in $A$ has survival probability
-$e^{-\kappa t}$: this checks that $\kappa$ means
-\emph{intensity} decay rate.
-\item \textbf{Probability in the larger system.}
-The norm lost by the no-jump branch is the accumulated
-probability of emission, so
-$P_{\mathrm{no\ jump}}(t)+P_{\mathrm{emission}}(t)=1$
-for the initial one-photon state. There is no loss of
-probability in the full system plus environment.
-\end{enumerate}
-\paragraph{Checkpoint.}
-At $\kappa=4J$, show directly that the characteristic
-polynomial equals $(\lambda-\omega_0+\ii J)^2$.
-Compute the nullspace of
-$H_{\mathrm{eff}}-(\omega_0-\ii J)\mathbf1$.
-Why does the EP provide only one eigenvector?
-Finally take the $\Omega\to0$ limit in
-Eq.~\eqref{eq:nh-exp-k} and verify
-$e^{-\ii Kt}=\mathbf1-\ii Kt$ using $K^2=0$.
 
 \noindent\textbf{Independent extension.}
 In the online companion, the
