@@ -344,6 +344,63 @@ For a Hermitian matrix, a twofold degeneracy instead has
 two independent eigenvectors; eigenvalue coincidence by
 itself is insufficient to identify an EP.
 
+\paragraph{Physical interpretation: from oscillation to critical damping.}
+The coupling $J$ allows coherent exchange of the photon between
+the cavities, while $\kappa$ removes the excitation from cavity
+$A$. Their competition becomes particularly transparent in a
+frame rotating at the common frequency $\omega_0$. Define
+$a_{\mathrm{rot}}(t)=e^{\ii\omega_0t}a(t)$ and
+$b_{\mathrm{rot}}(t)=e^{\ii\omega_0t}b(t)$. The component
+equations then become
+\begin{equation}
+\dot a_{\mathrm{rot}}=-\frac{\kappa}{2}a_{\mathrm{rot}}
+ -\ii Jb_{\mathrm{rot}},\qquad
+\dot b_{\mathrm{rot}}=-\ii Ja_{\mathrm{rot}}.
+\end{equation}
+Differentiating the second equation and substituting the first
+to eliminate $a_{\mathrm{rot}}$ gives
+\begin{equation}
+\ddot b_{\mathrm{rot}}+\frac{\kappa}{2}\dot b_{\mathrm{rot}}
+ +J^2b_{\mathrm{rot}}=0.
+\end{equation}
+This is exactly the equation of a classical damped harmonic
+oscillator, with natural angular frequency $J$ and damping
+coefficient $\kappa/2$. For $\kappa<4J$ the motion is underdamped:
+the excitation can oscillate between the two cavities while
+gradually escaping. For $\kappa>4J$ the motion is overdamped:
+the oscillatory exchange gives way to two distinct decay time
+scales. The exceptional point $\kappa=4J$ is the boundary,
+corresponding to critical damping. At this point the repeated
+characteristic root $-J$ gives the general solution
+\begin{equation}
+b_{\mathrm{rot}}(t)=(C_1+C_2t)e^{-Jt},
+\end{equation}
+where the constants $C_1$ and $C_2$ are fixed by the initial
+amplitudes. The factor linear in time replaces the second
+independent exponential solution.
+
+What do the coalescing eigenvectors tell us about the photon?
+For $\kappa<4J$, Eq.~\eqref{eq:nh-right-vectors} gives
+$|v_B/v_A|=1$ for both eigenmodes. They have equal populations
+in the two cavities but different relative phases. Their
+equal occupation of the lossy cavity explains why they have
+the same intensity decay rate. For $\kappa>4J$, the mode with
+the smaller $\Gamma_\pm$ has greater weight in cavity $B$,
+whereas the faster-decaying mode has greater weight in cavity
+$A$. As the loss increases, these modes become increasingly
+localized in their respective cavities. At the EP the two
+patterns coincide, including their relative phase:
+\begin{equation}
+\ket{\psi_{\mathrm{EP}}}=\frac{\ket A+\ii\ket B}{\sqrt{2}}.
+\end{equation}
+The two-dimensional state space still exists, and an arbitrary
+initial state still requires two independent amplitudes.
+However, only one independent state now evolves by multiplication
+by a single exponential factor. The second independent dynamical
+solution carries a time-dependent polynomial factor, as in
+the critically damped oscillator. We will recover this behavior
+directly from the matrix exponential below.
+
 \begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[x=.91cm,y=1.08cm,>=Latex,font=\footnotesize]
@@ -396,8 +453,60 @@ at the marked EP.}
 \label{fig:nh-eigenvalue-curves}
 \end{figure}
 
-\paragraph{Connection to PT symmetry, with an important distinction.}
-Subtract a multiple of the identity:
+\paragraph{Connection to PT symmetry.}
+Can a non-Hermitian Hamiltonian nevertheless have an entirely
+real spectrum? Consider two coupled optical modes with balanced
+gain and loss, described by the effective optical-field matrix
+\begin{equation}
+H_{\mathcal{PT}}=
+\begin{pmatrix}\omega_0+\ii\gamma&J\\
+J&\omega_0-\ii\gamma\end{pmatrix},
+\qquad \gamma\geq0.
+\end{equation}
+Here $\gamma$ is the amplitude gain rate in cavity $A$ and
+the amplitude loss rate in cavity $B$; the corresponding
+intensity rates have magnitude $2\gamma$. The gain is supplied
+by an external pump. In this two-mode representation, parity
+$\mathcal P=\sigma_x$ exchanges the cavities, and time reversal
+$\mathcal T$ acts by complex conjugation. Each operation
+separately interchanges gain and loss in the matrix. Their
+combined action restores the original matrix:
+\begin{equation}
+\sigma_x H_{\mathcal{PT}}^*\sigma_x=H_{\mathcal{PT}}.
+\end{equation}
+This invariance under the combined parity and time-reversal
+operation is called PT symmetry. Solving the two-dimensional
+eigenvalue problem gives
+\begin{equation}
+\lambda^{(\mathcal{PT})}_\pm=\omega_0\pm\sqrt{J^2-\gamma^2}.
+\end{equation}
+For $\gamma<J$, both eigenvalues are real despite the presence
+of gain and loss. Each eigenmode has equal intensity in the
+two cavities, so amplification in one compensates attenuation
+in the other. To see this balance, write the optical-field
+amplitudes as $a_{\mathcal{PT}}$ and $b_{\mathcal{PT}}$, in a
+common intensity normalization. Their total intensity satisfies
+\begin{equation}
+\frac{\dd}{\dd t}
+\bigl(|a_{\mathcal{PT}}|^2+|b_{\mathcal{PT}}|^2\bigr)
+=2\gamma\bigl(|a_{\mathcal{PT}}|^2-|b_{\mathcal{PT}}|^2\bigr).
+\end{equation}
+Thus an equal-intensity eigenmode evolves at constant total
+intensity, although a general initial field may exhibit
+time-dependent amplification or attenuation. For $\gamma>J$,
+the frequencies coincide and the imaginary parts have opposite
+signs: one eigenmode grows and the other decays. At $\gamma=J$,
+the two eigenmodes coalesce at an EP. The PT symmetry of the
+matrix holds on both sides of this threshold. What changes is
+whether the eigenmodes themselves preserve that symmetry:
+in the real-spectrum region each nondegenerate eigenmode can
+be chosen invariant under the combined operation, whereas in
+the complex-spectrum region the operation exchanges the two
+eigenmodes.
+
+Return now to the passive apparatus of
+Fig.~\ref{fig:nh-physical-system}. Factoring out the common
+frequency and amplitude decay yields
 \begin{equation}
 H_{\mathrm{eff}}=
 \left(\omega_0-\frac{\ii\kappa}{4}\right)\mathbf1+
@@ -405,24 +514,20 @@ K,\qquad
 K=\begin{pmatrix}-\ii\kappa/4&J\\J&\ii\kappa/4\end{pmatrix}.
 \label{eq:nh-traceless}
 \end{equation}
-For $\mathcal P=\sigma_x$ (cavity exchange) and $\mathcal T$
-(complex conjugation), direct multiplication gives
-$\sigma_x K^*\sigma_x=K$. Thus the shifted matrix $K$
-has PT symmetry, and its eigenvalues are $\pm\Omega$.
-A physically \emph{pumped} balanced gain--loss dimer would
-instead be
-\begin{equation}
-H_{\mathcal{PT}}=
-\begin{pmatrix}\omega_0+\ii\gamma&J\\
-J&\omega_0-\ii\gamma\end{pmatrix},
-\qquad E_\pm=\omega_0\pm\sqrt{J^2-\gamma^2},
-\end{equation}
-with an EP at $|\gamma|=J$.
-The apparatus of Fig.~\ref{fig:nh-physical-system} has
-\emph{only a lossy cavity}; its apparent gain in $K$ is
-relative to the factored-out common decay. This is an
-algebraic correspondence, not a claim that cavity $B$
-contains an active gain medium.
+The shifted matrix satisfies $\sigma_xK^*\sigma_x=K$ and has
+eigenvalues $\pm\Omega$. It has the same balanced gain--loss
+structure as the pumped system after exchanging the two
+cavities and setting $\gamma=\kappa/4$. Physically, cavity
+$A$ decays faster than the common amplitude decay rate,
+while cavity $B$ does not decay directly at all. The positive
+imaginary entry of $K$ therefore represents relative gain
+with respect to the decaying background. Restoring the common
+factor $e^{-\ii\omega_0t-\kappa t/4}$ gives the physical
+passive evolution, whose survival probability obeys
+Eq.~\eqref{eq:nh-survival}. The same competition between
+coherent coupling and differential attenuation thus connects
+the exceptional point of the passive system with the transition
+between real and complex spectra of the PT-symmetric matrix.
 
 \subsection*{5) Solve the dynamics even at the exceptional point}
 The eigenvector expansion breaks down at the EP, so we use
