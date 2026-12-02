@@ -480,29 +480,106 @@ eigenvalue problem gives
 \begin{equation}
 \lambda^{(\mathcal{PT})}_\pm=\omega_0\pm\sqrt{J^2-\gamma^2}.
 \end{equation}
-For $\gamma<J$, both eigenvalues are real despite the presence
-of gain and loss. Each eigenmode has equal intensity in the
-two cavities, so amplification in one compensates attenuation
-in the other. To see this balance, write the optical-field
-amplitudes as $a_{\mathcal{PT}}$ and $b_{\mathcal{PT}}$, in a
-common intensity normalization. Their total intensity satisfies
+To see how the symmetry of the eigenmodes changes, construct
+their right eigenvectors explicitly. The first row of the
+eigenvalue equation gives
+\begin{equation}
+\vect v^{(\mathcal{PT})}_\pm=
+\begin{pmatrix}
+1\\
+(\lambda^{(\mathcal{PT})}_\pm-\omega_0-\ii\gamma)/J
+\end{pmatrix}.
+\end{equation}
+These vectors are written without normalization, since an
+overall nonzero scalar does not change the eigenmode. For any
+two-component vector, the combined symmetry operation acts as
+\begin{equation}
+\mathcal{PT}\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}y^*\\x^*\end{pmatrix}.
+\end{equation}
+
+\emph{Weak gain and loss ($0\leq\gamma<J$).}
+The eigenvalues are distinct and real, and the eigenvectors are
+\begin{equation}
+\vect v^{(\mathcal{PT})}_\pm=
+\begin{pmatrix}
+1\\
+(\pm\sqrt{J^2-\gamma^2}-\ii\gamma)/J
+\end{pmatrix}.
+\end{equation}
+The modulus of the second component is one, because
+$(J^2-\gamma^2+\gamma^2)/J^2=1$. Each eigenmode therefore has
+equal intensity in the two cavities. Writing its second component
+as $e^{\ii\theta_\pm}$, where $\theta_\pm$ is the relative phase,
+we obtain
+\begin{equation}
+\mathcal{PT}\vect v^{(\mathcal{PT})}_\pm
+=\begin{pmatrix}e^{-\ii\theta_\pm}\\1\end{pmatrix}
+=e^{-\ii\theta_\pm}\vect v^{(\mathcal{PT})}_\pm.
+\end{equation}
+Each eigenmode is mapped to itself up to an overall phase.
+This is the unbroken PT-symmetric regime.
+
+The equal intensities also explain the real spectrum physically.
+Writing the optical-field amplitudes as $a_{\mathcal{PT}}$ and
+$b_{\mathcal{PT}}$, in a common intensity normalization, their
+total intensity satisfies
 \begin{equation}
 \frac{\dd}{\dd t}
 \bigl(|a_{\mathcal{PT}}|^2+|b_{\mathcal{PT}}|^2\bigr)
 =2\gamma\bigl(|a_{\mathcal{PT}}|^2-|b_{\mathcal{PT}}|^2\bigr).
 \end{equation}
-Thus an equal-intensity eigenmode evolves at constant total
-intensity, although a general initial field may exhibit
-time-dependent amplification or attenuation. For $\gamma>J$,
-the frequencies coincide and the imaginary parts have opposite
-signs: one eigenmode grows and the other decays. At $\gamma=J$,
-the two eigenmodes coalesce at an EP. The PT symmetry of the
-matrix holds on both sides of this threshold. What changes is
-whether the eigenmodes themselves preserve that symmetry:
-in the real-spectrum region each nondegenerate eigenmode can
-be chosen invariant under the combined operation, whereas in
-the complex-spectrum region the operation exchanges the two
-eigenmodes.
+Amplification in one cavity compensates attenuation in the
+other for each equal-intensity eigenmode, so its total intensity
+remains constant. A general superposition of the eigenmodes,
+however, may exhibit time-dependent amplification or attenuation.
+
+\emph{Strong gain and loss ($\gamma>J$).}
+The eigenvalues are the complex-conjugate pair
+$\lambda^{(\mathcal{PT})}_\pm=\omega_0\pm\ii\sqrt{\gamma^2-J^2}$,
+and the eigenvectors become
+\begin{equation}
+\vect v^{(\mathcal{PT})}_\pm=
+\begin{pmatrix}
+1\\
+-\ii(\gamma\mp\sqrt{\gamma^2-J^2})/J
+\end{pmatrix}.
+\end{equation}
+For the plus mode the second component has modulus less than one;
+for the minus mode it has modulus greater than one. The plus
+mode is concentrated more strongly in the gain cavity $A$ and
+grows, while the minus mode is concentrated more strongly in the
+loss cavity $B$ and decays. Applying PT to the plus mode gives
+\begin{align}
+\mathcal{PT}\vect v^{(\mathcal{PT})}_+
+&=\begin{pmatrix}
+\ii(\gamma-\sqrt{\gamma^2-J^2})/J\\1
+\end{pmatrix}\notag\\
+&=\frac{\ii(\gamma-\sqrt{\gamma^2-J^2})}{J}
+\vect v^{(\mathcal{PT})}_-,
+\end{align}
+where we used
+$(\gamma-\sqrt{\gamma^2-J^2})(\gamma+\sqrt{\gamma^2-J^2})=J^2$.
+Similarly, PT maps the minus mode to the plus mode up to
+a nonzero scalar. Neither eigenmode is invariant by itself:
+PT exchanges two physically distinct intensity distributions.
+The Hamiltonian still satisfies PT symmetry, but its individual
+eigenmodes no longer do. This is called spontaneous PT-symmetry
+breaking.
+
+\emph{At the threshold ($\gamma=J$).}
+The two eigenvalues merge at the real value $\omega_0$, and
+both eigenvectors approach
+\begin{equation}
+\vect v^{(\mathcal{PT})}_{\mathrm{EP}}=
+\begin{pmatrix}1\\-\ii\end{pmatrix},
+\qquad
+\mathcal{PT}\vect v^{(\mathcal{PT})}_{\mathrm{EP}}
+=\ii\vect v^{(\mathcal{PT})}_{\mathrm{EP}}.
+\end{equation}
+The single remaining eigenmode is still PT symmetric. The
+exceptional point marks the boundary between the two distinct
+regimes described above.
 
 Return now to the passive apparatus of
 Fig.~\ref{fig:nh-physical-system}. Factoring out the common
