@@ -1,83 +1,91 @@
-% Original combinatorial signs bridge.
-\subsection*{Worked calculation: tracking fermionic signs in three orbitals}
-The antisymmetric Fock algebra is sometimes difficult because
-operators act \emph{from right to left} while the canonical
-occupation convention orders creation operators from left to right.
-We calculate a three-mode example explicitly.
+% Worked examples of the operator order and exchange signs.
+\subsection*{Worked calculations: from occupation states to interaction matrix elements}
 
-Choose orbitals $1<2<3$, vacuum $\ket0$, and
+The general Hamiltonian contains products of creation and annihilation operators. Let us evaluate some of these products explicitly to see how they implement the physical transitions and exchange signs.
+
+\paragraph{Example 1: inserting and removing fermions.}
+Use three orbitals $1<2<3$, and take the initial state
 \begin{equation}
-\ket{1,0,1}=\op a_1^\dagger\op a_3^\dagger\ket0.
+\ket{1,0,1}_{\mathrm F}=\op a_1^\dagger\op a_3^\dagger\ket0.
 \end{equation}
-Act with $\op a_2^\dagger$. It must cross the occupied
-lower-index mode $1$ to restore canonical order:
-\begin{align}
-\op a_2^\dagger\ket{1,0,1}
-&=\op a_2^\dagger\op a_1^\dagger\op a_3^\dagger\ket0\notag\\
+To create a fermion in mode 2, apply $\op a_2^\dagger$ from the left. To recover the canonical increasing orbital order, move it past $\op a_1^\dagger$ once:
+\begin{equation}
+\begin{aligned}
+\op a_2^\dagger\ket{1,0,1}_{\mathrm F}
+&=\op a_2^\dagger\op a_1^\dagger\op a_3^\dagger\ket0\\
 &=-\op a_1^\dagger\op a_2^\dagger\op a_3^\dagger\ket0
-=\boxed{-\ket{1,1,1}}.
-\end{align}
-The minus sign is exactly $(-1)^{\nu_2}$, since one
-lower-index orbital is occupied. Acting instead with
-$\op a_1$ on $\ket{1,0,1}$,
-\begin{equation}
-\op a_1\op a_1^\dagger\op a_3^\dagger\ket0
-=(1-\op a_1^\dagger\op a_1)\op a_3^\dagger\ket0
-=\ket{0,0,1},
+=-\ket{1,1,1}_{\mathrm F}.
+\end{aligned}
 \end{equation}
-because $\op a_1\ket0=0$.
-This result has positive sign: mode 1 has no occupied
-lower-index orbitals.
+The sign agrees with $(-1)^{\nu_2}$ because precisely one lower-index mode is occupied.
 
-\paragraph{A complete one-body transition.}
-Evaluate $\op a_2^\dagger\op a_3$ on
-$\ket{1,0,1}$ by applying the rightmost operator first.
-Since $\op a_3$ must pass the particle in mode 1,
+To remove the particle in mode 1, use $\op a_1\op a_1^\dagger=\mathbf1-\op a_1^\dagger\op a_1$:
 \begin{equation}
-\op a_3\ket{1,0,1}
-=\op a_3\op a_1^\dagger\op a_3^\dagger\ket0
-=-\op a_1^\dagger(1-\op a_3^\dagger\op a_3)\ket0
-=-\ket{1,0,0}.
+\begin{aligned}
+\op a_1\ket{1,0,1}_{\mathrm F}
+&=(\mathbf1-\op a_1^\dagger\op a_1)\op a_3^\dagger\ket0\\
+&=\op a_3^\dagger\ket0+\op a_1^\dagger\op a_3^\dagger\op a_1\ket0\\
+&=\op a_3^\dagger\ket0=\ket{0,0,1}_{\mathrm F}.
+\end{aligned}
+\end{equation}
+In the second line we used $\op a_1\op a_3^\dagger=-\op a_3^\dagger\op a_1$; the vacuum is annihilated by $\op a_1$.
+
+\paragraph{Example 2: a complete one-body transition.}
+The term $t_{23}\op a_2^\dagger\op a_3$ transfers one particle from orbital 3 to orbital 2. Starting from the same initial state, first apply the rightmost operator:
+\begin{equation}
+\begin{aligned}
+\op a_3\ket{1,0,1}_{\mathrm F}
+&=-\op a_1^\dagger\op a_3\op a_3^\dagger\ket0\\
+&=-\op a_1^\dagger(\mathbf1-\op a_3^\dagger\op a_3)\ket0\\
+&=-\op a_1^\dagger\ket0=-\ket{1,0,0}_{\mathrm F}.
+\end{aligned}
 \end{equation}
 Now create in mode 2:
 \begin{equation}
-\op a_2^\dagger\op a_3\ket{1,0,1}
-=-\op a_2^\dagger\op a_1^\dagger\ket0
-=+\op a_1^\dagger\op a_2^\dagger\ket0
-=\boxed{+\ket{1,1,0}}.
+\begin{aligned}
+\op a_2^\dagger\op a_3\ket{1,0,1}_{\mathrm F}
+&=-\op a_2^\dagger\op a_1^\dagger\ket0\\
+&=+\op a_1^\dagger\op a_2^\dagger\ket0
+=\ket{1,1,0}_{\mathrm F}.
+\end{aligned}
 \end{equation}
-Two minus signs cancel. This small calculation is the
-concrete meaning of the matrix element
-$t_{23}\op a_2^\dagger\op a_3$
-in a one-body Hamiltonian.
+The two minus signs cancel. The matrix element between the initial and final states is therefore $t_{23}$ for this term. The reverse process is obtained by taking the adjoint.
 
-\paragraph{Where does the two-body factor of one half come from?}
-Start with the first-quantized sum over unordered pairs
-$\op V=\sum_{\alpha<\beta}v(\vect r_\alpha,\vect r_\beta)$.
-For a symmetric interaction
-$v(\vect r_\alpha,\vect r_\beta)
-=v(\vect r_\beta,\vect r_\alpha)$,
+\paragraph{Example 3: direct and exchange contributions to the energy of two fermions.}
+Take two distinct orbitals $i<j$. In the labeled tensor-product space their normalized antisymmetric state is
 \begin{equation}
-\sum_{\alpha<\beta}v_{\alpha\beta}
-=\frac12\sum_{\alpha\neq\beta}v_{\alpha\beta}.
+\ket{i,j}_{\mathrm F}=\frac{\ket{i,j}-\ket{j,i}}{\sqrt2}
+=\op a_i^\dagger\op a_j^\dagger\ket0.
 \end{equation}
-The right-hand sum counts each pair twice. After expanding
-the one-particle coordinate basis and using creation
-and annihilation operators, this becomes
+The first equality uses the ordered tensor-product basis, and the last equality uses the canonical Fock representation of the same physical state. Since there are two particles, the interaction is just $\op v_{12}$. Expanding the bra and ket gives
 \begin{equation}
-\op V=\frac12\sum_{ijkl}
-V_{ij;kl}\op a_i^\dagger\op a_j^\dagger
-\op a_l\op a_k.
+\begin{aligned}
+{}_{\mathrm F}\mel{i,j}{\op v_{12}}{i,j}_{\mathrm F}
+&=\tfrac12\bigl(V_{ij;ij}-V_{ij;ji}-V_{ji;ij}+V_{ji;ji}\bigr)\\
+&=V_{ij;ij}-V_{ij;ji}.
+\end{aligned}
 \end{equation}
-The prefactor follows from \emph{pair counting}; anticommutation
-then supplies exchange signs. If antisymmetrized two-body
-matrix elements are used instead of the unsymmetrized
-$V_{ij;kl}$ defined above, the numerical prefactor must
-be reconsidered to avoid double counting.
+In the last line we used the symmetry $V_{ij;kl}=V_{ji;lk}$. The first term is the direct interaction integral and the second is the exchange integral. We now verify the same result using the second-quantized Hamiltonian.
 
-\paragraph{Self-check.}
-Calculate $\op a_3^\dagger\op a_2\ket{1,1,0}$
-and confirm that the outcome is $+\ket{1,0,1}$,
-the Hermitian-adjoint transition of the preceding example.
+Only two annihilation sequences can remove both particles without giving zero: $\op a_j\op a_i$ and $\op a_i\op a_j$. Direct evaluation gives
+\begin{equation}
+\begin{aligned}
+\op a_j\op a_i\op a_i^\dagger\op a_j^\dagger\ket0
+&=\op a_j\op a_j^\dagger\ket0=\ket0,\\
+\op a_i\op a_j\ket{i,j}_{\mathrm F}
+&=-\op a_j\op a_i\ket{i,j}_{\mathrm F}=-\ket0.
+\end{aligned}
+\end{equation}
+Similarly, $\op a_i^\dagger\op a_j^\dagger\ket0=\ket{i,j}_{\mathrm F}$ and $\op a_j^\dagger\op a_i^\dagger\ket0=-\ket{i,j}_{\mathrm F}$. To obtain a nonzero diagonal matrix element, creation must restore the two original orbitals. There are exactly four contributions:
+\begin{equation}
+\begin{array}{c|c|c}
+\text{Integral} & \text{Operator product} & \text{Expectation}\\\hline
+V_{ij;ij}&\op a_i^\dagger\op a_j^\dagger\op a_j\op a_i &+1\\
+V_{ij;ji}&\op a_i^\dagger\op a_j^\dagger\op a_i\op a_j &-1\\
+V_{ji;ij}&\op a_j^\dagger\op a_i^\dagger\op a_j\op a_i &-1\\
+V_{ji;ji}&\op a_j^\dagger\op a_i^\dagger\op a_i\op a_j &+1
+\end{array}
+\end{equation}
+Multiplying by the factor $1/2$ in Eq.~\eqref{eq:second-quantized-two-body} gives exactly $V_{ij;ij}-V_{ij;ji}$. For two bosons in distinct orbitals, the corresponding four operator signs are all positive and the result is $V_{ij;ij}+V_{ij;ji}$, in agreement with expanding the normalized symmetric state. Thus the difference between the two statistics arises directly from the commutation or anticommutation rules. The same unsymmetrized integrals and the same prefactor apply to both.
 
-\interactiveguide{IC-06-04}{Fermionic ordering signs}{After the three-orbital sign calculation, change the occupation pattern and the order of fermionic operators. Count occupied lower-index modes and compare predicted parity signs with the resulting Fock states.}
+\interactiveguide{IC-06-04}{Fermionic ordering signs}{After the explicit sign calculation, change the occupations and the order of the fermionic operators. Count the occupied lower-index modes and verify the signs and final occupation state.}

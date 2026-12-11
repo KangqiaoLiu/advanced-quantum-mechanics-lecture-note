@@ -1,139 +1,161 @@
-% AUTHOR'S CLASSROOM HANDOUT: 1.3 Bosons (six pages), prepared 2024-01-11.
-% Rewritten as a self-contained textbook derivation; the Chapter 6 normalization is reused.
+% AUTHOR'S CLASSROOM HANDOUT: 1.3 Bosons, prepared 2024-01-11.
 \section{Bosons: Fock Space and Creation and Annihilation Operators}
 
-A completely symmetric $N$-particle state can be labeled by the \emph{occupation numbers} $n_i$ of one-particle orbitals $\ket i$. The actual particle labels have disappeared from this description. Define
+We have constructed a normalized state for each occupation list. We now want to write physical operators using these lists, without mentioning individual particle labels. The eventual goal is to express an interacting many-particle Hamiltonian in this language.
+
+\subsection*{1) Occupation states and Fock space}
+
+For bosons, write the state associated with an occupation list as
 \begin{equation}
 \ket{n_1,n_2,\ldots}_{\mathrm B},\qquad
-n_i=0,1,2,\ldots,\qquad\sum_i n_i=N,
+n_i=0,1,2,\ldots,\qquad \sum_i n_i=N.
 \end{equation}
-by the normalized symmetrization in the preceding chapter. Because different occupation lists are orthogonal,
+For example, $\ket{2,1,0,\ldots}_{\mathrm B}$ describes three particles: two in orbital 1 and one in orbital 2. The entries of this ket are occupations, not orbital labels assigned to individual particles. From the preceding section, the occupation states are orthonormal:
 \begin{equation}
-{}_{\mathrm B}\braket{n_1,n_2,\ldots}{n_1',n_2',\ldots}_{\mathrm B}
-=\prod_i\delta_{n_i n_i'}.
+{}_{\mathrm B}\!\braket{n_1,n_2,\ldots}{n'_1,n'_2,\ldots}_{\mathrm B}
+=\prod_i\delta_{n_i n'_i}.
 \end{equation}
-For a fixed $N$ these states span the symmetric $N$-particle Hilbert space $\mathcal H_N^{(\mathrm B)}$. Combining the spaces for every particle number leads to the Bose Fock space,
-\begin{equation}
-\boxed{\mathcal F_{\mathrm B}=\bigoplus_{N=0}^\infty\mathcal H_N^{(\mathrm B)}.}
-\end{equation}
-The $N=0$ subspace contains a distinguished normalized state, the \emph{vacuum}, written $\ket0=\ket{0,0,\ldots}$. A state with several occupied orbitals belongs to one fixed-$N$ sector; a general Fock-space state may be a superposition of sectors.
+For a given $N$ they span the symmetric Hilbert space $\mathcal H_N^{(\mathrm B)}$.
 
-\subsection*{1) Creation and annihilation operators}
+An operation which removes a particle takes us from the $N$-particle space to the $(N-1)$-particle space. To define it as a linear operator, we collect all particle-number sectors into a single Hilbert space, the bosonic Fock space:
+\begin{equation}
+\boxed{\mathcal F_{\mathrm B}=\bigoplus_{N=0}^{\infty}\mathcal H_N^{(\mathrm B)}.}
+\end{equation}
+Different sectors are orthogonal. The normalized zero-particle state is the vacuum $\ket0=\ket{0,0,\ldots}$. It is not the zero vector. A Hamiltonian may conserve particle number even though we work in Fock space: removing and then adding particles can represent a process which preserves the total number.
 
-The occupation-number basis makes the effect of adding or removing one particle in orbital $i$ explicit. Define
-\begin{equation}
-\boxed{\begin{aligned}
-\op a_i^\dagger\ket{\ldots,n_i,\ldots}_{\mathrm B}
-  &=\sqrt{n_i+1}\ket{\ldots,n_i+1,\ldots}_{\mathrm B},\\
-\op a_i\ket{\ldots,n_i,\ldots}_{\mathrm B}
-  &=\sqrt{n_i}\ket{\ldots,n_i-1,\ldots}_{\mathrm B}.
-\end{aligned}}
-\end{equation}
-The second formula gives zero when $n_i=0$. The square-root factors follow from the normalized symmetric states, including the factorial $n_i!$. In particular,
-\begin{equation}
-\op a_i\ket0=0,\qquad\ket i=\op a_i^\dagger\ket0,\qquad
-\ket{n_1,n_2,\ldots}_{\mathrm B}
-=\prod_i\frac{(\op a_i^\dagger)^{n_i}}{\sqrt{n_i!}}\ket0.
-\end{equation}
-The order of factors is immaterial for bosons. To check the normalization of the last expression, use the norm relation
-\begin{equation}
-\bigl\|\op a_i^\dagger\ket{n_i}\bigr\|^2=n_i+1
-\quad\Longrightarrow\quad
-\bigl\|(\op a_i^\dagger)^{n_i}\ket0\bigr\|^2=n_i!.
-\end{equation}
-Thus the operator algebra reproduces the explicit permutation sum without referring to labels of individual particles.
+\subsection*{2) Deriving the annihilation operator}
 
-\subsection*{2) Derivation of Bose commutation relations}
-
-For different modes $i\ne j$, creation of particles in modes $i,j$ can be carried out in either order. Applying the preceding formulas twice yields
+Consider a normalized symmetric $N$-particle state $\ket{\Psi_N}$. The partial inner product \({}_1\bra i\ket{\Psi_N}\) contracts its first tensor factor with orbital $i$, leaving an $(N-1)$-particle symmetric ket. Its squared norm is the probability of finding the first factor in $i$. Since all $N$ factors are equivalent,
 \begin{equation}
-\op a_i\op a_j\ket{\{n_k\}}
-  =\sqrt{n_i n_j}\ket{\ldots,n_i-1,\ldots,n_j-1,\ldots}
-  =\op a_j\op a_i\ket{\{n_k\}}.
+\mel{\Psi_N}{\sum_{\alpha=1}^N\ket i_\alpha\bra i_\alpha}{\Psi_N}
+=N\|{}_1\bra i\ket{\Psi_N}\|^2 .
 \end{equation}
-The same argument applies to two creation operators and to $\op a_i\op a_j^\dagger$ for $i\ne j$. For one fixed mode,
+The left side is the expected total number in orbital $i$. This motivates defining the annihilation operator by
+\begin{equation}
+\op a_i\ket{\Psi_N}=\sqrt N\,{}_1\bra i\ket{\Psi_N}\quad(N\ge1),
+\qquad \op a_i\ket0=0 .
+\label{eq:boson-annihilation-contraction}
+\end{equation}
+The remaining factors are relabeled $1,\ldots,N-1$. The factor $\sqrt N$ makes the squared norm of the result the expected occupation of the orbital.
+
+Let us apply this definition to an occupation state with $n_i\ge1$. Its normalized symmetric ket contains $D=N!/\prod_j n_j!$ distinct ordered products, each with coefficient $1/\sqrt D$. The products that survive the contraction are those whose first orbital is $i$. Their number is
+\begin{equation}
+D'=\frac{(N-1)!}{(n_i-1)!\prod_{j\ne i}n_j!}.
+\end{equation}
+After removing the first factor, these terms are exactly the ordered products of the occupation state with one fewer particle in $i$. In that normalized state their coefficient is $1/\sqrt{D'}$. Hence
 \begin{equation}
 \begin{aligned}
-\op a_i\op a_i^\dagger\ket{\{n_k\}}
- &=(n_i+1)\ket{\{n_k\}},\\
-\op a_i^\dagger\op a_i\ket{\{n_k\}}
- &=n_i\ket{\{n_k\}}.
+{}_1\bra i\ket{\ldots,n_i,\ldots}_{\mathrm B}
+&=\sqrt{\frac{D'}D}\ket{\ldots,n_i-1,\ldots}_{\mathrm B},\\
+\frac{D'}D&=\frac{(N-1)!}{N!}\frac{n_i!}{(n_i-1)!}
+=\frac{n_i}{N}.
 \end{aligned}
 \end{equation}
-Their difference is the identity on every occupation-number basis state. We have therefore established
+Multiplying by $\sqrt N$ yields
+\begin{equation}
+\boxed{\op a_i\ket{\ldots,n_i,\ldots}_{\mathrm B}
+=\sqrt{n_i}\ket{\ldots,n_i-1,\ldots}_{\mathrm B}\quad(n_i\ge1).}
+\end{equation}
+If $n_i=0$, no term survives and the result is the zero vector. There is no state with negative occupation.
+
+For example, take two particles in $i$ and one in $j\ne i$. The explicit permutation sum gives
+\begin{equation}
+\begin{aligned}
+\op a_i\frac{\ket{i,i,j}+\ket{i,j,i}+\ket{j,i,i}}{\sqrt3}
+&=\sqrt3\frac{\ket{i,j}+\ket{j,i}}{\sqrt3}\\
+&=\sqrt2\frac{\ket{i,j}+\ket{j,i}}{\sqrt2}.
+\end{aligned}
+\end{equation}
+The final normalized state has one particle in each orbital. The coefficient $\sqrt2$ follows from the original occupation of $i$.
+
+\subsection*{3) Deriving the creation operator from its adjoint}
+
+Define $\op a_i^\dagger$ as the adjoint of $\op a_i$. Work on the span of finite occupation basis states, where all the following operations are defined. Suppressing unchanged occupations and using the adjoint definition,
+\begin{equation}
+\mel m{\op a_i^\dagger}n
+=\bigl(\mel n{\op a_i}m\bigr)^*
+=\sqrt m\,\delta_{n,m-1}.
+\end{equation}
+Here $m,n$ label the occupation of orbital $i$. The only nonzero coefficient occurs for $m=n+1$. Expanding the output in the occupation basis therefore gives
+\begin{equation}
+\boxed{\op a_i^\dagger\ket{\ldots,n_i,\ldots}_{\mathrm B}
+=\sqrt{n_i+1}\ket{\ldots,n_i+1,\ldots}_{\mathrm B}.}
+\end{equation}
+The two square-root factors are thus related by the adjoint operation and the normalization of many-particle states.
+
+Creating a particle from the vacuum gives $\op a_i^\dagger\ket0=\ket i$. Repeating the operation produces
+\begin{equation}
+(\op a_i^\dagger)^n\ket0=\sqrt1\sqrt2\cdots\sqrt n
+\ket{0,\ldots,n,\ldots}_{\mathrm B}
+=\sqrt{n!}\ket{0,\ldots,n,\ldots}_{\mathrm B}.
+\end{equation}
+For several modes each factor changes only its own occupation, so
+\begin{equation}
+\boxed{\ket{n_1,n_2,\ldots}_{\mathrm B}
+=\prod_i\frac{(\op a_i^\dagger)^{n_i}}{\sqrt{n_i!}}\ket0.}
+\end{equation}
+Only occupied modes need appear in the product. We next verify that the order of creation in different orbitals is immaterial.
+
+\subsection*{4) Deriving the bosonic commutation relations}
+
+For $i\ne j$, applying two annihilation operators in either order gives the same final occupations and the same coefficient:
+\begin{equation}
+\begin{aligned}
+\op a_i\op a_j\ket{\{n_k\}}_{\mathrm B}
+&=\sqrt{n_j}\sqrt{n_i}\ket{\ldots,n_i-1,\ldots,n_j-1,\ldots}_{\mathrm B}\\
+&=\op a_j\op a_i\ket{\{n_k\}}_{\mathrm B}.
+\end{aligned}
+\end{equation}
+If either required occupation is zero, both sides vanish. Taking adjoints gives the commutation relation for two creation operators. For mixed creation and annihilation in distinct modes, the same argument gives
+\begin{equation}
+\begin{aligned}
+\op a_i\op a_j^\dagger\ket{\{n_k\}}_{\mathrm B}
+&=\sqrt{n_j+1}\sqrt{n_i}\ket{\ldots,n_i-1,\ldots,n_j+1,\ldots}_{\mathrm B},\\
+\op a_j^\dagger\op a_i\ket{\{n_k\}}_{\mathrm B}
+&=\sqrt{n_i}\sqrt{n_j+1}\ket{\ldots,n_i-1,\ldots,n_j+1,\ldots}_{\mathrm B}.
+\end{aligned}
+\end{equation}
+These expressions agree (both are zero if $n_i=0$).
+
+For the same mode, the first operation changes the occupation used by the second:
+\begin{equation}
+\begin{aligned}
+\op a_i\op a_i^\dagger\ket{\{n_k\}}_{\mathrm B}
+&=\sqrt{n_i+1}\sqrt{n_i+1}\ket{\{n_k\}}_{\mathrm B}
+=(n_i+1)\ket{\{n_k\}}_{\mathrm B},\\
+\op a_i^\dagger\op a_i\ket{\{n_k\}}_{\mathrm B}
+&=n_i\ket{\{n_k\}}_{\mathrm B}.
+\end{aligned}
+\end{equation}
+The second equality includes $n_i=0$. Subtracting gives the original ket. Since the relations hold on every occupation basis state, they establish the canonical bosonic commutation relations
 \begin{equation}
 \boxed{[\op a_i,\op a_j]=0,\quad
 [\op a_i^\dagger,\op a_j^\dagger]=0,\quad
 [\op a_i,\op a_j^\dagger]=\delta_{ij}\mathbf1.}
 \end{equation}
-Here $[\op A,\op B]=\op A\op B-\op B\op A$. The positive sign in the last relation is characteristic of bosonic statistics.
+Here $[\op A,\op B]=\op A\op B-\op B\op A$.
 
-\subsection*{3) Particle-number operators and independent particles}
+\subsection*{5) Number operators and a first Hamiltonian}
 
-Define the occupation-number operator for mode $i$ by
+The preceding calculation gives an operator which counts particles in orbital $i$:
 \begin{equation}
 \op n_i=\op a_i^\dagger\op a_i,\qquad
-\op n_i\ket{\{n_k\}}=n_i\ket{\{n_k\}}.
+\op n_i\ket{\{n_k\}}_{\mathrm B}=n_i\ket{\{n_k\}}_{\mathrm B}.
 \end{equation}
-Summing over all modes gives the total particle-number operator,
+The total particle-number operator is
 \begin{equation}
 \boxed{\op N=\sum_i\op n_i=\sum_i\op a_i^\dagger\op a_i.}
 \end{equation}
-For a noninteracting system with one-particle energies $\epsilon_i$, the many-particle Hamiltonian acts on an occupation state as
+Suppose that the particles do not interact, and the one-particle Hamiltonian $\op h$ has eigenstates $\ket i$ with energies $\epsilon_i$. In first quantization $\op H_0=\sum_{\alpha=1}^N\op h_\alpha$. Every ordered product with occupation list $\{n_i\}$ has energy $\sum_i n_i\epsilon_i$, because it contains $n_i$ copies of orbital $i$. Hence the normalized symmetric sum also has this energy:
 \begin{equation}
-\op H_0\ket{\{n_i\}}=\left(\sum_i n_i\epsilon_i\right)\ket{\{n_i\}},
+\op H_0\ket{\{n_i\}}_{\mathrm B}
+=\left(\sum_i n_i\epsilon_i\right)\ket{\{n_i\}}_{\mathrm B}
+=\left(\sum_i\epsilon_i\op a_i^\dagger\op a_i\right)\ket{\{n_i\}}_{\mathrm B}.
 \end{equation}
-which is reproduced exactly by
+Agreement on the complete occupation basis establishes
 \begin{equation}
 \boxed{\op H_0=\sum_i\epsilon_i\op a_i^\dagger\op a_i.}
 \end{equation}
-This formula is a first example of a sum over individually identical one-particle operators represented entirely in terms of occupation modes.
+The sum is over orbitals, not particles. A general one-body operator can transfer particles between orbitals, and a two-body interaction can transfer pairs. We will derive both formulas after introducing the fermionic operators, so that one derivation covers both statistics.
 
-\subsection*{4) General one-particle operator}
-
-Consider a one-particle observable $\op t$ and the additive many-particle operator
-\begin{equation}
-\op{\mathcal O}=\sum_{\alpha=1}^N\op t_\alpha,\qquad
- t_{ij}=\mel i{\op t}j.
-\end{equation}
-The completeness of the one-particle basis gives
-\begin{equation}
-\op t=\sum_{ij}t_{ij}\ket i\bra j,\qquad
-\op{\mathcal O}=\sum_{ij}t_{ij}\left(\sum_{\alpha=1}^N\ket i_\alpha\bra j_\alpha\right).
-\end{equation}
-The operator in parentheses removes one particle from $\ket j$ and returns one in $\ket i$. On a bosonic occupation state with $i\ne j$, there are $n_j$ possible removals and a corresponding symmetrization factor, which together produce
-\begin{equation}
-\begin{aligned}
-\left(\sum_{\alpha}\ket i_\alpha\bra j_\alpha\right)
- \ket{\ldots,n_i,\ldots,n_j,\ldots}_{\mathrm B}
- &=\sqrt{n_j(n_i+1)}
- \ket{\ldots,n_i+1,\ldots,n_j-1,\ldots}_{\mathrm B}\\
- &=\op a_i^\dagger\op a_j\ket{\{n_k\}}_{\mathrm B}.
-\end{aligned}
-\end{equation}
-For $i=j$ it simply counts $n_i$ particles. Since the actions agree on a complete Fock basis,
-\begin{equation}
-\boxed{\op{\mathcal O}=\sum_{ij}t_{ij}\op a_i^\dagger\op a_j.}
-\end{equation}
-The noninteracting Hamiltonian above follows by setting $t_{ij}=\epsilon_i\delta_{ij}$. Notice the operator order: first the particle is removed from $j$, and then one is created in $i$.
-
-\subsection*{5) Two-particle interactions}
-
-For a symmetric pair potential $V(x_1,x_2)=V(x_2,x_1)$, the first-quantized operator counts each unordered pair once:
-\begin{equation}
-\op V=\sum_{\alpha<\beta}V(\op x_\alpha,\op x_\beta)
- =\frac12\sum_{\alpha\ne\beta}V(\op x_\alpha,\op x_\beta).
-\end{equation}
-Introduce the \emph{unsymmetrized} orbital matrix elements
-\begin{equation}
-V_{ij;kl}=\int\dd x\,\dd y\,
-  \varphi_i^*(x)\varphi_j^*(y)V(x,y)\varphi_k(x)\varphi_l(y).
-\end{equation}
-They obey $V_{ij;kl}=V_{ji;lk}$ for a symmetric interaction. Acting on an occupation state with the ordered product $\op a_l\op a_k$ removes the two incoming particles, and $\op a_i^\dagger\op a_j^\dagger$ inserts the two outgoing particles. Summing over the orbital indices exactly reconstructs the matrix elements of $\sum_{\alpha\ne\beta}V_{\alpha\beta}$; the factor $1/2$ removes double counting. Thus
-\begin{equation}
-\boxed{\op V=\frac12\sum_{ijkl}V_{ij;kl}
-\op a_i^\dagger\op a_j^\dagger\op a_l\op a_k.}
-\end{equation}
-The ordering of $k,l$ on the right is deliberate and will be retained for fermions. This formula uses unsymmetrized matrix elements; antisymmetrizing those matrix elements would change the appropriate prefactor and indexing conventions.
-
-\interactiveguide{IC-06-03}{Bosonic Fock occupations}{After constructing the bosonic ladder operators, apply creation and annihilation to different number states. Check the $sqrt{n+1}$ and $sqrt n$ factors by evaluating state norms and commutators.}
+\interactiveguide{IC-06-03}{Bosonic Fock occupations}{After deriving the ladder operators, apply them to number states and check the square-root factors, the norm of each result, and the commutator for the same and different modes.}

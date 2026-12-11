@@ -1,74 +1,131 @@
-% AUTHOR'S CLASSROOM HANDOUT: 1.2 (two pages), prepared 2024-01-11.
+% AUTHOR'S CLASSROOM HANDOUT: 1.2, prepared 2024-01-11.
 \section{Completely Symmetric and Antisymmetric States}
 
-Let $\{\ket i\}$ be an orthonormal one-particle basis. An ordered basis vector in the $N$-particle tensor-product space is
+We know the exchange symmetry required of a physical state. How can we construct such a state from an arbitrary list of occupied orbitals? We first solve the problem for two particles, then generalize to $N$ particles. Throughout, Latin indices $i,j,k,l$ label orthonormal one-particle orbitals; Greek indices $\alpha,\beta$ label particle tensor factors. In particular,
 \begin{equation}
-\ket{i_1,\ldots,i_N}:=\ket{i_1}_1\otimes\cdots\otimes\ket{i_N}_N.
+\ket{i_1,\ldots,i_N}
+=\ket{i_1}_1\otimes\cdots\otimes\ket{i_N}_N,\qquad
+\braket{i_1,\ldots,i_N}{j_1,\ldots,j_N}=\prod_{\alpha=1}^N\delta_{i_\alpha j_\alpha}.
 \end{equation}
-Write the sum of the permutation operators as
-\begin{equation}
-\op{\mathcal S}_\pm=\frac1{\sqrt{N!}}
-  \sum_{P\in S_N}[\operatorname{sgn}(P)]_\pm\op P,
-\end{equation}
-where $[\operatorname{sgn}(P)]_+=1$ and $[\operatorname{sgn}(P)]_-=\operatorname{sgn}(P)$. We deliberately use $\mathcal S$ for the unnormalized sum with the square-root prefactor; normalized projectors are introduced below. Changing variables $Q=PP'$ in the group sum yields
-\begin{equation}
-\op P'\op{\mathcal S}_+=\op{\mathcal S}_+\op P'=\op{\mathcal S}_+,
-\qquad
-\op P'\op{\mathcal S}_-=\op{\mathcal S}_-\op P'
- =\operatorname{sgn}(P')\op{\mathcal S}_-.
-\end{equation}
-Consequently $\op{\mathcal S}_+\ket{i_1,\ldots,i_N}$ is symmetric and $\op{\mathcal S}_-\ket{i_1,\ldots,i_N}$ is antisymmetric. They are also orthogonal for $N>1$: an exchange $P_{12}$ preserves the first state and reverses the sign of the second, so their overlap equals its own negative.
 
-\subsection*{1) The symmetrization and antisymmetrization projectors}
+\subsection*{1) Two particles: why the normalization depends on occupation}
 
-Introduce the actual orthogonal projectors
+For two distinct orbitals $i\ne j$, a symmetric and an antisymmetric state are
 \begin{equation}
-\boxed{\op{\mathcal P}_\pm=\frac1{N!}
-    \sum_{P\in S_N}[\operatorname{sgn}(P)]_\pm\op P.}
+\ket{\Psi_\pm}=\frac{\ket{i,j}\pm\ket{j,i}}{\sqrt2}.
 \end{equation}
-Their defining properties follow directly from the group multiplication law:
+The norm of the unnormalized sum is
 \begin{equation}
-\op{\mathcal P}_\pm^\dagger=\op{\mathcal P}_\pm,
-\qquad\op{\mathcal P}_\pm^2=\op{\mathcal P}_\pm,
-\qquad\op{\mathcal P}_+\op{\mathcal P}_-=0\quad(N>1).
+\begin{aligned}
+\|\ket{i,j}\pm\ket{j,i}\|^2
+&=\braket{i,j}{i,j}+\braket{j,i}{j,i}
+\pm\braket{i,j}{j,i}\pm\braket{j,i}{i,j}\\
+&=2\pm2\delta_{ij}.
+\end{aligned}
 \end{equation}
-For example, in the square of the plus projector, for each fixed $R\in S_N$ there are $N!$ pairs $(P,Q)$ with $PQ=R$; therefore
+This formula also handles repeated orbitals. If $i=j$, the symmetric sum is $2\ket{i,i}$, which must be divided by 2 rather than $\sqrt2$. The antisymmetric sum is zero. Thus a normalized two-boson state can be written as
 \begin{equation}
-\op{\mathcal P}_+^2
-=\frac1{(N!)^2}\sum_{P,Q}\op{PQ}
-=\frac1{N!}\sum_R\op R=\op{\mathcal P}_+.
+\ket{\Psi_{\mathrm B}}=
+\frac{\ket{i,j}+\ket{j,i}}{\sqrt{2(1+\delta_{ij})}}.
 \end{equation}
-For the minus projector the factor $\operatorname{sgn}(P)\operatorname{sgn}(Q)=\operatorname{sgn}(PQ)$ yields the identical argument. Every completely symmetric state can be written as a linear combination of projected ordered basis states, since the identity resolution can be inserted before projection.
+The antisymmetric expression exists as a normalized state only for distinct orbitals. This difference in normalization is the origin of the occupation factorials in the general formula.
 
-\subsection*{2) Normalization and repeated orbital occupation}
+\subsection*{2) Constructing symmetry projectors for arbitrary particle number}
 
-Suppose the ordered list $(i_1,\ldots,i_N)$ contains the orbital $i$ precisely $n_i$ times, with $\sum_i n_i=N$. For bosons, there are $N!/\prod_i n_i!$ distinct permutations of that list, and every distinct ordered product occurs $\prod_i n_i!$ times in the full permutation sum. The norm is therefore
+For $N$ particles the analog of adding both two-particle assignments is to add all $N!$ permutations of the ordered product. To obtain an antisymmetric state, attach a minus sign to every odd permutation. Define
 \begin{equation}
-\left\|\sum_{P\in S_N}\op P\ket{i_1,\ldots,i_N}\right\|^2
-   =N!\prod_i n_i!.
+\chi_+(P)=1,\qquad \chi_-(P)=\operatorname{sgn}(P),\qquad
+\op{\mathcal P}_\pm=\frac1{N!}\sum_{P\in S_N}\chi_\pm(P)\op P .
 \end{equation}
-Thus the normalized Bose state is
+The factor $1/N!$ is chosen to make the operator a projector, not to normalize an arbitrary output ket. Both sign functions satisfy $\chi_\pm(PQ)=\chi_\pm(P)\chi_\pm(Q)$ and $\chi_\pm(P^{-1})=\chi_\pm(P)$.
+
+To check that the output has the required exchange symmetry, multiply by a permutation $\op Q$ and set $R=QP$. As $P$ runs through the group, so does $R$:
+\begin{equation}
+\begin{aligned}
+\op Q\op{\mathcal P}_\pm
+&=\frac1{N!}\sum_P\chi_\pm(P)\op{QP}\\
+&=\frac1{N!}\sum_R\chi_\pm(Q^{-1}R)\op R
+=\chi_\pm(Q)\op{\mathcal P}_\pm .
+\end{aligned}
+\end{equation}
+Thus $\op{\mathcal P}_\pm\ket\Psi$ has the required symmetry whenever it is nonzero. If $\ket\Psi$ already has that symmetry, each term $\chi_\pm(P)\op P\ket\Psi$ equals $\ket\Psi$, so $\op{\mathcal P}_\pm\ket\Psi=\ket\Psi$. This proves that applying the operator twice is equivalent to applying it once. Explicitly,
+\begin{equation}
+\op{\mathcal P}_\pm^2
+=\frac1{(N!)^2}\sum_{P,Q}\chi_\pm(PQ)\op{PQ}
+=\frac1{N!}\sum_R\chi_\pm(R)\op R
+=\op{\mathcal P}_\pm,
+\end{equation}
+since for every $R$ there are $N!$ choices of $P$ and exactly one $Q=P^{-1}R$. Taking the adjoint and relabeling $R=P^{-1}$ also gives
+\begin{equation}
+\op{\mathcal P}_\pm^\dagger
+=\frac1{N!}\sum_P\chi_\pm(P)\op P^{-1}
+=\op{\mathcal P}_\pm .
+\end{equation}
+For $N>1$, symmetric and antisymmetric vectors have zero overlap: exchange two factors in both vectors, use preservation of the inner product, and obtain an overlap equal to its negative. Consequently $\op{\mathcal P}_+\op{\mathcal P}_-=0$.
+
+The handout also uses the scaled symmetrization sum
+\begin{equation}
+\op{\mathcal S}_\pm=\sqrt{N!}\,\op{\mathcal P}_\pm
+=\frac1{\sqrt{N!}}\sum_P\chi_\pm(P)\op P.
+\end{equation}
+This is a scaled projector, not itself an orthogonal projector for $N>1$. It produces a normalized state from a list of distinct orbitals. We now determine what happens when orbitals repeat.
+
+\subsection*{3) Bosons: counting distinct assignments}
+
+Take three bosons, two in orbital $i$ and one in orbital $j\ne i$. The six permutations of $\ket{i,i,j}$ yield only three distinct products:
+\begin{equation}
+\sum_{P\in S_3}\op P\ket{i,i,j}
+=2(\ket{i,i,j}+\ket{i,j,i}+\ket{j,i,i}).
+\end{equation}
+Each product appears twice because interchanging the two copies of $i$ leaves it unchanged. The three products are mutually orthogonal, so the squared norm of the sum is $4\times3=12$. The normalized state is therefore $(\ket{i,i,j}+\ket{i,j,i}+\ket{j,i,i})/\sqrt3$.
+
+Now let $n_i$ be the number of times orbital $i$ occurs in the list $(i_1,\ldots,i_N)$, with $\sum_i n_i=N$. For any one distinct assignment, the $n_i!$ permutations of the identical copies of orbital $i$ do not alter that assignment. The number of permutations producing each assignment is therefore $\prod_i n_i!$. Since there are $N!$ permutations in total, the number of distinct assignments is $N!/\prod_i n_i!$. Every pair of different assignments is orthogonal. Hence
+\begin{equation}
+\begin{aligned}
+\left\|\sum_P\op P\ket{i_1,\ldots,i_N}\right\|^2
+&=\frac{N!}{\prod_i n_i!}\left(\prod_i n_i!\right)^2\\
+&=N!\prod_i n_i!.
+\end{aligned}
+\end{equation}
+Dividing by the norm gives the normalized state
 \begin{equation}
 \boxed{\ket{\{n_i\}}_{\mathrm B}
-  =\frac1{\sqrt{N!\prod_i n_i!}}
-    \sum_{P\in S_N}\op P\ket{i_1,\ldots,i_N}.}
+=\frac1{\sqrt{N!\prod_i n_i!}}\sum_P\op P\ket{i_1,\ldots,i_N}.}
+\label{eq:normalized-boson-permutation}
 \end{equation}
-In terms of the handout's $\op{\mathcal S}_+$, this is $\ket{\{n_i\}}_{\mathrm B}
-=\op{\mathcal S}_+\ket{i_1,\ldots,i_N}/\sqrt{\prod_i n_i!}$. This factorial is essential whenever an orbital is occupied more than once.
+Equivalently it equals $\op{\mathcal S}_+\ket{i_1,\ldots,i_N}/\sqrt{\prod_i n_i!}$. The order of the starting list no longer matters, because a different order merely relabels the terms of the full permutation sum.
 
-For fermions, if $i_a=i_b$ for $a\ne b$, the exchanged ordered product is unchanged but the antisymmetrization sign is reversed, giving zero. Therefore all occupied orbitals must be distinct. For distinct $i_1,\ldots,i_N$, every ordered product in the permutation sum is orthogonal to every other, and
+\subsection*{4) Fermions: cancellation and the Slater determinant}
+
+For fermions we add the permutations with signs. Suppose the original list contains two identical orbitals in factors $\alpha,\beta$. Then $\op P_{\alpha\beta}\ket{i_1,\ldots,i_N}=\ket{i_1,\ldots,i_N}$. Each term in the signed sum can be paired with the term indexed by $PP_{\alpha\beta}$: their kets are identical, but their signs are opposite. Every pair cancels, and the entire antisymmetrization vanishes.
+
+If all orbitals are distinct, the $N!$ permuted products are orthogonal. Their coefficients have modulus one, so the squared norm of the signed sum is $N!$. Choose the order $i_1<\cdots<i_N$ once and for all, and define
 \begin{equation}
 \boxed{\ket{i_1,\ldots,i_N}_{\mathrm F}
-=\frac1{\sqrt{N!}}\sum_{P\in S_N}
-     \operatorname{sgn}(P)\op P\ket{i_1,\ldots,i_N}.}
+=\frac1{\sqrt{N!}}\sum_P\operatorname{sgn}(P)\op P\ket{i_1,\ldots,i_N}.}
+\label{eq:normalized-fermion-permutation}
 \end{equation}
-In coordinate representation the same expression is the normalized Slater determinant,
+Reordering the list changes only the sign of the state according to the parity of that reordering. A fixed order therefore fixes the otherwise arbitrary phase of every occupation basis vector.
+
+Let $\varphi_i(x)=\braket{x}{i}$, where $x$ denotes the full one-particle coordinate. Project the antisymmetric ket onto $\bra{x_1,\ldots,x_N}$. For $N=2$ this gives
+\begin{equation}
+\Psi_{\mathrm F}(x_1,x_2)=\frac{\varphi_{i_1}(x_1)\varphi_{i_2}(x_2)
+-\varphi_{i_2}(x_1)\varphi_{i_1}(x_2)}{\sqrt2}.
+\end{equation}
+This is a two-by-two determinant divided by $\sqrt2$. For arbitrary $N$, the permutation expansion of a determinant is exactly the signed sum above:
 \begin{equation}
 \Psi_{\mathrm F}(x_1,\ldots,x_N)
-=\frac1{\sqrt{N!}}\det\!\begin{pmatrix}
+=\frac1{\sqrt{N!}}\det
+\begin{pmatrix}
 \varphi_{i_1}(x_1)&\cdots&\varphi_{i_N}(x_1)\\
-\vdots&\ddots&\vdots\\
+\vdots&&\vdots\\
 \varphi_{i_1}(x_N)&\cdots&\varphi_{i_N}(x_N)
 \end{pmatrix}.
 \end{equation}
-The variable $x$ may include spin as well as position. Both constructions provide complete orthonormal bases of their respective symmetric and antisymmetric $N$-particle sectors. The next chapter assembles sectors with different $N$ into Fock space and derives operator rules directly from these states.
+Rows correspond to coordinates and columns to orbitals. Swapping rows exchanges particles and reverses the sign; repeating a column produces zero. This is the Slater determinant.
+
+\subsection*{5) From orbital lists to occupation numbers}
+
+Different occupation lists have no ordered product in common, so the corresponding normalized states are orthogonal. To see completeness, expand any physical state in the full ordered tensor-product basis and apply the appropriate symmetry projector to both sides. The projected basis vectors are either zero or multiples of the normalized states constructed above. Thus these states span their respective physical sectors.
+
+For bosons $n_i$ can be any nonnegative integer; for fermions $n_i=0,1$. In either case the list $\{n_i\}$ determines the physical basis state, with the fixed orbital-order convention for fermions. We no longer need to say which labeled particle occupies a particular orbital. The next section uses this description to construct operators that add and remove occupation from an orbital.

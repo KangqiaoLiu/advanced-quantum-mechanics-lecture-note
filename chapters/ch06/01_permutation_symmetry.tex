@@ -1,103 +1,142 @@
-% AUTHOR'S CLASSROOM HANDOUT: 1.1 (five pages), prepared 2024-01-10.
-% Phase-R replacement: mathematical organization follows the instructor's own lectures.
+% AUTHOR'S CLASSROOM HANDOUT: 1.1, prepared 2024-01-10.
 \section{Identical Particles and Permutation Symmetry}
 
-In a system of identical particles, all particles have the same intrinsic properties: mass, charge, spin, and any other labels that identify the species. The spin--statistics connection is established in relativistic quantum field theory: integer-spin particles obey Bose--Einstein statistics, while half-integer-spin particles obey Fermi--Dirac statistics. Our immediate purpose is to understand how these two classes arise in the state space of a many-particle system. The analysis begins with permutations of particle labels.
+Until now we have used tensor products to describe composite systems. If the two subsystems are different, for example an electron and a proton, there is a physical meaning to the label of each subsystem. But what if both particles are electrons? We can still use two tensor factors to perform calculations. We must now understand which parts of that description correspond to measurable properties and which parts depend merely on the labels we have chosen.
 
-\subsection*{1) States, observables, and permutations}
+\subsection*{1) Why exchange symmetry matters}
 
-Consider $N$ identical particles with particle labels $1,\ldots,N$. Their Hamiltonian is symmetric under exchanging the particle labels, including the associated spatial and spin coordinates. A many-body wavefunction is written
+Let $\ket a$ and $\ket b$ be orthonormal one-particle orbitals (a one-particle orbital here specifies the complete one-particle state, including spin if relevant). In the labeled tensor-product space the two vectors
 \begin{equation}
-\Psi(1,2,\ldots,N),
+\ket{a,b}=\ket a_1\otimes\ket b_2,\qquad
+\ket{b,a}=\ket b_1\otimes\ket a_2
 \end{equation}
-where each argument collectively denotes the coordinates of one particle. Define the exchange operator $\op P_{ij}$ by
-\begin{equation}
-\op P_{ij}\Psi(1,\ldots,i,\ldots,j,\ldots,N)
-   =\Psi(1,\ldots,j,\ldots,i,\ldots,N).
-\end{equation}
-Exchanging two particles twice restores the original state, hence
-\begin{equation}
-\op P_{ij}^{\,2}=\mathbf1,\qquad \op P_{ij}^{-1}=\op P_{ij}.
-\end{equation}
-The Hamiltonian commutes with every permutation operator:
-\begin{equation}
-\boxed{[\op H,\op P]=0,\qquad P\in S_N.}
-\end{equation}
-Here $S_N$ is the symmetric group consisting of the $N!$ permutations of $N$ objects. Any permutation is a product of elementary transpositions; its parity is even or odd according to the parity of the number of transpositions in such a decomposition. Different decompositions have the same parity.
+are orthogonal. They assign the two orbitals to different tensor factors. For identical particles, however, the statement that there is one particle in $a$ and one in $b$ is independent of these assignments. We need a mathematical rule for exchanging the assignments.
 
-On the many-particle Hilbert space each permutation is represented by a unitary operator. To see this, let the inner product be the integral over all particle coordinates. Relabeling dummy integration variables gives
+For $N$ particles, write a coordinate-space wavefunction as $\Psi(x_1,\ldots,x_N)$, where $x_\alpha$ collects the spatial and spin coordinates of tensor factor $\alpha$. Integration over $x_\alpha$ below includes summation over discrete spin coordinates. In the general notation list the exchange operator is written $\op P_{ij}$. Here we use Greek indices for particle factors, reserving Latin indices for one-particle orbitals throughout this chapter. Define the exchange operator $\op P_{\alpha\beta}$ by
+\begin{equation}
+(\op P_{\alpha\beta}\Psi)(x_1,\ldots,x_\alpha,\ldots,x_\beta,\ldots,x_N)
+=\Psi(x_1,\ldots,x_\beta,\ldots,x_\alpha,\ldots,x_N).
+\end{equation}
+In particular, $\op P_{12}\ket{a,b}=\ket{b,a}$. Two exchanges restore the original arguments, so
+\begin{equation}
+\op P_{\alpha\beta}^2=\mathbf1,\qquad
+\op P_{\alpha\beta}^{-1}=\op P_{\alpha\beta}.
+\end{equation}
+An arbitrary permutation $P$ of the $N$ tensor factors is represented by $\op P$. The $N!$ permutations form the symmetric group $S_N$. Every permutation can be decomposed into exchanges of two factors. The parity of the number of exchanges does not depend on the decomposition; we write its sign as $\operatorname{sgn}(P)=+1$ for an even permutation and $-1$ for an odd permutation.
+
+A permutation preserves the inner product. Indeed, changing the integration variables by the same relabeling in both wavefunctions gives
 \begin{equation}
 \begin{aligned}
-\braket{\Psi}{\op P\Phi}
- &=\int\dd 1\cdots\dd N\,\Psi^*(1,\ldots,N)
-      (\op P\Phi)(1,\ldots,N)\\
- &=\braket{\op P^{-1}\Psi}{\Phi},
+\braket{\op P\Psi}{\op P\Phi}
+&=\int\dd x_1\cdots\dd x_N\,
+(\op P\Psi)^*(x_1,\ldots,x_N)(\op P\Phi)(x_1,\ldots,x_N)\\
+&=\int\dd x_1\cdots\dd x_N\,
+\Psi^*(x_1,\ldots,x_N)\Phi(x_1,\ldots,x_N)
+=\braket\Psi\Phi .
 \end{aligned}
 \end{equation}
-so $\op P^\dagger=\op P^{-1}$. In particular, $\op P_{ij}$ is Hermitian as well as unitary, and its eigenvalues are $+1$ or $-1$.
-
-An observable that treats identical particles identically is invariant under relabeling, and therefore
+Therefore $\op P^\dagger\op P=\mathbf1$, or $\op P^\dagger=\op P^{-1}$. Since an individual exchange is its own inverse, $\op P_{\alpha\beta}$ is also Hermitian. For an exchange eigenstate $\op P_{\alpha\beta}\ket\Psi=\lambda\ket\Psi$,
 \begin{equation}
-\boxed{\op P^{-1}\op A\op P=\op A,
-\qquad [\op A,\op P]=0\quad(P\in S_N).}
+\ket\Psi=\op P_{\alpha\beta}^2\ket\Psi
+=\lambda^2\ket\Psi,\qquad \lambda=\pm1.
 \end{equation}
-The converse follows immediately by multiplying the commutator by $\op P^{-1}$. Invariance of the Hamiltonian means that permutation symmetry is preserved under time evolution: for $\op U(t)=e^{-\ii\op Ht/\hbar}$,
-\begin{equation}
-\op P\op U(t)\ket\Psi=\op U(t)\op P\ket\Psi.
-\end{equation}
-Therefore, if a state is symmetric or antisymmetric at the initial time, its symmetry character remains unchanged.
+This gives two possible eigenvalues of a single exchange. We have not yet made a physical assumption about which many-particle states are allowed.
 
-\subsection*{2) Examples: two and three particles}
+\subsection*{2) Which observables can distinguish particle labels?}
 
-For two particles, $S_2=\{\mathbf1,P_{12}\}$. Given an arbitrary wavefunction $\Psi(1,2)$, its symmetric and antisymmetric combinations are
+Suppose $\op t$ is a one-particle observable and we wish to measure its total value. For two particles the observable is
 \begin{equation}
-\Psi_\pm(1,2)\propto\Psi(1,2)\pm\Psi(2,1),
+\op A=\op t_1+\op t_2
+=\op t\otimes\mathbf1+\mathbf1\otimes\op t.
 \end{equation}
-which satisfy $\op P_{12}\Psi_\pm=\pm\Psi_\pm$ whenever the combinations are nonzero. The normalization depends on the overlap of the two terms; it is derived explicitly in the next section.
-
-The three-particle example reveals an important additional possibility. The six elements of $S_3$ are the identity, three exchanges, and two cyclic permutations. For instance,
+Exchanging the labels interchanges the two terms:
 \begin{equation}
-\op P_{12}\op P_{23}\op P_{12}=\op P_{13},\qquad
-\op P_{12}\op P_{23}\ne\op P_{23}\op P_{12}.
+\op P_{12}^{-1}\op t_1\op P_{12}=\op t_2,\qquad
+\op P_{12}^{-1}\op A\op P_{12}=\op A.
 \end{equation}
-These operators need not commute. Hence a basis of simultaneous eigenstates of \emph{all} exchange operators generally does not exist in the full distinguishable-particle tensor-product space.
-
-Take three orthonormal one-particle orbitals $\ket a,\ket b,\ket c$. Acting with all elements of $S_3$ on $\ket{abc}:=\ket a\otimes\ket b\otimes\ket c$ produces six orthonormal ordered products. This six-dimensional permutation space contains an invariant symmetric combination
+The total observable is independent of which tensor factor is called particle 1. The same requirement applies to physical observables of identical particles generally:
 \begin{equation}
-\ket{\Psi_{\mathrm s}}=\frac1{\sqrt6}
-   (\ket{abc}+\ket{acb}+\ket{bac}+\ket{bca}+\ket{cab}+\ket{cba}),
+\op P^{-1}\op A\op P=\op A
+\quad\Longleftrightarrow\quad [\op A,\op P]=0 .
 \end{equation}
-and an invariant antisymmetric combination
-\begin{equation}
-\ket{\Psi_{\mathrm a}}=\frac1{\sqrt6}
-   (\ket{abc}-\ket{acb}-\ket{bac}+\ket{bca}+\ket{cab}-\ket{cba}).
-\end{equation}
-They transform as $\op P\ket{\Psi_{\mathrm s}}=\ket{\Psi_{\mathrm s}}$ and $\op P\ket{\Psi_{\mathrm a}}=\operatorname{sgn}(P)\ket{\Psi_{\mathrm a}}$.
-
-There are also states in this six-dimensional space that transform into \emph{linear combinations of one another} under permutations. These form two copies of the two-dimensional standard irreducible representation of $S_3$. Two orthonormal vectors in the remaining four-dimensional complement are
-\begin{equation}
-\begin{aligned}
-\ket{u_1}&=\frac{1}{\sqrt6}
-   (2\ket{abc}-\ket{bca}-\ket{cab}),\\
-\ket{u_2}&=\frac{1}{\sqrt2}(\ket{bca}-\ket{cab}).
-\end{aligned}
-\end{equation}
-Permutation operators mix vectors in this four-dimensional complement. By choosing appropriate two-dimensional invariant subspaces, each permutation is represented by a $2\times2$ matrix rather than a single overall sign. More abstractly, the six-dimensional regular representation decomposes as
-\begin{equation}
-\mathbf6\simeq\mathbf1_{\mathrm s}\oplus
-\mathbf1_{\mathrm a}\oplus\mathbf2\oplus\mathbf2,\qquad
-1^2+1^2+2^2=6.
-\end{equation}
-This example explains why permutation-group symmetry alone permits mathematical representations beyond the completely symmetric and completely antisymmetric ones. In the usual nonrelativistic treatment of ordinary identical bosons and fermions, we select the corresponding one-dimensional sectors as the physical exchange-symmetry postulate. Its relation to particle spin is supplied by the spin--statistics theorem under its relativistic assumptions.
-
-\subsection*{3) Permutation-invariant subspaces}
-
-A subspace $\mathcal V$ is invariant under a representation of $S_N$ if $\op P\mathcal V\subseteq\mathcal V$ for every $P\in S_N$. Symmetric and antisymmetric states constitute two especially simple invariant subspaces. The physical action of a permutation never changes measurable expectation values:
+The equivalence follows by multiplication by $\op P$ on the left. Consequently the states $\ket\Psi$ and $\op P\ket\Psi$ give identical expectation values for such observables,
 \begin{equation}
 \mel{\op P\Psi}{\op A}{\op P\Psi}
- =\mel\Psi{\op P^\dagger\op A\op P}\Psi
- =\mel\Psi{\op A}\Psi.
+=\mel\Psi{\op P^\dagger\op A\op P}\Psi
+=\mel\Psi{\op A}\Psi.
 \end{equation}
-This is the operational meaning of particle indistinguishability. The next section constructs normalized many-particle states in the two physical exchange-symmetry sectors.
+This is why the tensor-factor labels themselves are not observable particle identities. Spatial regions, spin values and occupation numbers can still be measured.
+
+For example, a Hamiltonian for identical particles with a common one-particle Hamiltonian $\op h$ and a symmetric pair interaction $\op v_{\alpha\beta}=\op v_{\beta\alpha}$ is
+\begin{equation}
+\op H=\sum_{\alpha=1}^N\op h_\alpha+
+\sum_{\alpha<\beta}\op v_{\alpha\beta}.
+\label{eq:identical-first-quantized-h}
+\end{equation}
+A permutation rearranges the one-particle terms and the unordered pairs without changing either sum. Hence $[\op H,\op P]=0$. For a time-independent Hamiltonian this also implies
+\begin{equation}
+\op P\op U(t)=\op U(t)\op P,\qquad
+\op U(t)=e^{-\ii\op Ht/\hbar},
+\end{equation}
+because $\op P$ commutes with every power of $\op H$ in the exponential series. If $\op P\ket{\Psi(0)}=\lambda_P\ket{\Psi(0)}$, then
+\begin{equation}
+\op P\ket{\Psi(t)}
+=\op U(t)\op P\ket{\Psi(0)}
+=\lambda_P\ket{\Psi(t)}.
+\end{equation}
+Thus any definite exchange symmetry of the initial state is preserved by the dynamics.
+
+\subsection*{3) The boson and fermion postulate}
+
+For two particles in distinct orbitals, the exchange eigenstates can be constructed by adding and subtracting the two assignments:
+\begin{equation}
+\ket{\Psi_\pm}=\frac{\ket{a,b}\pm\ket{b,a}}{\sqrt2}.
+\end{equation}
+The two terms are orthogonal, which gives the factor $1/\sqrt2$. Applying $\op P_{12}$ interchanges them, so $\op P_{12}\ket{\Psi_\pm}=\pm\ket{\Psi_\pm}$.
+
+For ordinary identical particles in three spatial dimensions we impose the exchange-symmetry postulate: bosonic states are symmetric under every exchange, and fermionic states are antisymmetric under every exchange. Since arbitrary permutations are products of exchanges, the postulate is equivalent to
+\begin{equation}
+\op P\ket{\Psi_{\mathrm B}}=\ket{\Psi_{\mathrm B}},\qquad
+\op P\ket{\Psi_{\mathrm F}}=\operatorname{sgn}(P)\ket{\Psi_{\mathrm F}}
+\quad(P\in S_N).
+\end{equation}
+Integer-spin particles are bosons and half-integer-spin particles are fermions under the assumptions of the relativistic spin--statistics theorem. We take this physical result as input here. The commutation of observables with permutations alone does not prove that these are the only possible mathematical symmetry sectors.
+
+A useful consequence can already be seen with two particles. If $a=b$, the antisymmetric combination $\ket{a,a}-\ket{a,a}$ vanishes. Two identical fermions cannot occupy the same complete one-particle orbital. This does not forbid two electrons from occupying the same spatial orbital if their spin states differ.
+
+For example, if both electrons occupy the same spatial orbital $\varphi(\vect r)$, the spatial product $\varphi(\vect r_1)\varphi(\vect r_2)$ is symmetric. The spin part must therefore be antisymmetric:
+\begin{equation}
+\ket{\chi_{\mathrm s}}=
+\frac{\ket{\uparrow,\downarrow}-\ket{\downarrow,\uparrow}}{\sqrt2}.
+\end{equation}
+The product of the symmetric spatial factor and this antisymmetric spin factor is antisymmetric under exchange of both coordinates and spins. Conversely, the symmetric spin triplet requires an antisymmetric spatial factor. Exchange symmetry applies to the full state.
+
+\subsection*{4) Further reading: why the exchange postulate is additional physical input}
+
+For three particles, the exchanges no longer all commute. For example, acting from right to left on $\ket{a,b,c}$ gives
+\begin{equation}
+\begin{aligned}
+\op P_{12}\op P_{23}\ket{a,b,c}&=\ket{c,a,b},\\
+\op P_{23}\op P_{12}\ket{a,b,c}&=\ket{b,c,a}.
+\end{aligned}
+\end{equation}
+The results differ for distinct orbitals. The six ordered products span a six-dimensional space. Its symmetric and antisymmetric vectors are
+\begin{equation}
+\begin{aligned}
+\ket{\Psi_{\mathrm s}}&=\tfrac1{\sqrt6}(\ket{a,b,c}+\ket{a,c,b}
++\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}+\ket{c,b,a}),\\
+\ket{\Psi_{\mathrm a}}&=\tfrac1{\sqrt6}(\ket{a,b,c}-\ket{a,c,b}
+-\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}-\ket{c,b,a}).
+\end{aligned}
+\end{equation}
+The remaining four-dimensional orthogonal complement is also invariant under permutations: if a vector is orthogonal to both displayed vectors, unitarity and their definite permutation signs imply its permuted vector remains orthogonal to them. For example,
+\begin{equation}
+\ket{u_1}=\frac{2\ket{a,b,c}-\ket{b,c,a}-\ket{c,a,b}}{\sqrt6},
+\qquad
+\ket{u_2}=\frac{\ket{b,c,a}-\ket{c,a,b}}{\sqrt2}
+\end{equation}
+are two orthonormal vectors in that complement. In group-theoretic language the six-dimensional regular representation of $S_3$ decomposes into the two one-dimensional representations and two copies of the two-dimensional standard representation. Ordinary bosons and fermions occupy the completely symmetric or completely antisymmetric sectors, respectively.
+
+We now construct normalized bases of these physical sectors. The goal is to replace the many redundant tensor-factor assignments by a description involving only occupied orbitals.
 
 \interactiveguide{IC-06-01}{Particle exchange}{After defining particle permutations, exchange two identical particles in symmetric and antisymmetric states. Compare eigenvalues of the exchange operator and check which observables are invariant.}
