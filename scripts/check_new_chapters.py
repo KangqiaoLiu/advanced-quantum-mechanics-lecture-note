@@ -25,7 +25,12 @@ require('Ten-minute lecture route' not in all_text and 'Instructor-Directed Expa
         'student prose is free from scheduling and internal-edition notes')
 require('Instructor: Kangqiao LIU' in main, 'cover instructor')
 require('\\AddToShipoutPictureBG' in main and (ROOT/'COPYRIGHT.md').exists(), 'per-page and repository copyright')
-require('\\bibliography{references/topology_qml}' in main and ref.count('doi =') == 13, '13 DOI-identified citations')
+require('\\bibliography{references/topology_qml}' in main, 'bibliography is included')
+bib_keys = re.findall(r'@\w+\s*\{\s*([^,]+),', ref)
+cited_keys = {key.strip() for group in re.findall(r'\\cite\{([^}]+)\}', all_text) for key in group.split(',')}
+require(len(bib_keys) == len(set(bib_keys)), 'unique bibliography keys')
+require(cited_keys <= set(bib_keys), 'all chapter citations resolve to bibliography entries')
+require(ref.count('doi =') >= 13, 'published references retain DOI identifiers')
 require(all((ROOT/'chapters'/f).exists() for f in ['ch06/03_bosons.tex','ch06/04_fermions.tex','ch08/05_quantum_pumping.tex','ch09/04_worked_models.tex']), 'all substantive modules exist')
 
 require(main.index(r'\input{chapters/ch02/01_time_evolution}') < main.index(r'\input{chapters/ch01/03a_nonhermitian_dimer}') < main.index(r'\input{chapters/ch02/02_pictures_ehrenfest}'), 'non-Hermitian model follows the Schrödinger equation')
