@@ -89,3 +89,30 @@ V_{ji;ji}&\op a_j^\dagger\op a_i^\dagger\op a_i\op a_j &+1
 Multiplying by the factor $1/2$ in Eq.~\eqref{eq:second-quantized-two-body} gives exactly $V_{ij;ij}-V_{ij;ji}$. For two bosons in distinct orbitals the same four operator products each have expectation $+1$: each annihilation removes a particle from a singly occupied orbital and each creation inserts into an empty orbital, giving unit coefficients. The result is $V_{ij;ij}+V_{ij;ji}$, in agreement with expanding the normalized symmetric state. Thus the difference between the two statistics arises directly from the commutation or anticommutation rules. The same unsymmetrized integrals and the same prefactor apply to both.
 
 \interactiveguide{IC-06-04}{Fermionic ordering signs}{After the explicit sign calculation, change the occupations and the order of the fermionic operators. Count the occupied lower-index modes and verify the signs and final occupation state.}
+
+\subsection*{Further reading: permutation symmetry for three particles}
+
+For three particles, the exchanges no longer all commute. For example, acting from right to left on $\ket{a,b,c}$ gives
+\begin{equation}
+\begin{aligned}
+\op P_{12}\op P_{23}\ket{a,b,c}&=\ket{c,a,b},\\
+\op P_{23}\op P_{12}\ket{a,b,c}&=\ket{b,c,a}.
+\end{aligned}
+\end{equation}
+The results differ for distinct orbitals. The six ordered products span a six-dimensional space. Its symmetric and antisymmetric vectors are
+\begin{equation}
+\begin{aligned}
+\ket{\Psi_{\mathrm s}}&=\tfrac1{\sqrt6}(\ket{a,b,c}+\ket{a,c,b}
++\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}+\ket{c,b,a}),\\
+\ket{\Psi_{\mathrm a}}&=\tfrac1{\sqrt6}(\ket{a,b,c}-\ket{a,c,b}
+-\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}-\ket{c,b,a}).
+\end{aligned}
+\end{equation}
+The remaining four-dimensional orthogonal complement is also invariant under permutations: if a vector is orthogonal to both displayed vectors, unitarity and their definite permutation signs imply its permuted vector remains orthogonal to them. For example,
+\begin{equation}
+\ket{u_1}=\frac{2\ket{a,b,c}-\ket{b,c,a}-\ket{c,a,b}}{\sqrt6},
+\qquad
+\ket{u_2}=\frac{\ket{b,c,a}-\ket{c,a,b}}{\sqrt2}
+\end{equation}
+are two orthonormal vectors in that complement. In group-theoretic language the six-dimensional regular representation of $S_3$ decomposes into the two one-dimensional representations and two copies of the two-dimensional standard representation. Ordinary bosons and fermions occupy the completely symmetric or completely antisymmetric sectors, respectively.
+

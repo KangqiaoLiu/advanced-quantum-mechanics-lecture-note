@@ -1,9 +1,9 @@
 % AUTHOR'S CLASSROOM HANDOUT: 1.1, prepared 2024-01-10.
 \section{Identical Particles and Permutation Symmetry}
 
-Our goal in this chapter is to express the Hamiltonian of interacting identical particles using operators that add and remove particles in single-particle orbitals. To understand why this reformulation is useful, we must first understand the role of particle labels.
+Consider a system of many electrons. Its energy depends on the motion of each electron and the interaction between each pair. We will build a basis specified by the number of particles in each orbital and express the Hamiltonian using operators that change these occupations.
 
-Until now we have used tensor products to describe composite systems. If the two subsystems are different, for example an electron and a proton, there is a physical meaning to the label of each subsystem. But what if both particles are electrons? We can still use two tensor factors to perform calculations. We must now understand which parts of that description correspond to measurable properties and which parts depend merely on the labels we have chosen.
+Recall the tensor-product description of composite systems. For an electron and a proton we can associate a tensor factor with each species. For two identical electrons the factors serve as mathematical labels. We begin by examining the exchange of these labels.
 
 \subsection*{1) Why exchange symmetry matters}
 
@@ -12,7 +12,7 @@ Let $\ket a$ and $\ket b$ be orthonormal one-particle orbitals (a one-particle o
 \ket{a,b}=\ket a_1\otimes\ket b_2,\qquad
 \ket{b,a}=\ket b_1\otimes\ket a_2
 \end{equation}
-are orthogonal. They assign the two orbitals to different tensor factors. For identical particles, however, the statement that there is one particle in $a$ and one in $b$ is independent of these assignments. We need a mathematical rule for exchanging the assignments.
+are orthogonal since $\braket ab\braket ba=0$. Both assignments have one particle in orbital $a$ and one in orbital $b$. To relate them, define the exchange operator $\op P_{12}$ by $\op P_{12}(\ket u_1\otimes\ket v_2)=\ket v_1\otimes\ket u_2$ and extend it linearly.
 
 For $N$ particles, write a coordinate-space wavefunction as $\Psi(x_1,\ldots,x_N)$, where $x_\alpha$ collects the spatial and spin coordinates of tensor factor $\alpha$. Integration over $x_\alpha$ below includes summation over discrete spin coordinates. In the general notation list the exchange operator is written $\op P_{ij}$. Here we use Greek indices for particle factors, reserving Latin indices for one-particle orbitals throughout this chapter. Define the exchange operator $\op P_{\alpha\beta}$ by
 \begin{equation}
@@ -42,9 +42,9 @@ Therefore $\op P^\dagger\op P=\mathbf1$, or $\op P^\dagger=\op P^{-1}$. Since an
 \ket\Psi=\op P_{\alpha\beta}^2\ket\Psi
 =\lambda^2\ket\Psi,\qquad \lambda=\pm1.
 \end{equation}
-This gives two possible eigenvalues of a single exchange. We have not yet made a physical assumption about which many-particle states are allowed.
+The two exchange eigenspaces have eigenvalues $+1$ and $-1$.
 
-\subsection*{2) Which observables can distinguish particle labels?}
+\subsection*{2) Exchange symmetry of physical observables}
 
 Suppose $\op t$ is a one-particle observable and we wish to measure its total value. For two particles the observable is
 \begin{equation}
@@ -73,9 +73,9 @@ The equivalence follows by multiplication by $\op P$ on the left. Consequently t
 =\mel\Psi{\op P^\dagger\op A\op P}\Psi
 =\mel\Psi{\op A}\Psi.
 \end{equation}
-This is why the tensor-factor labels themselves are not observable particle identities. Spatial regions, spin values and occupation numbers can still be measured.
+Physical observables such as total energy and orbital occupations are invariant under relabeling.
 
-For example, a Hamiltonian for identical particles with a common one-particle Hamiltonian $\op h$ and a symmetric pair interaction $\op v_{\alpha\beta}=\op v_{\beta\alpha}$ is
+Consider a common one-particle Hamiltonian $\op h$ and a symmetric pair interaction $\op v_{\alpha\beta}=\op v_{\beta\alpha}$. The Hamiltonian in the fixed-particle tensor-product space is called its first-quantized form:
 \begin{equation}
 \op H=\sum_{\alpha=1}^N\op h_\alpha+
 \sum_{\alpha<\beta}\op v_{\alpha\beta}.
@@ -108,9 +108,9 @@ For ordinary identical particles in three spatial dimensions we impose the excha
 \op P\ket{\Psi_{\mathrm F}}=\operatorname{sgn}(P)\ket{\Psi_{\mathrm F}}
 \quad(P\in S_N).
 \end{equation}
-Integer-spin particles are bosons and half-integer-spin particles are fermions under the assumptions of the relativistic spin--statistics theorem. We take this physical result as input here. The commutation of observables with permutations alone does not prove that these are the only possible mathematical symmetry sectors.
+Integer-spin particles are bosons and half-integer-spin particles are fermions under the assumptions of the relativistic spin--statistics theorem. We take this physical result as input here.
 
-Why do the two signs matter physically if particle labels cannot be measured? Consider the orbital $\ket u=(\ket a+\ket b)/\sqrt2$ and the physical question of whether both particles occupy it. The projector $\ket{u,u}\bra{u,u}$ is invariant under exchange. For the two normalized states above,
+To see a measurable consequence of exchange symmetry, consider the orbital $\ket u=(\ket a+\ket b)/\sqrt2$ and the physical question of whether both particles occupy it. The projector $\ket{u,u}\bra{u,u}$ is invariant under exchange. For the two normalized states above,
 \begin{equation}
 \begin{aligned}
 \braket{u,u}{\Psi_+}
@@ -120,43 +120,17 @@ Why do the two signs matter physically if particle labels cannot be measured? Co
 &=\frac{\braket ua\braket ub-\braket ub\braket ua}{\sqrt2}=0.
 \end{aligned}
 \end{equation}
-The probabilities of finding both particles in $u$ are therefore $1/2$ and zero, respectively. Exchange symmetry has measurable consequences even though the labels themselves are unobservable.
+The probabilities of finding both particles in $u$ are therefore $1/2$ and zero, respectively. The relative sign determines the interference between the two amplitudes.
 
-A useful consequence can already be seen with two particles. If $a=b$, the antisymmetric combination $\ket{a,a}-\ket{a,a}$ vanishes. Two identical fermions cannot occupy the same complete one-particle orbital. This does not forbid two electrons from occupying the same spatial orbital if their spin states differ.
+Exchange symmetry also determines the allowed orbital occupations. If $a=b$, the antisymmetric combination $\ket{a,a}-\ket{a,a}$ vanishes. This is the Pauli exclusion principle: at most one fermion can occupy each complete one-particle orbital, including its spin state.
 
 For example, if both electrons occupy the same spatial orbital $\varphi(\vect r)$, the spatial product $\varphi(\vect r_1)\varphi(\vect r_2)$ is symmetric. The spin part must therefore be antisymmetric:
 \begin{equation}
 \ket{\chi_{\mathrm s}}=
 \frac{\ket{\uparrow,\downarrow}-\ket{\downarrow,\uparrow}}{\sqrt2}.
 \end{equation}
-The product of the symmetric spatial factor and this antisymmetric spin factor is antisymmetric under exchange of both coordinates and spins. Conversely, the symmetric spin triplet requires an antisymmetric spatial factor. Exchange symmetry applies to the full state.
+Exchanging the two electrons exchanges both spatial and spin coordinates. The spatial factor contributes $+1$ and the spin factor contributes $-1$, giving the required overall sign $-1$.
 
-\subsection*{4) Further reading: why the exchange postulate is additional physical input}
-
-For three particles, the exchanges no longer all commute. For example, acting from right to left on $\ket{a,b,c}$ gives
-\begin{equation}
-\begin{aligned}
-\op P_{12}\op P_{23}\ket{a,b,c}&=\ket{c,a,b},\\
-\op P_{23}\op P_{12}\ket{a,b,c}&=\ket{b,c,a}.
-\end{aligned}
-\end{equation}
-The results differ for distinct orbitals. The six ordered products span a six-dimensional space. Its symmetric and antisymmetric vectors are
-\begin{equation}
-\begin{aligned}
-\ket{\Psi_{\mathrm s}}&=\tfrac1{\sqrt6}(\ket{a,b,c}+\ket{a,c,b}
-+\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}+\ket{c,b,a}),\\
-\ket{\Psi_{\mathrm a}}&=\tfrac1{\sqrt6}(\ket{a,b,c}-\ket{a,c,b}
--\ket{b,a,c}+\ket{b,c,a}+\ket{c,a,b}-\ket{c,b,a}).
-\end{aligned}
-\end{equation}
-The remaining four-dimensional orthogonal complement is also invariant under permutations: if a vector is orthogonal to both displayed vectors, unitarity and their definite permutation signs imply its permuted vector remains orthogonal to them. For example,
-\begin{equation}
-\ket{u_1}=\frac{2\ket{a,b,c}-\ket{b,c,a}-\ket{c,a,b}}{\sqrt6},
-\qquad
-\ket{u_2}=\frac{\ket{b,c,a}-\ket{c,a,b}}{\sqrt2}
-\end{equation}
-are two orthonormal vectors in that complement. In group-theoretic language the six-dimensional regular representation of $S_3$ decomposes into the two one-dimensional representations and two copies of the two-dimensional standard representation. Ordinary bosons and fermions occupy the completely symmetric or completely antisymmetric sectors, respectively.
-
-We now construct normalized bases of these physical sectors. The goal is to replace the many redundant tensor-factor assignments by a description involving only occupied orbitals.
+We now construct normalized bases of these physical sectors. Each basis state will be specified by its orbital occupations.
 
 \interactiveguide{IC-06-01}{Particle exchange}{After defining particle permutations, exchange two identical particles in symmetric and antisymmetric states. Compare eigenvalues of the exchange operator and check which observables are invariant.}

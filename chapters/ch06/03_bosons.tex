@@ -1,7 +1,7 @@
 % AUTHOR'S CLASSROOM HANDOUT: 1.3 Bosons, prepared 2024-01-11.
 \section{Bosons: Fock Space and Creation and Annihilation Operators}
 
-We have constructed a normalized state for each occupation list. We now want to write physical operators using these lists, without mentioning individual particle labels. The eventual goal is to express an interacting many-particle Hamiltonian in this language.
+We have constructed a normalized state for each occupation list. A hopping process transfers one particle from an occupied orbital to another. We will represent this process using two elementary operations: removing a particle from one orbital and adding a particle to another.
 
 \subsection*{1) Occupation states and Fock space}
 
@@ -10,7 +10,7 @@ For bosons, write the state associated with an occupation list as
 \ket{n_1,n_2,\ldots}_{\mathrm B},\qquad
 n_i=0,1,2,\ldots,\qquad \sum_i n_i=N.
 \end{equation}
-For example, $\ket{2,1,0,\ldots}_{\mathrm B}$ describes three particles: two in orbital 1 and one in orbital 2. The entries of this ket are occupations, not orbital labels assigned to individual particles. From the preceding section, the occupation states are orthonormal:
+For example, $\ket{2,1,0,\ldots}_{\mathrm B}$ describes three particles: two in orbital 1 and one in orbital 2. The entries count the particles in successive orbitals. From the preceding section, the occupation states are orthonormal:
 \begin{equation}
 {}_{\mathrm B}\!\braket{n_1,n_2,\ldots}{n'_1,n'_2,\ldots}_{\mathrm B}
 =\prod_i\delta_{n_i n'_i}.
@@ -21,7 +21,7 @@ An operation which removes a particle takes us from the $N$-particle space to th
 \begin{equation}
 \boxed{\mathcal F_{\mathrm B}=\bigoplus_{N=0}^{\infty}\mathcal H_N^{(\mathrm B)}.}
 \end{equation}
-For example, with two available orbitals the one-particle sector contains $\ket{1,0}_{\mathrm B},\ket{0,1}_{\mathrm B}$ and the two-particle sector contains $\ket{2,0}_{\mathrm B},\ket{1,1}_{\mathrm B},\ket{0,2}_{\mathrm B}$. The direct sum places all these states in one space without identifying states of different particle numbers. Different sectors are orthogonal. The normalized zero-particle state is the vacuum $\ket0=\ket{0,0,\ldots}$. It is not the zero vector. A Hamiltonian may conserve particle number even though we work in Fock space: removing and then adding particles can represent a process which preserves the total number.
+For example, with two available orbitals the one-particle sector contains $\ket{1,0}_{\mathrm B},\ket{0,1}_{\mathrm B}$ and the two-particle sector contains $\ket{2,0}_{\mathrm B},\ket{1,1}_{\mathrm B},\ket{0,2}_{\mathrm B}$. Different particle-number sectors are orthogonal. The normalized zero-particle state is the vacuum $\ket0=\ket{0,0,\ldots}$. It is not the zero vector. A particle transfer passes through a sector with one fewer particle and returns to the original sector after creation.
 
 \subsection*{2) Deriving the annihilation operator}
 
@@ -37,7 +37,12 @@ In particular, for the normalized symmetric state with one particle in each of t
 \end{equation}
 We keep only terms whose first factor is $i$, remove that factor, and retain their coefficients. This is a linear operation, so it also works on arbitrary superpositions.
 
-For a normalized symmetric $N$-particle state $\ket{\Psi_N}$, the notation \({}_1\bra i\ket{\Psi_N}\) means contraction of the first factor with $\bra i$, with identity on all remaining factors. It leaves an $(N-1)$-particle symmetric ket. Its squared norm equals $\mel{\Psi_N}{\ket i_1\bra i_1}{\Psi_N}$, because the adjoint of the partial bra inserts $\ket i$ in the first factor. This is the probability associated with the projector onto orbital $i$ in that factor. The label 1 is a mathematical choice; we are not proposing a measurement of an individual particle identity. Since all $N$ factors are equivalent, this expectation is the same for every factor, and
+For a normalized symmetric $N$-particle state $\ket{\Psi_N}$, the notation \({}_1\bra i\ket{\Psi_N}\) means contraction of the first factor with $\bra i$, with identity on all remaining factors. It leaves an $(N-1)$-particle symmetric ket. We want the removal operator to have squared norm equal to the expected number of particles in orbital $i$. First compute the norm of the partial inner product:
+\begin{equation}
+\big\|{}_1\bra i\ket{\Psi_N}\big\|^2
+=\mel{\Psi_N}{\ket i_1\bra i_1}{\Psi_N}.
+\end{equation}
+The right side is the expectation of the orbital projector on the first factor. The exchange symmetry derived above makes the corresponding expectation identical for every factor. Summing over all factors gives
 \begin{equation}
 \mel{\Psi_N}{\sum_{\alpha=1}^N\ket i_\alpha\bra i_\alpha}{\Psi_N}
 =N\|{}_1\bra i\ket{\Psi_N}\|^2 .
@@ -53,13 +58,13 @@ The remaining factors are relabeled $1,\ldots,N-1$. The factor $\sqrt N$ makes t
 \op a_i\frac{\ket{i,j}+\ket{j,i}}{\sqrt2}
 =\sqrt2\frac{\ket j}{\sqrt2}=\ket j.
 \end{equation}
-This is a linear operator definition, not a normalized state-update rule for a measurement.
+
 
 Let us apply this definition to an occupation state with $n_i\ge1$. Its normalized symmetric ket contains $D=N!/\prod_j n_j!$ distinct ordered products, each with coefficient $1/\sqrt D$. The products that survive the contraction are those whose first orbital is $i$. Their number is
 \begin{equation}
 D'=\frac{(N-1)!}{(n_i-1)!\prod_{j\ne i}n_j!}.
 \end{equation}
-After removing the first factor, these terms are exactly the ordered products of the occupation state with one fewer particle in $i$. In that normalized state their coefficient is $1/\sqrt{D'}$. Hence
+After removing the first factor, these terms are exactly the ordered products of the occupation state with one fewer particle in $i$. In that normalized state their coefficient is $1/\sqrt{D'}$. The sum of the surviving ordered products is $\sqrt{D'}$ times the normalized output state. Including their original coefficient $1/\sqrt D$ gives
 \begin{equation}
 \begin{aligned}
 {}_1\bra i\ket{\ldots,n_i,\ldots}_{\mathrm B}
@@ -73,7 +78,7 @@ Multiplying by $\sqrt N$ yields
 \boxed{\op a_i\ket{\ldots,n_i,\ldots}_{\mathrm B}
 =\sqrt{n_i}\ket{\ldots,n_i-1,\ldots}_{\mathrm B}\quad(n_i\ge1).}
 \end{equation}
-If $n_i=0$, no term survives and the result is the zero vector. There is no state with negative occupation.
+If $n_i=0$, no term survives and the result is the zero vector.
 
 For example, take two particles in $i$ and one in $j\ne i$. The explicit permutation sum gives
 \begin{equation}
@@ -87,7 +92,7 @@ The final normalized state has one particle in each orbital. The coefficient $\s
 
 \subsection*{3) Deriving the creation operator from its adjoint}
 
-Define $\op a_i^\dagger$ as the adjoint of $\op a_i$. Work on the span of finite occupation basis states, where all the following operations are defined. Fix all occupations other than $n_i$ and use $\ket{\ldots,n,\ldots}_{\mathrm B}$ to denote the state with $n$ particles in orbital $i$ and these fixed occupations elsewhere. Using the adjoint definition,
+To add a particle to orbital $i$, take the adjoint $\op a_i^\dagger$ of the removal operator. We evaluate its matrix elements in the occupation basis. Fix all occupations other than $n_i$ and use $\ket{\ldots,n,\ldots}_{\mathrm B}$ to denote the state with $n$ particles in orbital $i$ and these fixed occupations elsewhere. Using the adjoint definition,
 \begin{equation}
 {}_{\mathrm B}\mel{\ldots,m,\ldots}{\op a_i^\dagger}{\ldots,n,\ldots}_{\mathrm B}
 =\bigl({}_{\mathrm B}\mel{\ldots,n,\ldots}{\op a_i}{\ldots,m,\ldots}_{\mathrm B}\bigr)^*
@@ -101,7 +106,7 @@ Here $m,n$ label the occupation of orbital $i$. Matrix elements with any other o
 &=\sqrt{n+1}\ket{\ldots,n+1,\ldots}_{\mathrm B}.
 \end{aligned}
 \end{equation}
-Writing the occupation of orbital $i$ explicitly as $n_i$ gives
+Using $n_i$ for the occupation of orbital $i$, we obtain
 \begin{equation}
 \boxed{\op a_i^\dagger\ket{\ldots,n_i,\ldots}_{\mathrm B}
 =\sqrt{n_i+1}\ket{\ldots,n_i+1,\ldots}_{\mathrm B}.}
@@ -181,6 +186,6 @@ Agreement on the complete occupation basis establishes
 \begin{equation}
 \boxed{\op H_0=\sum_i\epsilon_i\op a_i^\dagger\op a_i.}
 \end{equation}
-The sum is over orbitals, not particles. For an arbitrary one-particle observable $\op t$, the corresponding additive observable is $\op{\mathcal O}=\sum_{\alpha=1}^N\op t_\alpha$. It can transfer particles between orbitals, while a two-body interaction can transfer pairs. We will derive the Fock-space expressions for both operators after introducing the fermionic algebra, so that one derivation covers both statistics.
+The Hamiltonian is now a sum over orbital energies weighted by their number operators. For a general one-particle observable $\op t$, the corresponding additive observable is $\op{\mathcal O}=\sum_{\alpha=1}^N\op t_\alpha$. It can transfer particles between orbitals, while a two-body interaction can transfer pairs. We will derive the Fock-space expressions for both operators after introducing the fermionic algebra, so that one derivation covers both statistics.
 
 \interactiveguide{IC-06-03}{Bosonic Fock occupations}{After deriving the ladder operators, apply them to number states and check the square-root factors, the norm of each result, and the commutator for the same and different modes.}

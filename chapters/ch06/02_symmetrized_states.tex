@@ -1,7 +1,7 @@
 % AUTHOR'S CLASSROOM HANDOUT: 1.2, prepared 2024-01-11.
 \section{Completely Symmetric and Antisymmetric States}
 
-We know the exchange symmetry required of a physical state. How can we construct such a state from an arbitrary list of occupied orbitals? We first solve the problem for two particles, then generalize to $N$ particles. Throughout, Latin indices $i,j,k,l$ label orthonormal one-particle orbitals; Greek indices $\alpha,\beta$ label particle tensor factors. In particular,
+We will construct normalized basis states with the exchange symmetry of bosons or fermions, starting with two particles and then extending the construction to $N$ particles. Throughout, Latin indices $i,j,k,l$ label orthonormal one-particle orbitals; Greek indices $\alpha,\beta$ label particle tensor factors. In particular,
 \begin{equation}
 \ket{i_1,\ldots,i_N}
 =\ket{i_1}_1\otimes\cdots\otimes\ket{i_N}_N,\qquad
@@ -37,7 +37,7 @@ For $N$ particles the analog of adding both two-particle assignments is to add a
 \chi_+(P)=1,\qquad \chi_-(P)=\operatorname{sgn}(P),\qquad
 \op{\mathcal P}_\pm=\frac1{N!}\sum_{P\in S_N}\chi_\pm(P)\op P .
 \end{equation}
-Why the prefactor $1/N!$? If a state already has the desired symmetry, then $\op P\ket\Psi=\chi_\pm(P)\ket\Psi$. Every term of the signed sum is therefore $\chi_\pm(P)^2\ket\Psi=\ket\Psi$. The sum contains $N!$ terms, so the prefactor makes the operator leave such a state unchanged. It is chosen to make an orthogonal projector, not to normalize an arbitrary output ket. Both sign functions satisfy $\chi_\pm(PQ)=\chi_\pm(P)\chi_\pm(Q)$ and $\chi_\pm(P^{-1})=\chi_\pm(P)$.
+To fix the prefactor, apply the operator to a state that already has the desired symmetry. For such a state, $\op P\ket\Psi=\chi_\pm(P)\ket\Psi$. Every term of the signed sum is therefore $\chi_\pm(P)^2\ket\Psi=\ket\Psi$. The sum contains $N!$ terms, so the prefactor makes the operator leave such a state unchanged. The projected ket can then be normalized to construct a basis state. Both sign functions satisfy $\chi_\pm(PQ)=\chi_\pm(P)\chi_\pm(Q)$ and $\chi_\pm(P^{-1})=\chi_\pm(P)$.
 
 To check that the output has the required exchange symmetry, multiply by a permutation $\op Q$ and set $R=QP$. As $P$ runs through the group, so does $R$:
 \begin{equation}
@@ -48,7 +48,7 @@ To check that the output has the required exchange symmetry, multiply by a permu
 =\chi_\pm(Q)\op{\mathcal P}_\pm .
 \end{aligned}
 \end{equation}
-Thus $\op{\mathcal P}_\pm\ket\Psi$ has the required symmetry whenever it is nonzero. If $\ket\Psi$ already has that symmetry, each term $\chi_\pm(P)\op P\ket\Psi$ equals $\ket\Psi$, so $\op{\mathcal P}_\pm\ket\Psi=\ket\Psi$. This proves that applying the operator twice is equivalent to applying it once. Explicitly,
+Thus every nonzero output $\op{\mathcal P}_\pm\ket\Psi$ has the required symmetry. Applying the operator again leaves its output unchanged. In the permutation sum this property reads
 \begin{equation}
 \op{\mathcal P}_\pm^2
 =\frac1{(N!)^2}\sum_{P,Q}\chi_\pm(PQ)\op{PQ}
@@ -61,14 +61,20 @@ since for every $R$ there are $N!$ choices of $P$ and exactly one $Q=P^{-1}R$. T
 =\frac1{N!}\sum_P\chi_\pm(P)\op P^{-1}
 =\op{\mathcal P}_\pm .
 \end{equation}
-For $N>1$, symmetric and antisymmetric vectors have zero overlap: exchange two factors in both vectors, use preservation of the inner product, and obtain an overlap equal to its negative. Consequently $\op{\mathcal P}_+\op{\mathcal P}_-=0$.
+For $N>1$, unitarity of exchange gives
+\begin{equation}
+\braket{\Psi_+}{\Psi_-}
+=\braket{\op P_{12}\Psi_+}{\op P_{12}\Psi_-}
+=-\braket{\Psi_+}{\Psi_-}=0.
+\end{equation}
+The two symmetry sectors are orthogonal. Consequently $\op{\mathcal P}_+\op{\mathcal P}_-=0$.
 
-The handout also uses the scaled symmetrization sum
+For constructing normalized basis states, define the scaled symmetrization operator
 \begin{equation}
 \op{\mathcal S}_\pm=\sqrt{N!}\,\op{\mathcal P}_\pm
 =\frac1{\sqrt{N!}}\sum_P\chi_\pm(P)\op P.
 \end{equation}
-This is a scaled projector, not itself an orthogonal projector for $N>1$. It produces a normalized state from a list of distinct orbitals. We now determine what happens when orbitals repeat.
+For distinct orbitals the $N!$ terms are orthogonal, so this operator produces a normalized state. We now compute the normalization for repeated orbitals.
 
 \subsection*{3) Bosons: counting distinct assignments}
 
@@ -105,7 +111,7 @@ If all orbitals are distinct, the $N!$ permuted products are orthogonal. Their c
 =\frac1{\sqrt{N!}}\sum_P\operatorname{sgn}(P)\op P\ket{i_1,\ldots,i_N}.}
 \label{eq:normalized-fermion-permutation}
 \end{equation}
-Reordering the input orbital list changes the sign of the permutation sum according to the parity of the reordering. The increasing-order convention fixes the phase of each occupation basis vector. Throughout this chapter an unsubscripted multi-entry ket denotes an ordered tensor product, whereas a ket with subscript $\mathrm B$ or $\mathrm F$ contains occupation numbers. For instance, $\ket{1,0,1}_{\mathrm F}$ means orbitals 1 and 3 are occupied, with all unlisted occupations zero; it is a two-particle state, not a three-factor tensor product.
+Reordering the input orbital list changes the sign of the permutation sum according to the parity of the reordering. The increasing-order convention fixes the phase of each occupation basis vector. Throughout this chapter an unsubscripted multi-entry ket denotes an ordered tensor product, whereas a ket with subscript $\mathrm B$ or $\mathrm F$ contains occupation numbers. For instance, $\ket{1,0,1}_{\mathrm F}$ means orbitals 1 and 3 are occupied, with all unlisted occupations zero; its particle number is $1+0+1=2$.
 
 Let $\varphi_i(x)=\braket{x}{i}$, where $x$ denotes the full one-particle coordinate. Project the antisymmetric ket onto $\bra{x_1,\ldots,x_N}$. For $N=2$ this gives
 \begin{equation}
@@ -137,4 +143,4 @@ Different occupation lists have no ordered product in common, so the correspondi
 \end{equation}
 Every projected basis vector is either zero or a multiple of one of the normalized states constructed above. Thus these states span their respective physical sectors.
 
-For bosons $n_i$ can be any nonnegative integer; for fermions $n_i=0,1$. In either case the list $\{n_i\}$ determines the physical basis state, with the fixed orbital-order convention for fermions. We no longer need to say which labeled particle occupies a particular orbital. The next section uses this description to construct operators that add and remove occupation from an orbital.
+For bosons $n_i$ can be any nonnegative integer; for fermions $n_i=0,1$. In either case the list $\{n_i\}$ determines the physical basis state, with the fixed orbital-order convention for fermions. The occupation basis specifies how many particles occupy each orbital. Next we construct operators that change those occupations.

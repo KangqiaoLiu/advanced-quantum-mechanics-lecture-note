@@ -1,7 +1,7 @@
 % AUTHOR'S CLASSROOM HANDOUT: 1.4 Fermions, prepared 2024-01-12.
 \section{Fermions: Antisymmetric States and Operator Algebra}
 
-The boson calculation used the normalized symmetric states to derive the operator algebra. We will follow the same procedure for fermions, starting from the normalized antisymmetric states. The crucial difference is that interchanging two occupied orbitals changes the sign of a fermionic state.
+We now apply the same removal operation to the normalized antisymmetric states. The permutation signs determine the coefficients of fermionic creation and annihilation.
 
 \subsection*{1) Ordered occupation states and Fock space}
 
@@ -41,7 +41,7 @@ To remove the particle in orbital 2, contract the first factor with $\bra2$. Onl
 &=-\ket{1,0,1}_{\mathrm F}.
 \end{aligned}
 \end{equation}
-The minus sign originates from moving orbital 2 past orbital 1 in the antisymmetrized list. Notice that the number of entries of the occupation ket does not decrease; its total occupation decreases by one.
+The minus sign originates from moving orbital 2 past orbital 1 in the antisymmetrized list. The final occupation list contains two particles, in orbitals 1 and 3.
 
 For arbitrary $N$, let orbital $i$ be the $r$-th occupied orbital in the ordered list. To bring it to the first position requires $r-1$ exchanges, giving the sign $(-1)^{r-1}$. The $(N-1)!$ terms that begin with $i$ form the normalized antisymmetric ket of the remaining occupied orbitals, apart from the coefficient
 \begin{equation}
@@ -64,11 +64,11 @@ All occupations except $i$ remain unchanged.
 
 Creation is again the Hermitian adjoint. Let $\ket{\ldots,0,\ldots}_{\mathrm F}$ and $\ket{\ldots,1,\ldots}_{\mathrm F}$ differ only in orbital $i$. Their lower-index occupations, and hence $\nu_i$, agree. Therefore
 \begin{equation}
-\mel{\ldots,1,\ldots}{\op a_i^\dagger}{\ldots,0,\ldots}
-=\bigl(\mel{\ldots,0,\ldots}{\op a_i}{\ldots,1,\ldots}\bigr)^*
+{}_{\mathrm F}\mel{\ldots,1,\ldots}{\op a_i^\dagger}{\ldots,0,\ldots}_{\mathrm F}
+=\bigl({}_{\mathrm F}\mel{\ldots,0,\ldots}{\op a_i}{\ldots,1,\ldots}_{\mathrm F}\bigr)^*
 =(-1)^{\nu_i}.
 \end{equation}
-Annihilation changes only the occupation of orbital $i$, so no other basis state can give a nonzero matrix element with the indicated empty-$i$ state. Annihilation never produces an occupied-$i$ state. Expanding the adjoint action in the complete occupation basis therefore gives
+The adjoint reverses this transition, inserting a particle into an empty orbital. Its matrix elements out of an occupied orbital vanish. Expanding the output in the occupation basis gives
 \begin{equation}
 \boxed{\op a_i^\dagger\ket{\ldots,n_i,\ldots}_{\mathrm F}
 =\begin{cases}
@@ -109,7 +109,7 @@ For distinct modes let $i<j$. Suppose $n_i=1$ and $n_j=0$, so both orders of the
 \ket{\ldots,0_i,\ldots,1_j,\ldots}_{\mathrm F}.
 \end{aligned}
 \end{equation}
-The subscripts $i,j$ mark the two changed occupations. The two final kets agree, but the coefficients have opposite signs. If either operation is forbidden, both orders give zero. Taking adjoints establishes the corresponding identity for $i>j$.
+The subscripts $i,j$ mark the two changed occupations. The two terms have the same final ket and opposite coefficients, so their sum vanishes. If either operation is forbidden, both orders give zero. Taking adjoints establishes the corresponding identity for $i>j$.
 
 For two annihilations with $i<j$ and both orbitals occupied, let $\ket{\ldots,0_i,\ldots,0_j,\ldots}_{\mathrm F}$ denote the state with both occupations set to zero. Annihilating in $j$ first leaves $\nu_i$ unchanged; annihilating in $i$ first decreases $\nu_j$ by one. Thus
 \begin{equation}
@@ -125,18 +125,18 @@ For two annihilations with $i<j$ and both orbitals occupied, let $\ket{\ldots,0_
 \{\op a_i^\dagger,\op a_j^\dagger\}=0,\quad
 \{\op a_i,\op a_j^\dagger\}=\delta_{ij}\mathbf1.}
 \end{equation}
-The number operators have the same expressions as for bosons,
+The first single-orbital calculation also gives the number operators:
 \begin{equation}
 \op n_i=\op a_i^\dagger\op a_i,\qquad
 \op N=\sum_i\op a_i^\dagger\op a_i,
 \end{equation}
-but their mode eigenvalues are restricted to $0,1$.
+Their mode eigenvalues are $0,1$.
 
 We have now derived both bosonic and fermionic operator algebras using the same definition of particle removal. We can use this common definition to obtain the general formulas for physical observables.
 
 \subsection*{4) Deriving the general one-body operator for both statistics}
 
-The remaining task is to show explicitly that the occupation-number description reproduces the original many-particle physics. The usual formulation in terms of a fixed number of particle coordinates is called first quantization. The equivalent formulation using creation and annihilation operators on Fock space is called second quantization. Return to the first-quantized description. A one-particle observable $\op t$ acts on a single orbital. The corresponding additive observable in the $N$-particle system is
+The formulation using creation and annihilation operators on Fock space is called second quantization. We now translate the first-quantized Hamiltonian from Section 7.1 into this form, beginning with its one-body term. A one-particle observable $\op t$ acts on a single orbital. The corresponding additive observable in the $N$-particle system is
 \begin{equation}
 \op{\mathcal O}=\sum_{\alpha=1}^N\op t_\alpha,\qquad
 t_{ij}=\mel i{\op t}j.
@@ -153,7 +153,16 @@ Insert the one-particle identity $\sum_i\ket i\bra i=\mathbf1$ on both sides of 
 \end{equation}
 The operator $\ket i_\alpha\bra j_\alpha$ changes the orbital in factor $\alpha$ from $j$ to $i$. The sum over $\alpha$ ensures that the total operation does not depend on individual particle labels. We want to show that this sum is represented by $\op a_i^\dagger\op a_j$.
 
-Let $\ket{\Phi_N},\ket{\Psi_N}$ be arbitrary states in the same $N$-particle symmetry sector (both bosonic or both fermionic). Every term in the sum has the same matrix element between these two states. To make the next step concrete, consider a two-particle state with one particle in each of two distinct orbitals $i,j$. The operator $\ket i_1\bra j_1$ acting on $(\ket{i,j}\pm\ket{j,i})/\sqrt2$ gives $\pm\ket{i,i}/\sqrt2$; acting on the second factor instead gives $\ket{i,i}/\sqrt2$. Their sum gives $\sqrt2\ket{i,i}$ for bosons and zero for fermions. These are exactly the results of $\op a_i^\dagger\op a_j$. We now prove the general equality. Indeed, an exchange of factors $1$ and $\alpha$ converts the operator on factor $\alpha$ to the operator on factor 1. It also multiplies both states by the same sign, so those signs cancel in the matrix element. Explicitly, for $\alpha\ne1$,
+Consider first a state $\ket{\Psi_\pm}=(\ket{i,j}\pm\ket{j,i})/\sqrt2$ with $i\ne j$. The two terms of the transition operator give
+\begin{equation}
+\begin{aligned}
+(\ket i_1\bra j_1)\ket{\Psi_\pm}&=\pm\frac{\ket{i,i}}{\sqrt2},\\
+(\ket i_2\bra j_2)\ket{\Psi_\pm}&=\frac{\ket{i,i}}{\sqrt2}.
+\end{aligned}
+\end{equation}
+Their sum is $\sqrt2\ket{i,i}$ for bosons and zero for fermions, exactly as obtained by $\op a_i^\dagger\op a_j$ from the occupation rules.
+
+For the general proof, let $\ket{\Phi_N},\ket{\Psi_N}$ be arbitrary states in the same $N$-particle symmetry sector. Exchanging factors 1 and $\alpha$ maps the operator on factor $\alpha$ to the operator on factor 1. Each state acquires the same exchange sign, so the product of the two signs in the matrix element is one. Explicitly, for $\alpha\ne1$,
 \begin{equation}
 \begin{aligned}
 \mel{\Phi_N}{\ket i_\alpha\bra j_\alpha}{\Psi_N}
@@ -202,7 +211,7 @@ Here $\op v$ is the same two-particle operator for each pair, and is symmetric u
 \begin{equation}
 \op V=\frac12\sum_{\alpha\ne\beta}\op v_{\alpha\beta}.
 \end{equation}
-The factor $1/2$ is already present before any creation or annihilation operators are introduced.
+The factor $1/2$ counts each unordered pair once.
 
 We now expand the two-particle operator in the ordered two-orbital product basis. Define the unsymmetrized matrix elements
 \begin{equation}
@@ -213,7 +222,7 @@ Here $i,j$ specify outgoing orbitals and $k,l$ incoming orbitals. For a coordina
 V_{ij;kl}=\int\dd x\,\dd y\,
 \varphi_i^*(x)\varphi_j^*(y)V(x,y)\varphi_k(x)\varphi_l(y).
 \end{equation}
-Symmetry implies $V_{ij;kl}=V_{ji;lk}$. Hermiticity implies $V_{ij;kl}^*=V_{kl;ij}$. These matrix elements do not include a separate exchange subtraction.
+Symmetry implies $V_{ij;kl}=V_{ji;lk}$. Hermiticity implies $V_{ij;kl}^*=V_{kl;ij}$. 
 
 Insert the two-particle identity $\sum_{ij}\ket{i,j}\bra{i,j}=\mathbf1$ on both sides of $\op v$:
 \begin{equation}
@@ -243,6 +252,8 @@ Next take the inner product of the two contracted states. Using the adjoint of $
 \begin{aligned}
 &\mel{\Phi_N}{\op a_i^\dagger\op a_j^\dagger\op a_l\op a_k}{\Psi_N}\\
 &\quad=\braket{\op a_j\op a_i\Phi_N}{\op a_l\op a_k\Psi_N}\\
+&\quad=N(N-1)\bigl({}_{12}\bra{i,j}\ket{\Phi_N}\bigr)^\dagger
+\bigl({}_{12}\bra{k,l}\ket{\Psi_N}\bigr)\\
 &\quad=N(N-1)\mel{\Phi_N}{(\ket i_1\bra k_1)
 (\ket j_2\bra l_2)}{\Psi_N}.
 \end{aligned}
@@ -252,7 +263,7 @@ For any ordered pair $\alpha,\beta$ of distinct particle factors, choose a permu
 (\ket i_\alpha\bra k_\alpha)(\ket j_\beta\bra l_\beta)
 =\op P^{-1}(\ket i_1\bra k_1)(\ket j_2\bra l_2)\op P .
 \end{equation}
-When this is placed between $\bra{\Phi_N}$ and $\ket{\Psi_N}$, the factors $\op P^{-1}$ and $\op P$ each give the same sign $\chi_\pm(P)$. Their product is $1$, for both statistics. Consequently every term of the ordered pair sum has the matrix element on the last line divided by $N(N-1)$. There are $N(N-1)$ such terms. Thus
+When this is placed between $\bra{\Phi_N}$ and $\ket{\Psi_N}$, the factors $\op P^{-1}$ and $\op P$ each give the same sign $\chi_\pm(P)$. Their product is $1$, for both statistics. The ordered pair sum contains $N(N-1)$ terms, each with the same matrix element as the operator on factors 1 and 2. Therefore
 \begin{equation}
 \begin{aligned}
 &\mel{\Phi_N}{\sum_{\alpha\ne\beta}
@@ -275,7 +286,7 @@ Substitute into the expansion of the interaction:
 \op a_i^\dagger\op a_j^\dagger\op a_l\op a_k.}
 \label{eq:second-quantized-two-body}
 \end{equation}
-This derivation explains both the factor $1/2$ and the operator order: first remove $k$, then $l$, then insert $j$, then $i$. The formula works for bosons and fermions using the unsymmetrized matrix elements defined above. Exchanging the order of two fermionic operators changes a sign, so this order must be kept.
+The operator product acts from right to left: remove $k$, remove $l$, create in $j$, then create in $i$. With this order the formula applies to both statistics using the matrix elements $V_{ij;kl}$ defined above.
 
 \paragraph{Check with particles in a single bosonic orbital.}
 Suppose the only nonzero interaction integral is $V_{ii;ii}$. On a state with $n_i=n$ and all other occupations zero, use the explicitly single-mode occupation ket $\ket{n}_{\mathrm B}$. Then
@@ -299,7 +310,7 @@ We can finally return to Eq.~\eqref{eq:identical-first-quantized-h}. For a commo
 \op a_j^\dagger\op a_l\op a_k .
 \end{aligned}}
 \end{equation}
-The first term represents one-particle motion, including the kinetic energy and external potential. The second represents pair interactions. This is the same physical Hamiltonian expressed using orbital occupations rather than individual particle labels. The translation is exact, with a complete one-particle basis; truncating that basis is a separate approximation.
+The first term represents one-particle motion, including the kinetic energy and external potential. The second represents pair interactions. With a complete one-particle basis, this expression represents the original Hamiltonian in the occupation basis.
 
 The occupation rules and operator algebras distinguish the two statistics:
 \begin{center}
@@ -314,4 +325,4 @@ Same-mode mixed relation & $[\op a_i,\op a_i^\dagger]=\mathbf1$
 \bottomrule
 \end{tabular}
 \end{center}
-Every term in the Hamiltonian contains equal numbers of creation and annihilation operators, so it preserves the total particle number. The Fock-space formulation also allows us to add operators that change particle number if the physical model calls for them. For the fixed-$N$ system considered here, we have achieved our original goal without introducing any additional physical approximation.
+Every term contains equal numbers of creation and annihilation operators. It therefore preserves the total particle number while allowing particles to move between orbitals. This is the interacting many-particle Hamiltonian in second quantization.
