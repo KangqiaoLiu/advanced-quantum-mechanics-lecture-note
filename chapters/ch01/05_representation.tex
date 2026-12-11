@@ -17,7 +17,7 @@ The transformation matrix $S$ is defined by
 \begin{equation}
 S_{im}=\braket i m.
 \end{equation}
-It represents the basis vectors of the $G$ representation in the $F$ representation; the identity is denoted by $\mathbf1$ throughout.
+The $m$-th column of $S$ contains the components of $\ket m$ in the old basis. For changing from the $s_z$ basis to the $s_x$ basis, the columns are $(1,1)^{\mathsf T}/\sqrt2$ and $(1,-1)^{\mathsf T}/\sqrt2$. We will use them to transform both states and observables.
 \subsection*{1) Transformation of an arbitrary vector}
 In the $F$ representation,
 \begin{equation}
@@ -58,6 +58,7 @@ In matrix form,
 \boxed{A_G=S^\dagger A_F S.}
 \end{equation}
 \subsection*{3) The representation-transformation matrix is unitary}
+We must be able to recover the original components from the new ones. The orthonormality and completeness of the two bases ensure this.
 \begin{equation}
 (SS^\dagger)_{ij}=\sum_m S_{im}(S^\dagger)_{mj}
 =\sum_m S_{im}S_{jm}^*
@@ -94,6 +95,8 @@ If $[A_F,B_F]=C_F$ in the $F$ representation, then in the $G$ representation,
 &=S^\dagger(A_FB_F-B_FA_F)S=S^\dagger C_F S=C_G.
 \end{aligned}\end{equation}
 Commutation relations are fundamental relations of quantum mechanics and are unchanged by the transformation of representation.
+
+In Chapter 4 we will calculate the mean of an observable from a density operator using the trace. We establish here that this calculation is independent of the basis.
 
 \textbf{Example 2:} A transformation of representation leaves the trace of a matrix unchanged. Using cyclicity of the trace,
 \begin{equation}

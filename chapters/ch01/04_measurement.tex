@@ -129,7 +129,7 @@ s^2=\sum_i s_i^2=\frac{3}{4}\hbar^2\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \end{equation}
 Because $s^2$ is proportional to the identity matrix, every state is its eigenstate, and it has the definite value $3\hbar^2/4$ in every state. Within the spin-$1/2$ space, $\op{s^2}$ therefore commutes with every operator.
 \subsection*{3) Conditions for simultaneous measurement of several physical quantities}
-Can two physical quantities $\op A$ and $\op B$ be measured simultaneously?
+Selecting an $s_z$ beam prepares a definite $s_z$ value, and the $s_x$ analyzer then gives two possible outcomes. We ask when two observables have a common eigenbasis, so that one projective measurement can identify both values. The following algebraic condition answers this question.
 
 \textbf{Theorem.} If $\op A$ and $\op B$ have a complete set of common eigenstates, then $\op A$ and $\op B$ commute.
 
@@ -178,7 +178,7 @@ When $\op A$ and $\op B$ do not commute, they cannot have a complete set of comm
 \end{equation}
 Thus $L^2,L_x$ can have definite values simultaneously, and $L^2,L_y$ can have definite values simultaneously, while $L_x,L_y$ cannot generally have definite values simultaneously. In the state with $L=0$, however, $L_x,L_y$ are simultaneously definite, with $L_x=L_y=0$.
 \subsection*{4) Complete set of physical quantities}
-When eigenvalues and eigenstates of a physical quantity are degenerate,
+A measurement of a degenerate eigenvalue identifies an entire subspace. To resolve the state further, we can measure another observable commuting with the first. For an observable $\op F$ with a degenerate eigenvalue $f_i$,
 \begin{equation}
 \op F\ket{i,j}=f_i\ket{i,j},\qquad j=1,\ldots,g,
 \end{equation}
@@ -194,7 +194,7 @@ For the set $\{\op F,\op G\}$, if the pair of eigenvalues $\{f_i,\gamma_j\}$ cor
 \braket{i,j}{i',j'}=\delta_{ii'}\delta_{jj'}.
 \end{equation}
 \subsection*{5) Cascaded measurements}
-For three physical quantities $\op A,\op B,\op C$, consider the following two measurement procedures.
+Return to the three-analyzer experiment of Section 1.1. We can now calculate how inserting a measurement between preparation and final readout changes the final outcome distribution. For general rank-one measurements of $\op A,\op B,\op C$, consider the following two procedures.
 
 \textbf{First procedure:}
 \begin{center}\begin{tikzpicture}[>=Latex,scale=.9,
