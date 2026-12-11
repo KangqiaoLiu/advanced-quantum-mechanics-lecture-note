@@ -97,7 +97,7 @@ K(x'',t;x',t_0)
 &=\sum_n\psi_n(x'')\psi_n^*(x')e^{-\ii E_n(t-t_0)/\hbar}.
 \end{split}
 \end{equation}
-Here $E_n$ and $\psi_n(x)$ are the oscillator's energies and its coordinate-representation wavefunctions.
+Here $E_n$ and $\psi_n(x)$ are the oscillator's energies and its coordinate-representation wavefunctions. Integrating this kernel against any initial wavefunction projects it onto all the energy eigenstates, advances their phases, and reconstructs the final position wavefunction. A single kernel thus encodes the evolution for every initial state.
 
 \subsection*{2) Transition amplitude in the Heisenberg picture}
 In the Heisenberg picture,
@@ -236,7 +236,7 @@ K(x_N,t_N;x_1,t_1)
 \left[(x_N^2+x_1^2)\cos[\omega(t_N-t_1)]-2x_1x_N\right]\right\}.
 \end{aligned}}
 \end{equation}
-The continuation to longer times is fixed by the composition law.
+The continuation to longer times is fixed by the composition law. For a concrete consequence of the free-particle kernel, an initially normalized Gaussian with position variance $\sigma_0^2$ and zero mean momentum has variance $\sigma_0^2[1+(\hbar(t-t_0)/(2m\sigma_0^2))^2]$ after free evolution, obtained by Gaussian convolution. The packet broadens even though no force acts on it, because its different momentum components propagate at different velocities.
 
 \paragraph{Why does the classical trajectory emerge?}
 Consider varying a path by a small displacement $\delta x(t)$ that vanishes at both endpoints. The first variation of its action is
