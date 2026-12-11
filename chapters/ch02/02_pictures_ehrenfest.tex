@@ -1,5 +1,7 @@
 % Faithful translation baseline; Chinese source PDF pp. 31--34.
 \section{Schr\"odinger and Heisenberg Pictures}
+The time evolution of a measured mean can be calculated by evolving the state, or by transforming the observable while keeping the initial state fixed. We derive their relation before using the operator equations to study oscillator dynamics.
+
 \subsection*{1) Two kinds of unitary transformations}
 The spatial-translation operator $\op U(\dd\vect x)$ and time-translation operator $\op U(\dd t)$ discussed earlier both act on the state:
 \begin{equation}
@@ -29,7 +31,7 @@ The two methods are completely equivalent: the time dependence may be assigned e
 \end{equation}
 
 \subsection*{2) Schr\"odinger and Heisenberg pictures of time evolution}
-In the \emph{Schr\"odinger picture}, the state evolves as
+For a time-independent Hamiltonian and observables with no explicit time dependence, the \emph{Schr\"odinger picture} evolves the state as
 \begin{equation}
 \ket{\alpha,t}_{\mathrm S}=\op U(t)\ket{\alpha,0}_{\mathrm S},\qquad
 \op U(t)=e^{-\ii\op Ht/\hbar},
@@ -47,7 +49,7 @@ For the same initial conditions,
 \op A_{\mathrm H}(0)=\op A_{\mathrm S},\qquad
 \ket{\alpha,0}_{\mathrm S}=\ket\alpha_{\mathrm H}.
 \end{equation}
-These are the relations between the two pictures.
+The measured means agree because $\mel{\alpha,t}{\op A_{\mathrm S}}{\alpha,t}_{\mathrm S}={}_{\mathrm H}\mel\alpha{\op A_{\mathrm H}(t)}\alpha_{\mathrm H}$. The same transformation preserves every measurement probability.
 
 \textbf{Notes.}
 \begin{enumerate}
@@ -117,7 +119,14 @@ Differentiate
 \begin{equation}
 \op A_{\mathrm H}(t)=e^{\ii\op Ht/\hbar}\op A_{\mathrm H}(0)e^{-\ii\op Ht/\hbar}
 \end{equation}
-with respect to time. We obtain the Heisenberg equation of motion:
+with respect to time. The product rule gives
+\begin{equation}
+\frac{\dd\op A_{\mathrm H}}{\dd t}
+=\frac{\ii}{\hbar}\op H\op A_{\mathrm H}
+-\frac{\ii}{\hbar}\op A_{\mathrm H}\op H
+=\frac1{\ii\hbar}[\op A_{\mathrm H},\op H].
+\end{equation}
+Thus
 \begin{equation}
 \boxed{\frac{\dd\op A_{\mathrm H}(t)}{\dd t}
 =\frac1{\ii\hbar}[\op A_{\mathrm H}(t),\op H].}
@@ -167,7 +176,12 @@ The Heisenberg equations are
 \frac1{\ii\hbar}[\op{\vect p},\op H]
 =\frac1{\ii\hbar}[\op{\vect p},V(\op{\vect x})].
 \end{equation}
-Expand $V(\op{\vect x})$ as a power series in $\op{\vect x}$ and use $[\op x_i,\op p_j]=\ii\hbar\delta_{ij}$. Then
+In the position representation, the commutator acting on a test wavefunction is
+\begin{equation}
+[\op p_i,V]\psi=-\ii\hbar\partial_i(V\psi)+\ii\hbar V\partial_i\psi
+=-\ii\hbar(\partial_iV)\psi.
+\end{equation}
+Consequently
 \begin{equation}
 \frac{\dd\op{\vect p}}{\dd t}=-\vect\nabla V(\op{\vect x}),
 \end{equation}
@@ -187,6 +201,6 @@ Taking expectation values on both sides,
 =\frac{\dd\langle\op{\vect p}\rangle}{\dd t}
 =-\langle\vect\nabla V(\op{\vect x})\rangle.}
 \end{equation}
-This is the Ehrenfest theorem, corresponding to Newton's law in classical mechanics. Since inner products are picture-independent, the Ehrenfest theorem for expectation values is also picture-independent.
+This is the Ehrenfest theorem. For a quadratic potential the force is linear in position, so $-\langle\vect\nabla V\rangle=-\vect\nabla V(\langle\vect x\rangle)$ exactly. For a general smooth potential this relation is approximately valid for a wave packet narrow compared with the variation scale of the force.
 
 Unless otherwise stated, problems below are generally discussed in the Schr\"odinger picture.

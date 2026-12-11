@@ -19,7 +19,7 @@ For bases $\{\ket i_A\}$ and $\{\ket j_B\}$, an arbitrary pure composite state h
 
 \interactiveguide{IC-01-08}{Tensor-product indices}{Once the composite basis $\ket i_A\otimes\ket j_B$ is defined, construct two-qubit product states and their Kronecker-product matrices. Track index ordering and confirm that the combined Hilbert space has dimension four.}
 
-A product state has coefficients $c_{ij}=a_i b_j$. For two qubits the four coefficients are $(a_0b_0,a_0b_1,a_1b_0,a_1b_1)$ in the ordered basis $00,01,10,11$. A pure state that cannot be factored in this way is entangled.
+For a two-level system we use $\ket0,\ket1$ to denote its chosen orthonormal computational basis. For a spin-$1/2$ system these can be the $s_z$ eigenstates. A product state has coefficients $c_{ij}=a_i b_j$. For two qubits the four coefficients are $(a_0b_0,a_0b_1,a_1b_0,a_1b_1)$ in the ordered basis $00,01,10,11$. A pure state that cannot be factored in this way is entangled.
 
 Suppose we can measure only subsystem $A$. The observable $\op A$ acts on the full system as $\op A\otimes\mathbf1_B$. In the product basis,
 \begin{equation}
@@ -145,7 +145,7 @@ The \emph{nonselective} state after the measurement is
 \boxed{\op\rho'_S=\sum_{jk}\op M_{jk}\op\rho_S\op M_{jk}^\dagger,\qquad
 \operatorname{tr}\op\rho'_S=1.}
 \end{equation}
-The individual outcome maps $\mathcal I_j(\op\rho)=\sum_k\op M_{jk}\op\rho\op M_{jk}^\dagger$ comprise a quantum \emph{instrument}; their sum is completely positive and trace-preserving. The instrument specifies both the probabilities and the state changes. For instance, replacing $\op M_j$ by $\op V_j\op M_j$, with a unitary $\op V_j$, leaves $\op E_j$ unchanged and rotates the conditional state by $\op V_j$.
+The individual outcome maps $\mathcal I_j(\op\rho)=\sum_k\op M_{jk}\op\rho\op M_{jk}^\dagger$ comprise a quantum \emph{instrument}; their sum is trace-preserving because $\sum_{jk}\op M_{jk}^\dagger\op M_{jk}=\mathbf1_S$. To see positivity even in the presence of an additional system $A$, extend every measurement operator to $\mathbf1_A\otimes\op M_{jk}$. Each term $(\mathbf1_A\otimes\op M_{jk})\op\rho_{AS}(\mathbf1_A\otimes\op M_{jk}^\dagger)$ is positive. This is complete positivity. The instrument specifies both the probabilities and the state changes. For instance, replacing $\op M_j$ by $\op V_j\op M_j$, with a unitary $\op V_j$, leaves $\op E_j$ unchanged and rotates the conditional state by $\op V_j$.
 
 
 \interactiveguide{IC-03-05}{POVMs and quantum instruments}{After deriving effects and Kraus maps, compare distinct measurement instruments with the same POVM effects. Verify equal outcome probabilities and examine how their conditional and nonselective postmeasurement states differ.}

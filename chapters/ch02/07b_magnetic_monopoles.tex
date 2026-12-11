@@ -1,6 +1,6 @@
 % Original Chinese source continues after the Berry-phase instructor insertion.
 \section{Magnetic Monopoles and Charge Quantization}
-In classical electromagnetic theory, static electric and magnetic fields are asymmetric. The static electric field has sources but no curl:
+The Berry phase showed how connections can describe geometric phase differences. A magnetic monopole provides an electromagnetic example where different regions require different choices of vector potential. Phase matching between those regions yields a quantization condition. We retain Gaussian electromagnetic units. The static electric field has sources but no curl:
 \begin{equation}
 \vect\nabla\cdot\vect E=4\pi\rho_e,\qquad
 \vect\nabla\times\vect E=0.
@@ -27,14 +27,14 @@ The magnetic field-line pattern has a dipole structure:
 \draw[->,smooth]plot coordinates{(-.8,.25)(-1.1,\h)(0,\h+0.5)(1.1,\h)(.8,.25)};
 \draw[->,smooth]plot coordinates{(-.8,-.25)(-1.1,-\h)(0,-\h-.5)(1.1,-\h)(.8,-.25)};}
 \end{tikzpicture}\end{center}
-Question: Can there be an isolated magnetic charge, that is, a magnetic monopole?
+An isolated magnetic charge, if present, would produce a radial magnetic field, just as an isolated electric charge produces a radial electric field.
 
 \paragraph{Dirac string.}
 If there is a magnetic charge $e_m$ at the origin, the static field it produces satisfies
 \begin{equation}
 \vect\nabla\cdot\vect B=4\pi e_m\delta^{(3)}(\vect r).
 \end{equation}
-Its solution is
+For a spherically symmetric field, the flux through a sphere of radius $r$ is $4\pi r^2 B_r=4\pi e_m$. This fixes the radial field:
 \begin{equation}
 \boxed{\vect B(\vect r)=\frac{e_m}{r^2}\vect e_r.}
 \end{equation}
@@ -121,14 +121,12 @@ By single-valuedness of the wavefunction, $\psi_{\mathrm{II}}$ must be single va
 \psi_{\mathrm{II}}(r,\theta=\pi/2,\varphi=0)
 =\psi_{\mathrm{II}}(r,\theta=\pi/2,\varphi=2\pi).
 \end{equation}
-Consequently,
+The transition phase on advancing $\varphi$ by $2\pi$ must equal one: $\exp[-4\pi\ii ee_m/(\hbar c)]=1$. Therefore
 \begin{equation}
-\frac{2ee_m}{\hbar c}=\pm n,\qquad n=0,\pm1,\pm2,\ldots.
+\frac{2ee_m}{\hbar c}=n,\qquad n\in\mathbb Z.
 \end{equation}
 This is electric-charge quantization:
 \begin{equation}
-\boxed{e=\pm\frac{\hbar c}{2e_m}n.}
+\boxed{e=\frac{\hbar c}{2e_m}n.}
 \end{equation}
-There is a smallest unit of electric charge.
-
-Quantum mechanics does not require the existence of magnetic monopoles. If a magnetic monopole exists, however, electric charge must be quantized and there is a smallest unit of electric charge.
+For a nonzero monopole charge $e_m$, the allowed electric charges are integer multiples of $\hbar c/(2|e_m|)$. This is Dirac's conditional explanation of electric-charge quantization. The mathematical mechanism is the integer winding of the transition phase between two smooth potential choices. We will use the same mechanism for the Chern number of an isolated Bloch band in Chapter 8.

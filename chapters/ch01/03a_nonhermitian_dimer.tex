@@ -6,8 +6,7 @@ A Hermitian Hamiltonian has real eigenvalues and preserves the norm of a
 state under Schr\"odinger evolution. A subsystem that exchanges
 excitations with its environment admits another useful description:
 an \emph{effective non-Hermitian Hamiltonian}. We now construct one
-directly from a physical model, write down every matrix element, and
-follow its eigenvalues and dynamics without assuming diagonalizability.
+from photon leakage in an optical cavity. We will calculate how loss affects the spectrum and time evolution.
 For broader physical context, see Ashida, Gong, and
 Ueda~\cite{AshidaGongUeda2020} and the photonics review by
 El-Ganainy \emph{et al.}~\cite{ElGanainy2018}.
@@ -52,11 +51,9 @@ norm is the probability that the photon has not escaped. The
 remaining probability, $1-P(t)$, corresponds to the photon
 having entered the environment.
 
-Comparing the last expression for $a(t)$ with the usual time
-evolution $e^{-\ii Ht/\hbar}$, we identify, in units of $\hbar=1$,
-the effective Hamiltonian in the one-photon sector:
+Comparing the last expression for $a(t)$ with the usual time evolution $e^{-\ii Ht/\hbar}$, we identify the effective Hamiltonian in the one-photon sector:
 \begin{equation}
-\op H_{\mathrm{eff}}=\omega_0-\frac{\ii\kappa}{2}.
+\op H_{\mathrm{eff}}=\hbar\left(\omega_0-\frac{\ii\kappa}{2}\right)\ket1\bra1.
 \end{equation}
 The real part determines the phase evolution, while the negative
 imaginary part describes the decay of the amplitude. A complex
@@ -159,10 +156,13 @@ Thus $H_0=\left(\begin{smallmatrix}
 \omega_0&J\\J&\omega_0
 \end{smallmatrix}\right)$ is Hermitian.
 
-To represent the monitored emission channel, introduce
-$\op L=\sqrt{\kappa}\ket{\mathrm{vac}}\bra A$
-with $\ket{\mathrm{vac}}=\ket{0,0}$. The standard
-no-click (no-jump) effective Hamiltonian is
+Over a short interval $\dd t$, coherent evolution contributes $-\ii\op H_0\dd t$. The amplitude in cavity $A$ is also multiplied by $e^{-\kappa\dd t/2}=1-\kappa\dd t/2+O((\dd t)^2)$. Combining both changes to first order gives
+\begin{equation}
+\ket{\widetilde\psi(t+\dd t)}
+=\left(\mathbf1-\ii\op H_0\dd t-\frac{\kappa}{2}\ket A\bra A\dd t\right)
+\ket{\widetilde\psi(t)}+O((\dd t)^2).
+\end{equation}
+To express the monitored decay channel as an operator, introduce $\op L=\sqrt{\kappa}\ket{\mathrm{vac}}\bra A$, where $\ket{\mathrm{vac}}=\ket{0,0}$. Its rate operator is $\op L^\dagger\op L$. The no-emission effective Hamiltonian is
 \begin{equation}
 \op H_{\mathrm{eff}}=\op H_0-\frac{\ii}{2}\op L^\dagger\op L.
 \end{equation}
@@ -228,7 +228,7 @@ after emission and obeys trace-preserving evolution.
 Thus the decreasing no-jump norm represents a physically
 identified branch of a larger probability-conserving theory.
 
-\subsection*{3) Eigenvalues: every algebraic step}
+\subsection*{3) Complex eigenvalues and eigenmodes}
 Solve the right eigenproblem
 $H_{\mathrm{eff}}\vect v_\pm=\lambda_\pm\vect v_\pm$.
 The characteristic equation reads
@@ -305,7 +305,7 @@ matrix, left eigenvectors form a different set, and
 biorthogonal expansions replace the Hermitian orthonormal
 eigenbasis.
 
-\subsection*{4) Exceptional points are more than repeated eigenvalues}
+\subsection*{4) Coalescence of eigenvectors at an exceptional point}
 Define
 \begin{equation}
 \Omega=\sqrt{J^2-\left(\frac{\kappa}{4}\right)^2}.
@@ -561,7 +561,7 @@ The curves use dimensionless time $Jt$.}
 \label{fig:nh-survival-curves}
 \end{figure}
 
-\subsection*{6) Essential consistency checks}
+\subsection*{6) Physical limits of the coupled-cavity dynamics}
 \begin{enumerate}
 \item \textbf{Hermitian limit.}
 For $\kappa=0$ we have $\Omega=J$,
