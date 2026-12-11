@@ -1,10 +1,7 @@
 % SOURCE: original Chinese PDF, viewer pages 1--3.
 \section{Stern--Gerlach Experiment}
-\begin{itemize}
-\item The fundamental difference from classical mechanics is readily demonstrated.
-\item The central issue of quantum mechanics---the measurement problem---is readily demonstrated.
-\item A two-level system is the most quantum-mechanical system.
-\end{itemize}
+We begin with an experiment in which a beam of silver atoms passes through an inhomogeneous magnetic field. The positions of the atoms on a screen reveal the possible measured values of a component of angular momentum. By placing several such devices in succession, we can also learn how preparing a state affects the probabilities of later measurements. This will give us the physical motivation for the two-dimensional state space used throughout the first chapter.
+
 \begin{center}
 \begin{tikzpicture}[>=Latex,scale=.9]
  \draw[->] (-3.8,0)--(0,0); \node[left] at (-3.8,0){Ag};
@@ -21,25 +18,17 @@
 \subsection*{1) Results}
 A heated beam of silver atoms splits into two beams after passing through an inhomogeneous magnetic field.
 \subsection*{2) Analysis}
-\begin{itemize}
-\item The splitting is caused by interaction with the magnetic field and must therefore be due to the magnetic moment $\vect M$ of the atoms. The interaction potential is $V=-\vect M\cdot\vect B$.
-\item The magnetic moment is proportional to the angular momentum $\vect J$: $\vect M\propto\vect J$.
-\item The force on the atoms is
+A magnetic dipole with moment $\vect M$ has interaction energy $V=-\vect M\cdot\vect B$. In the idealized region of the analyzer, the field is approximately along $z$ and its magnitude varies along $z$. The force on an atom is therefore
 \begin{equation}
-\vect F=-\vect\nabla V=M_z\frac{\partial B_z}{\partial z}\vect e_z\propto J_z\frac{\partial B_z}{\partial z}\vect e_z.
+F_z=-\partial_z V=M_z\frac{\partial B_z}{\partial z}.
 \end{equation}
-\end{itemize}
-The beam separates symmetrically into an upper and a lower component. This indicates that the angular momentum along the direction of the magnetic field (the $z$ direction) has only two components of equal magnitude and opposite directions.
+During a fixed flight time through the apparatus, atoms with different $M_z$ acquire different transverse momenta. They arrive at different positions on the screen. The two separated spots correspond to two values of the magnetic moment component.
 
-If this angular momentum were produced by the rotation of the atoms themselves, the angular-momentum directions of the thermal atoms would be randomly distributed. After a large number of atoms passed through the magnetic field, their distribution on the screen would be symmetric and continuous, rather than consisting of two separated components. Thus the force does not originate from orbital angular momentum.
+Silver has 47 electrons. The filled inner shells have zero total angular momentum, and the remaining valence electron is in an orbital with zero orbital angular momentum. Its intrinsic spin angular momentum $\vect s$ accounts for the two magnetic moment values. For spin $1/2$ the two measured values of $s_z$ are $+\hbar/2$ and $-\hbar/2$, denoted by $s_z^+$ and $s_z^-$. A classical ensemble of dipoles with uniformly distributed orientations would give a continuous range of projections $M_z=M\cos\vartheta$. The observed two spots establish the discrete spectrum of the spin component.
 
-A silver atom has 47 electrons. Of these, 46 occupy filled shells with a spherically symmetric distribution and have no net angular momentum. The angular momentum of the silver atom is entirely due to the remaining valence electron. The separated two-component distribution shows that it is caused by the intrinsic angular momentum of the valence electron, denoted by $\vect s$. The component $s_z$ has only two values of equal magnitude and opposite direction, $s_z^+$ and $s_z^-$.
 \subsection*{3) Quantum properties}
-\begin{itemize}
-\item Spin angular momentum exists as an intrinsic physical quantity (independent of space and time).
-\item The values of spin angular momentum are discrete.
-\item The magnetic field performs a measurement. A magnetic field in the $z$ direction measures the angular momentum in the $z$ direction.
-\end{itemize}
+The magnetic field gradient converts the spin component into a spatial separation of the beam. Each outgoing beam is associated with a particular spin measurement outcome. Blocking one beam selects atoms prepared with the corresponding definite spin component. By rotating the analyzer, we can measure any chosen component of spin.
+
 \subsection*{4) Cascaded Stern--Gerlach experiments}
 \begin{center}
 \begin{tikzpicture}[>=Latex,scale=.9, every node/.style={font=\small}]
@@ -63,12 +52,12 @@ A silver atom has 47 electrons. Of these, 46 occupy filled shells with a spheric
 \end{tikzpicture}
 \par\smallskip Figure 1.
 \end{center}
-The incident atomic beam passes successively through two magnetic fields in the $z$ direction, as shown in the upper part of Fig.~1. Before the second magnetic field, $s_z$ has the definite value $s_z^+$. Therefore the force on the atoms in that field is definite, and $s_z$ still has the definite value $s_z^+$ after the second field.
+In the upper diagram, first select the $s_z^+$ beam by blocking the lower path. Send the selected atoms through a second analyzer along $z$. Before the second magnetic field, $s_z$ has the definite value $s_z^+$. Therefore the force on the atoms in that field is definite, and $s_z$ still has the definite value $s_z^+$ after the second field.
 
-Now let the incident atomic beam pass through two magnetic fields, in the $z$ and $x$ directions, as shown in the middle of Fig.~1. In the second magnetic field the atoms experience a force $\vect F\propto J_x(\partial B_x/\partial x)\vect e_x$. The beam splits after the second magnetic field, indicating that $s_x$ has two components $s_x^+$ and $s_x^-$ before that field, although $s_z$ has the definite value $s_z^+$.
-\begin{itemize}\item Quantum property: when $s_z$ has a definite value, $s_x$ does not. $s_z$ and $s_x$ cannot have definite values simultaneously.\end{itemize}
-Next, let the beam pass successively through three magnetic fields in the $z$, $x$, and $z$ directions, as shown in the lower part of Fig.~1. Finally one observes two components $s_z^+$ and $s_z^-$. Thus $s_z$ has two components before the third magnetic field, even though $s_x$ has the definite value $s_x^+$.
-\begin{itemize}\item Quantum property: when $s_x$ has a definite value, $s_z$ likewise does not. $s_x$ and $s_z$ cannot have definite values simultaneously.\end{itemize}
+Now let the incident atomic beam pass through two magnetic fields, in the $z$ and $x$ directions, as shown in the middle of Fig.~1. In the second magnetic field the atoms experience a force $\vect F\propto J_x(\partial B_x/\partial x)\vect e_x$. The selected $s_z^+$ input gives two $s_x$ outcomes with equal probabilities.
+Thus preparation with a definite $s_z$ gives a distribution of possible outcomes of the $s_x$ measurement.
+Next, let the beam pass successively through three magnetic fields in the $z$, $x$, and $z$ directions, as shown in the lower part of Fig.~1. Select the $s_x^+$ beam after the middle analyzer. The final $z$ analyzer now gives $s_z^+$ and $s_z^-$ with equal probabilities. The intermediate preparation has changed the spin state.
+These experiments motivate a state description in which each analyzer defines two possible outcomes, and the state determines their probabilities.
 
 \interactiveguide{IC-01-03}{Cascaded Stern--Gerlach}{After the three-analyzer discussion, vary the middle analyzer and the selected beam. Compare the joint and conditional detection probabilities, including the case where the final analyzer is aligned with the first.}
 
@@ -105,6 +94,4 @@ Place an $x'$ filter between the $x$ and $y$ filters, with $x'$ at $45^\circ$ to
 \xrightarrow{x'\text{ filter}}\quad&\frac{E_0}{\sqrt2}\vect e_{x'}\cos(kz-\omega t)=\frac{E_0}{2}(\vect e_x+\vect e_y)\cos(kz-\omega t),\\
 \xrightarrow{y\text{ filter}}\quad&\frac{E_0}{2}\vect e_y\cos(kz-\omega t).
 \end{aligned}\end{equation}
-Similarity: $s_x,s_y,s_z$ and $E_{x'},E_{y'}$ can all be regarded as two-component vectors.
-
-Difference: $\vect s$ is intrinsic angular momentum, a quantum-mechanical quantity; $\vect E$ is a spatially dependent mechanical quantity, a classical-mechanical quantity.
+The intermediate optical filter projects the field onto a new direction. The last filter then transmits a nonzero component. Its intensity is one quarter of the intensity immediately after the first filter, because intensity is proportional to the squared field amplitude. This projection calculation suggests the two-component vector description of spin states. In the next section we develop the complex vector space and inner products needed to express the corresponding quantum probabilities.

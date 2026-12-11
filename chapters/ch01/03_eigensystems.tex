@@ -1,5 +1,7 @@
 % SOURCE: original Chinese PDF, viewer pages 7--9.
 \section{Eigenvalues and Eigenvectors of Operators (Matrices)}
+The previous section showed how operators act on vectors. In a spin analyzer, a prepared state with definite spin gives a single measurement outcome. Eigenvectors provide the mathematical description of such states. We first solve the eigenvalue problem, then examine the special properties of Hermitian operators.
+
 \subsection*{1) Eigenvalues and eigenstates of a general operator}
 The eigenvalue equation of an operator is
 \begin{equation}
@@ -31,7 +33,7 @@ A_{21}&A_{22}-\lambda&\cdots&A_{2N}\\
 A_{N1}&A_{N2}&\cdots&A_{NN}-\lambda
 \end{vmatrix}=0.
 \end{equation}
-One thereby obtains $N$ eigenvalues $\lambda_i$ ($i=1,2,\ldots,N$). Substituting each into
+The characteristic polynomial has $N$ roots $\lambda_i$ counted with algebraic multiplicity. Substituting each into
 \begin{equation}
 (A-\lambda_i\mathbf1)a=0
 \end{equation}
@@ -93,17 +95,17 @@ we obtain
 \end{equation}
 For $j=i$ and $\braket i i\ne0$, $\lambda_i=\lambda_i^*$: the eigenvalues of a Hermitian operator are real.
 
-For $j\ne i$, if $\lambda_i-\lambda_j\ne0$, then $\braket j i=0$. Thus eigenstates corresponding to different eigenvalues of a Hermitian operator are orthogonal. Since they can always be normalized, the orthonormality condition is
+For $j\ne i$, if $\lambda_i-\lambda_j\ne0$, then $\braket j i=0$. Thus eigenvectors belonging to distinct eigenvalues are orthogonal. Choosing one normalized eigenvector for each distinct eigenvalue gives
 \begin{equation}
 \braket i j=\delta_{ij}.
 \end{equation}
-\textbf{Question:} Are eigenstates corresponding to the same eigenvalue orthogonal?
+When an eigenvalue has several linearly independent eigenvectors, we must construct an orthonormal basis within its eigenspace.
 \paragraph{c) Orthogonalization by linear superposition (Schmidt orthogonalization).}
 Suppose several eigenstates correspond to the same eigenvalue, i.e., there is degeneracy. For example, for a $g$-fold degenerate eigenvalue ($g\ge2$),
 \begin{equation}
 \op A\ket{i,j}=\lambda_i\ket{i,j},\qquad j=1,\ldots,g.
 \end{equation}
-Are these $g$ eigenvectors orthogonal?
+Choose $g$ linearly independent eigenvectors spanning this eigenspace.
 
 Redefine $g$ new states:
 \begin{equation}
@@ -154,7 +156,7 @@ It yields orthonormal eigenvectors, including in the degenerate case:
 Here distinct eigenvalues supply the factor $\delta_{ij}$,
 and Gram--Schmidt supplies $\delta_{mn}$.
 
-\textbf{Conclusion:} Eigenstates of a Hermitian operator can be chosen orthonormal, whether the eigenvalues are degenerate or nondegenerate.
+The orthonormal eigenvectors constructed in each eigenspace can now be combined to form a basis.
 \paragraph{d) Completeness.}
 In a finite-dimensional space we can establish completeness by induction.
 A Hermitian $N\times N$ matrix has an eigenvalue by the fundamental
@@ -181,8 +183,11 @@ Because $\ket\psi$ is arbitrary,
 \begin{equation}
 \boxed{\sum_{n=1}^N\ket{e_n}\bra{e_n}=\mathbf1.}
 \end{equation}
-This is the finite-dimensional spectral theorem. Additional
-domain and continuous-spectrum considerations arise in infinite
-dimension.
+This is the finite-dimensional spectral theorem. Insert completeness into the action of $\op A$:
+\begin{equation}
+\op A=\op A\sum_n\ket{e_n}\bra{e_n}
+=\sum_n\lambda_n\ket{e_n}\bra{e_n}.
+\end{equation}
+This spectral decomposition will allow us to express a measurement of an observable in terms of projections onto its eigenspaces.
 
 \interactiveguide{IC-01-02}{A Hermitian $2\times2$ eigenproblem}{Now vary the diagonal and off-diagonal entries of a Hermitian matrix. Calculate both eigenvalues and normalized eigenvectors by hand; compare with the display and examine the approach to degeneracy.}

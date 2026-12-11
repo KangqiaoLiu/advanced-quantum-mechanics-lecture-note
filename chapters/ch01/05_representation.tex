@@ -1,6 +1,6 @@
 % SOURCE: original Chinese PDF, viewer pages 16--18.
 \section{Transformation of Representations}
-Selecting a suitable representation can simplify a calculation. The transformation between basis vectors of different representations is called a transformation of representation.
+We have represented spin states in the $s_z$ eigenbasis and calculated measurements along $x$. Choosing the $s_x$ eigenbasis would make that observable diagonal instead. We now derive how state components and operator matrices change when the basis changes.
 
 Consider two representations:
 \begin{equation}
@@ -35,7 +35,7 @@ Using completeness,
 \begin{equation}
 \braket m a=\sum_i\braket m i\braket i a
 =\sum_i S_{im}^*\braket i a
-=\sum_i S_{mi}^\dagger\braket i a.
+=\sum_i (S^\dagger)_{mi}\braket i a.
 \end{equation}
 In matrix form,
 \begin{equation}
@@ -70,7 +70,7 @@ Therefore $SS^\dagger=\mathbf1$. Similarly, $S^\dagger S=\mathbf1$, and hence
 \end{equation}
 A representation-transformation matrix is unitary.
 
-Note that $S$ is not necessarily Hermitian: $S^\dagger\ne S$.
+The inverse transformation is $a_F=Sa_G$.
 \subsection*{4) Transformation of representation does not change eigenvalues}
 Suppose
 \begin{equation}
@@ -87,15 +87,15 @@ Thus the eigenvalue in the $G$ representation is still $\lambda_F$. A transforma
 
 \textbf{Example 1:} A transformation of representation does not change commutation relations.
 
-If $[A_I,B_I]=C_I$ in the $F$ representation, then in the $G$ representation,
+If $[A_F,B_F]=C_F$ in the $F$ representation, then in the $G$ representation,
 \begin{equation}\begin{aligned}
-[A_M,B_M]&=A_MB_M-B_MA_M\\
-&=S^\dagger A_I SS^\dagger B_I S-S^\dagger B_I SS^\dagger A_I S\\
-&=S^\dagger(A_IB_I-B_IA_I)S=S^\dagger C_I S=C_M.
+[A_G,B_G]&=A_GB_G-B_GA_G\\
+&=S^\dagger A_F SS^\dagger B_F S-S^\dagger B_F SS^\dagger A_F S\\
+&=S^\dagger(A_FB_F-B_FA_F)S=S^\dagger C_F S=C_G.
 \end{aligned}\end{equation}
 Commutation relations are fundamental relations of quantum mechanics and are unchanged by the transformation of representation.
 
-\textbf{Example 2:} A transformation of representation does not change the trace of a matrix:
+\textbf{Example 2:} A transformation of representation leaves the trace of a matrix unchanged. Using cyclicity of the trace,
 \begin{equation}
 \operatorname{tr}(A_G)=\operatorname{tr}(S^\dagger A_FS)
 =\operatorname{tr}(SS^\dagger A_F)=\operatorname{tr}(A_F).

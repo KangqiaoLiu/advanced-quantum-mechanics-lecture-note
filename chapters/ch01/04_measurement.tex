@@ -1,57 +1,34 @@
 % SOURCE: original Chinese PDF, viewer pages 9--16.
 \section{Measurement}
-We discuss the connection between quantum mechanics and Hilbert space.
+We now connect the linear algebra of the previous sections to the measurement results of the Stern--Gerlach experiment.
+
 \subsection*{1) Measurement of a single physical quantity}
-In the Stern--Gerlach experiment, $s_z$ has no definite value before the magnetic field (if it did, only one beam of silver atoms would emerge). It has a definite value only after the field: one beam has $s_z^+$, and the other has $s_z^-$. Therefore the values of quantum-mechanical quantities are closely related to the state of the system. A physical quantity has no definite value in a general state; it has a definite value only in certain particular states.
-
-\textbf{Postulate of quantum mechanics:} Physical quantities of a quantum-mechanical system are represented by Hermitian operators in a linear vector space, and states are represented by vectors. Because the eigenstates of a Hermitian operator are complete, the eigenstates of any physical quantity can form a linear vector space, or a representation.
-
-The eigenvalue equation of $\op F$ is
+Represent a physical observable by a Hermitian operator $\op F$. In a finite-dimensional Hilbert space choose a complete orthonormal eigenbasis,
 \begin{equation}
-\op F\ket n=f_n\ket n.
+\op F\ket n=f_n\ket n,\qquad \ket a=\sum_n\ket n\braket n a.
 \end{equation}
-In the $F$ representation, the basis vectors are $\ket n$. An arbitrary state is
+The ket $\ket a$ is normalized. The Born rule states that a measurement of $\op F$ yields its eigenvalues with probabilities determined by the state. For a nondegenerate eigenvalue $f_n$ the probability is
 \begin{equation}
-\ket a=\sum_n\ket n\braket n a.
+p_n=|\braket n a|^2,\qquad
+\sum_n p_n=\bra a\left(\sum_n\ket n\bra n\right)\ket a=1.
 \end{equation}
-The coefficient $\braket n a$ is the concrete representation of $\ket a$ in the $F$ representation.
+For a degenerate eigenvalue, define $\op Q_f=\sum_{n:f_n=f}\ket n\bra n$ as the orthogonal projector onto its eigenspace. Then $p(f)=\mel a{\op Q_f}a=\sum_{n:f_n=f}p_n$.
 
-\textbf{Postulate of quantum mechanics:} The physical quantity $\op F$ has a definite value, namely the eigenvalue $f_n$, only in its eigenstate $\ket n$. In an arbitrary state $\ket a$, $\op F$ has no definite value, but has a definite average value
+The expectation value is the average of the observed values over repeated preparations. Using the spectral decomposition,
 \begin{equation}
-\langle F\rangle\equiv\mel a{\op F}a.
+\begin{aligned}
+\langle F\rangle&=\sum_n f_n|\braket n a|^2\\
+&=\bra a\left(\sum_n f_n\ket n\bra n\right)\ket a
+=\mel a{\op F}a.
+\end{aligned}
 \end{equation}
-(The eigenvalues and expectation values of Hermitian operators are real. This is why physical quantities are represented by Hermitian operators.)
-\begin{equation}\begin{aligned}
-\langle F\rangle
-&\equiv\mel a{\op F}a
-=\sum_{n,m}\braket a n\mel n{\op F}m\braket m a\\
-&=\sum_{n,m}\braket a n f_m\delta_{nm}\braket m a
-=\sum_n\braket a n\braket n a f_n
-=\sum_n|\braket n a|^2f_n.
-\end{aligned}\end{equation}
-Thus the probability that $\op F$ takes the value $f_n$ is $|\braket n a|^2$. The quantity $\braket n a$ is a probability amplitude, and $|\braket n a|^2$ is the probability for state $\ket a$ to contain state $\ket n$.
+In the eigenbasis the matrix elements are $F_{mn}=\mel m{\op F}n=f_n\delta_{mn}$.
 
-In a general state, the value of a physical quantity is uncertain, but its probabilities and expectation value are definite.
-
-In the eigenbasis of $\op F$, the matrix elements are
+An ideal projective measurement also specifies the state conditional on the recorded outcome. For outcome $f$ with nonzero probability, the L\"uders update is
 \begin{equation}
-F_{mn}=\mel m{\op F}n=f_n\braket m n=f_n\delta_{mn}.
+\ket{a_f}=\frac{\op Q_f\ket a}{\sqrt{\mel a{\op Q_f}a}}.
 \end{equation}
-Thus a physical quantity is represented by a diagonal matrix in its own representation, and the diagonal elements are its eigenvalues.
-
-We now discuss measurement and collapse of the state.
-
-Before the magnetic field in the Stern--Gerlach experiment, $s_z$ of an Ag atom has no definite value; after passing through the field it has a definite value. Applying the magnetic field can be regarded as measuring the spin. Once measured, it has a definite value.
-
-When $\op F$ is measured in an arbitrary state $\ket a$, the system collapses into an eigenstate of $\op F$, so $\op F$ has a definite value. Which eigenstate does it collapse into? The probability for state $\ket a$ to contain state $\ket n$ is $|\braket n a|^2$. Therefore the probability of collapse into $\ket n$, i.e., of obtaining the measurement value $f_n$, is $|\braket n a|^2$.
-
-Measurement allows the particle nature of the system to become manifest; one may also say that measurement produces a particle.
-
-\textbf{Question:} Measure $\op F$ in state $\ket a$ and obtain $f_n$. If $\op F$ is measured again immediately, what value will be obtained?
-
-First measurement: $\ket a\longrightarrow\ket n$.
-
-At the second measurement, the system is already in the eigenstate $\ket n$ of $\op F$; the result is still $f_n$. This explains why an Ag atom in the Stern--Gerlach experiment still has spin $s_z^+$ after passing through two magnetic fields in the $z$ direction.
+The denominator normalizes the projected ket since $\op Q_f^\dagger\op Q_f=\op Q_f$. In the nondegenerate case this is the eigenket $\ket n$ up to an overall phase. If we immediately repeat the measurement, $\op Q_f\ket{a_f}=\ket{a_f}$, giving the same outcome with probability one. This explains the two aligned Stern--Gerlach analyzers in Section 1.1. Selecting the first positive beam prepares an eigenstate, so the next analyzer has only the positive outcome.
 
 \interactiveguide{IC-01-04}{Born rule and projectors}{After the outcome-probability and repeatability postulates, select different projectors. Check that the probabilities sum to one and that the normalized postmeasurement state predicts the result of an immediate repetition.}
 
@@ -87,10 +64,9 @@ Consequently,
 \begin{equation}
 \ket{s_x^+}=\frac1{\sqrt2}\ket{s_z^+}+\frac1{\sqrt2}e^{\ii\delta_1}\ket{s_z^-}.
 \end{equation}
-Through normalization, the phase factors have been collected into $\delta_1$.
+Choose the overall phase of the ket so that its first coefficient is real and positive. The remaining relative phase is $\delta_1$.
 
-Using the orthonormality of $\ket{s_x^\pm}$,
-$\braket{s_x^i}{s_x^j}=\delta_{ij}$, we obtain
+For the negative eigenstate write $\ket{s_x^-}=a\ket{s_z^+}+b\ket{s_z^-}$. Orthogonality to the positive eigenstate gives $a+e^{-\ii\delta_1}b=0$, so $b=-e^{\ii\delta_1}a$. Normalization and the overall phase choice give $a=1/\sqrt2$. Thus
 \begin{equation}
 \ket{s_x^-}=\frac1{\sqrt2}\ket{s_z^+}-\frac1{\sqrt2}e^{\ii\delta_1}\ket{s_z^-}.
 \end{equation}
@@ -101,7 +77,11 @@ Equivalently,
 \displaystyle\ket{s_z^-}=\frac1{\sqrt2}e^{-\ii\delta_1}(\ket{s_x^+}-\ket{s_x^-}).
 \end{cases}
 \end{equation}
-Substituting into the matrix elements of $\op s_x$ gives
+The spectral decomposition is
+\begin{equation}
+\op s_x=\frac\hbar2(\ket{s_x^+}\bra{s_x^+}-\ket{s_x^-}\bra{s_x^-}).
+\end{equation}
+Substituting the two eigenstates and expanding their outer products gives the matrix elements
 \begin{equation}
 \mel{s_z^+}{\op s_x}{s_z^+}=0,\quad
 \mel{s_z^+}{\op s_x}{s_z^-}=\frac\hbar2e^{-\ii\delta_1},\quad
@@ -125,11 +105,11 @@ That is,
 \begin{equation}
 \frac12\left|1\pm e^{\ii(\delta_1-\delta_2)}\right|=\frac1{\sqrt2}.
 \end{equation}
-Hence
+Squaring the overlap gives $[1\pm\cos(\delta_1-\delta_2)]/2=1/2$. Hence
 \begin{equation}
-\delta_1-\delta_2=\pm\frac\pi2.
+\delta_1-\delta_2=\pm\frac\pi2\quad(\mathrm{mod}\ 2\pi).
 \end{equation}
-Choosing $\delta_1=0$ and $\delta_2=\pi/2$ yields
+Choose the relative phase of the $s_z$ basis to set $\delta_1=0$. The standard right-handed spin convention fixes $\delta_2=\pi/2$, giving
 \begin{equation}
 s_x=\frac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
 s_y=\frac\hbar2\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}.
@@ -147,7 +127,7 @@ Define
 \begin{equation}
 s^2=\sum_i s_i^2=\frac{3}{4}\hbar^2\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \end{equation}
-Because $s^2$ is proportional to the identity matrix, every state is its eigenstate, and it has the definite value $3\hbar^2/4$ in every state. Clearly, $\op{s^2}$ commutes with every physical quantity $\op F$ and may be regarded as a classical quantity.
+Because $s^2$ is proportional to the identity matrix, every state is its eigenstate, and it has the definite value $3\hbar^2/4$ in every state. Within the spin-$1/2$ space, $\op{s^2}$ therefore commutes with every operator.
 \subsection*{3) Conditions for simultaneous measurement of several physical quantities}
 Can two physical quantities $\op A$ and $\op B$ be measured simultaneously?
 
@@ -186,7 +166,7 @@ Thus $\op B\ket n$ is also an eigenstate of $\op A$ with eigenvalue $a_n$. If $\
 \end{equation}
 Therefore $\ket n$ is also an eigenstate of $\op B$, and $\op A$ and $\op B$ have a complete common eigenbasis.
 
-If $\op A$ is degenerate, one can use the Schmidt method to prove the same result (exercise).
+If $\op A$ is degenerate, the displayed equation shows that $\op B$ maps each eigenspace of $\op A$ into itself. The restriction of the Hermitian operator $\op B$ to that eigenspace is Hermitian and has an orthonormal eigenbasis. Taking these bases over all eigenspaces of $\op A$ gives the complete common eigenbasis.
 
 \textbf{Conclusion.} When several physical quantities commute, they can have common eigenstates. In those common eigenstates, all these quantities have definite values, and they can be measured simultaneously.
 
@@ -202,7 +182,7 @@ When eigenvalues and eigenstates of a physical quantity are degenerate,
 \begin{equation}
 \op F\ket{i,j}=f_i\ket{i,j},\qquad j=1,\ldots,g,
 \end{equation}
-Schmidt orthogonalization can be used mathematically to obtain orthonormal eigenstates. In physics, however, one generally introduces a complete set of physical quantities to achieve orthonormality.
+Within a degenerate eigenspace we can choose an orthonormal basis by Gram--Schmidt orthogonalization. To distinguish its states by measurements, we look for additional commuting observables.
 
 That several eigenstates share one eigenvalue indicates that this physical quantity is insufficient to characterize the states completely; another physical quantity is needed to distinguish them. Introduce a second commuting observable $\op G$ and require that the eigenstates of $\op F$ also be eigenstates of $\op G$:
 \begin{equation}
@@ -231,7 +211,7 @@ For three physical quantities $\op A,\op B,\op C$, consider the following two me
  \node[below] at (4.13,-.40) {$\ket b$};
  \node[below] at (6.75,-.40) {$\ket c$};
 \end{tikzpicture}\end{center}
-The state sequence is $\ket\Psi\rightarrow\ket a\rightarrow\ket b\rightarrow\ket c$; the values of the physical quantities are initially indefinite and then are $a,b,c$ after their respective measurements.
+Assume ideal rank-one measurements and negligible evolution between them. For the record $(a,b,c)$ the conditional state sequence is $\ket\Psi\rightarrow\ket a\rightarrow\ket b\rightarrow\ket c$.
 
 After three measurements, the probability for $\op C$ to take the value $c$ is
 \begin{equation}
@@ -254,10 +234,7 @@ After two measurements, the probability for $\op C$ to take the value $c$ is
 \begin{equation}
 P'(c)=\sum_a |\braket a\Psi|^2\,|\braket c a|^2.
 \end{equation}
-Clearly, in general,
-\begin{equation}
-P(c)\ne P'(c).
-\end{equation}
+In general the intermediate measurement changes the final probability: $P(c)$ and $P'(c)$ can differ.
 However, if $[\op A,\op B]=0$, $\op A$ and $\op B$ have common eigenstates $\ket n$, which replace $\ket a$ and $\ket b$:
 \begin{equation}
 P(c)=\sum_n|\braket n\Psi|^2\,|\braket c n|^2=P'(c).
@@ -268,9 +245,9 @@ P(c)=\sum_a|\braket a\Psi|^2\,|\braket m a|^2=P'(c).
 \end{equation}
 \textbf{Conclusion.} Since physical quantities have definite values only in their eigenstates, the order of measurements changes the final measurement results.
 \subsection*{6) Uncertainty relation}
-If $[\op A,\op B]\ne0$, the physical quantities $\op A,\op B$ cannot have definite values simultaneously. How large are their uncertainties?
+For a given prepared state, how large are the spreads of two measurement distributions? We derive a bound on their product using the commutator.
 
-In an arbitrary state $\ket\psi$, $\op A$ has only a definite expectation value $\langle\op A\rangle\equiv\mel\psi{\op A}\psi$ and a distribution $P(A)$.
+In a normalized state $\ket\psi$, $\op A$ has expectation value $\langle\op A\rangle\equiv\mel\psi{\op A}\psi$ and a distribution $P(A)$.
 \begin{center}\begin{tikzpicture}[>=Latex,scale=.75]
 \draw[->](0,0)--(4.4,0)node[right]{$A$};\draw[->](0,0)--(0,2.2)node[above]{$P(A)$};
 \draw[domain=.65:3.65,samples=60,smooth,variable=\x] plot ({\x},{1.55*exp(-1.45*(\x-2.15)^2)});
@@ -291,7 +268,7 @@ For arbitrary states $\ket\alpha,\ket\beta$ and arbitrary complex number $\lambd
 \begin{equation}
 (\bra\alpha+\lambda^*\bra\beta)(\ket\alpha+\lambda\ket\beta)\ge0.
 \end{equation}
-Choosing
+For nonzero $\ket\beta$, choosing
 \begin{equation}
 \lambda=-\frac{\braket\beta\alpha}{\braket\beta\beta}
 \end{equation}

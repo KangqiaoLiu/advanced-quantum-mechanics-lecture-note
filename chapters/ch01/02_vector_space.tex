@@ -1,23 +1,19 @@
 % SOURCE: original Chinese PDF, viewer pages 4--6.
 \section{Linear Vector Spaces}
-From the preceding section, the projection $s_n$ of the electron's spin angular momentum along any direction $n$ can take only two values. We may regard $s_n$ as a two-dimensional vector. To establish the mathematical description of quantum mechanics, we first discuss linear vector spaces.
+Each spin analyzer has two possible outcomes. We will represent the two corresponding spin states by two basis vectors and a general spin state by a linear combination of them. To understand the mathematical operations on these states, start with ordinary vectors in three dimensions.
 \subsection*{1) Three-dimensional vector space}
 \begin{center}\begin{tikzpicture}[>=Latex,scale=.85]
 \coordinate (O) at (0,0); \draw[->] (O)--(2.0,.1)node[right]{$\vect e_2$};\draw[->](O)--(-1.25,-.8)node[left]{$\vect e_1$};\draw[->](O)--(0,1.8)node[above]{$\vect e_3$};\draw[->,very thick](O)--(1.05,1.6)node[right]{$\vect a$};
 \end{tikzpicture}\end{center}
-Arbitrary vector: $\vect a$.
-
-Basis vectors: $\vect e_n$, $n=1,2,3$.
-
-Completeness of the basis:
+Choose three linearly independent basis vectors $\vect e_n$, $n=1,2,3$. Every vector $\vect a$ can be expressed uniquely as
 \begin{equation}
 \vect a=\sum_{n=1}^{3}a_n\vect e_n.
 \end{equation}
-Inner product:
+For a second vector $\vect b=\sum_m b_m\vect e_m$, the inner product is
 \begin{equation}
 \vect a\cdot\vect b=\sum_{n,m}a_nb_m\vect e_n\cdot\vect e_m.
 \end{equation}
-Squared norm of a vector: $\vect a\cdot\vect a\geq0$.
+The squared norm $\vect a\cdot\vect a$ measures the length squared.
 
 If the basis vectors are orthonormal, $\vect e_n\cdot\vect e_m=\delta_{nm}$, the inner product has the matrix form
 \begin{equation}
@@ -32,26 +28,20 @@ Components (matrix elements) of a vector:
 \begin{equation}
 a_n=\vect e_n\cdot\vect a.
 \end{equation}
-The vector $\vect a$ is its abstract or general form. The matrix $a$ is the representation of $\vect a$ in a specific coordinate system (representation). Its matrix elements depend on the choice of basis vectors; for example, Cartesian and spherical coordinate systems give different representations.
+The vector $\vect a$ is its abstract or general form. The column $a$ contains its components in the chosen basis. The same vector can have different components in different bases.
 
 A linear operator maps vectors to vectors; for example, $\op A\vect a=\vect b$, where $\op A$ is generic.
 \subsection*{2) Hilbert space}
-Extend the three-dimensional vector space to a complex vector space of arbitrary dimension:
-\begin{equation}
-\text{three dimensions}\longrightarrow\text{arbitrary finite, infinite, or continuous dimension},
-\end{equation}
-\begin{equation}
-\text{constant vectors}\longrightarrow\text{complex-function vectors}.
-\end{equation}
+Quantum states use complex probability amplitudes. We therefore generalize the real vector space to a complex inner-product space, complete with respect to its norm (a Hilbert space). Spin states require two dimensions; wavefunctions require infinitely many. We first work in finite dimension, where every operation can be written as a matrix calculation.
 Use Dirac notation (a ket) to denote an arbitrary vector: $\ket a$.
 
-For a complex vector, introduce the bra $\bra a$ to represent its complex-conjugate vector. The bra and ket are not independent; they are conjugate to each other:
+The bra $\bra a$ is the linear functional associated with the ket $\ket a$ by the inner product. In an orthonormal basis, its matrix is the conjugate transpose of the ket's column:
 \begin{equation}
 \ket a\longleftrightarrow\bra a.
 \end{equation}
 A vector can be represented by either a ket $\ket a$ or a bra $\bra a$.
 
-In a complex-function vector space, constants are generally complex, so
+Multiplication by a complex scalar gives
 \begin{equation}
 \alpha\ket a\longleftrightarrow\bra a\alpha^*.
 \end{equation}
@@ -59,14 +49,14 @@ For an operation (operator) $\op A$ in the complex space,
 \begin{equation}
 \op A\ket a\longleftrightarrow\bra a\op A^\dagger.
 \end{equation}
-$\op A^\dagger$ is the left operator corresponding to the right operator $\op A$, called the Hermitian-conjugate operator. Note that
+The operator $\op A^\dagger$ is the adjoint of $\op A$. Taking the adjoint of a product reverses the order:
 \begin{equation}
 \op A\op F\ket a=\op A(\op F\ket a)
 \longleftrightarrow \bra a\op F^\dagger\op A^\dagger.
 \end{equation}
 We now choose a particular representation, taking an $N$-dimensional discrete space as an example.
 
-Basis vectors: $\ket n$, $n=1,2,\ldots$.
+Choose an orthonormal basis $\ket n$, $n=1,\ldots,N$, satisfying $\braket n m=\delta_{nm}$.
 
 Expansion in a complete basis (concrete representation of a vector):
 \begin{equation}
@@ -78,17 +68,13 @@ Inner product:
 \end{equation}
 which is a complex number.
 
-Squared norm: $\braket a a\geq0$. (Only when $\ket a$ and $\bra a$ are defined as conjugates can the squared norm be guaranteed nonnegative.)
+The squared norm is $\braket a a=\sum_n|a_n|^2\geq0$.
 
 For a nonzero ket, define a normalized state by
 \begin{equation}
 \ket{a_{\mathrm{norm}}}=\frac{\ket a}{\sqrt{\braket a a}},\qquad
 \braket{a_{\mathrm{norm}}}{a_{\mathrm{norm}}}=1.
 \end{equation}
-The subscript \emph{norm} indicates normalization and is unrelated to transpose.
-
-Orthonormality of basis vectors: $\braket n m=\delta_{nm}$.
-
 Matrix form of the inner product:
 \begin{equation}
 \braket a b=\sum_n a_n^*b_n=a^\dagger b,

@@ -1,7 +1,7 @@
 % SOURCE: original Chinese PDF, viewer pages 19--24.
 \section{Position and Momentum Representations}
 \subsection*{1) Continuous spectrum}
-Unlike the spin angular momentum $\op s_z$, which takes discrete values, position $\op x$ and momentum $\op p$ take continuous values.
+A particle moving along a line has a continuous range of possible positions and momenta. We extend the discrete basis calculation to continuous spectra using generalized eigenstates.
 
 The eigenstates of position or momentum constitute a continuous position or momentum representation.
 
@@ -9,13 +9,11 @@ Eigenvalue equations:
 \begin{equation}
 \op x\ket x=x\ket x,\qquad\op p\ket p=p\ket p.
 \end{equation}
-Basis vectors: $\ket x$, $\ket p$.
-
-Orthonormality:
+The generalized basis states are delta-normalized:
 \begin{equation}
 \braket x{x'}=\delta(x-x'),\qquad\braket p{p'}=\delta(p-p').
 \end{equation}
-Completeness:
+The corresponding resolutions of the identity are
 \begin{equation}
 \int\dd x\,\ket x\bra x=\mathbf1,\qquad
 \int\dd p\,\ket p\bra p=\mathbf1.
@@ -255,68 +253,33 @@ The form of the position eigenstate in the momentum representation is
 =\frac1{(2\pi\hbar)^{3/2}}\exp\left(-\frac\ii\hbar\vect p\cdot\vect x\right).}
 \end{equation}
 \paragraph{Example 1: Prove that $\op x$ and $\op p$ are Hermitian operators in the position representation.}
-For position,
+For smooth, rapidly decaying wavefunctions $\phi,\psi$ on the real line, multiplication by the real variable $x$ satisfies
 \begin{equation}
-\mel{x_1}{\op x}{x_2}=\delta(x_1-x_2)x_1,
+\int\dd x\,\phi^*x\psi=\int\dd x\,(x\phi)^*\psi .
 \end{equation}
-and
-\begin{equation}\begin{aligned}
-\mel{x_1}{\op x^\dagger}{x_2}
-&=\mel{x_2}{\op x}{x_1}^*
-=[\delta(x_2-x_1)x_2]^*
-=\delta(x_2-x_1)x_2\\
-&=\delta(x_1-x_2)x_1
-=\mel{x_1}{\op x}{x_2}.
-\end{aligned}\end{equation}
-For momentum,
+For momentum, integration by parts gives
 \begin{equation}
-\mel{x_1}{\op p}{x_2}
-=-\ii\hbar\frac{\partial}{\partial x_1}\delta(x_1-x_2)
-=-\ii\hbar\frac{\partial}{\partial(x_1-x_2)}\delta(x_1-x_2).
+\begin{aligned}
+\int\dd x\,\phi^*(-\ii\hbar\partial_x\psi)
+&=-\ii\hbar[\phi^*\psi]_{-\infty}^{\infty}
++\ii\hbar\int\dd x\,(\partial_x\phi^*)\psi\\
+&=\int\dd x\,(-\ii\hbar\partial_x\phi)^*\psi .
+\end{aligned}
 \end{equation}
-Also,
-\begin{equation}\begin{aligned}
-\mel{x_1}{\op p^\dagger}{x_2}
-&=\mel{x_2}{\op p}{x_1}^*
-=\left[-\ii\hbar\frac{\partial}{\partial(x_2-x_1)}\delta(x_2-x_1)\right]^*\\
-&=\ii\hbar\frac{\partial}{\partial(x_2-x_1)}\delta(x_2-x_1)
-=-\ii\hbar\frac{\partial}{\partial(x_1-x_2)}\delta(x_1-x_2)\\
-&=\mel{x_1}{\op p}{x_2}.
-\end{aligned}\end{equation}
-Thus both $\op x$ and $\op p$ are Hermitian.
-\paragraph{Example 2: Compute $[\op x,\op p]$ in the position representation.}
-\begin{equation}\begin{aligned}
-\op x\op p
-&=\int\dd x_1\dd x_2\,
-\op x\ket{x_1}\mel{x_1}{\op p}{x_2}\bra{x_2}\\
-&=\int\dd x_1\dd x_2\,\ket{x_1}\,x_1
-\left(-\ii\hbar\frac\partial{\partial x_1}\right)\delta(x_1-x_2)\bra{x_2}\\
-&=-\int\dd x_1\dd x_2\,\ket{x_1}
-\left(-\ii\hbar\frac\partial{\partial x_1}\right)[x_1\bra{x_1}]\,\delta(x_1-x_2)
-\quad\text{(integration by parts)}\\
-&=-\int\dd x_1\,\ket{x_1}
-\left(-\ii\hbar\frac\partial{\partial x_1}\right)[x_1\bra{x_1}]\\
-&=\int\dd x_1\,x_1\ket{x_1}
-\left(-\ii\hbar\frac\partial{\partial x_1}\right)\bra{x_1}
-\quad\text{(integration by parts).}
-\end{aligned}\end{equation}
-Similarly,
-\begin{equation}
-\op p\op x=-\ii\hbar+\int\dd x_1\,x_1\ket{x_1}
-\left(-\ii\hbar\frac\partial{\partial x_1}\right)\bra{x_1}.
-\end{equation}
-Therefore
-\begin{equation}
-[\op x,\op p]=\ii\hbar.
-\end{equation}
-This shows that commutation relations do not depend on the representation.
+The boundary term vanishes on these wavefunctions. The standard position and momentum observables on the line are self-adjoint on their appropriate domains.
 
-According to the uncertainty relation, position and momentum cannot simultaneously have definite values. For example, in a momentum eigenstate the momentum has a definite value, $\mel p{(\Delta\op p)^2}p=0$, but the probability for position to take value $x$ is
+\paragraph{Example 2: Compute $[\op x,\op p]$ in the position representation.}
+Act on an arbitrary smooth test wavefunction $\psi(x)$:
 \begin{equation}
-|\braket x p|^2=\left|\frac1{\sqrt{2\pi\hbar}}e^{\ii px/\hbar}\right|^2
-=\text{const}.
+\begin{aligned}
+(\op x\op p\psi)(x)&=-\ii\hbar x\,\partial_x\psi,\\
+(\op p\op x\psi)(x)&=-\ii\hbar\partial_x(x\psi)
+=-\ii\hbar\psi-\ii\hbar x\,\partial_x\psi,\\
+([\op x,\op p]\psi)(x)&=\ii\hbar\psi(x).
+\end{aligned}
 \end{equation}
-The particle therefore has equal probability of appearing anywhere in $-\infty<x<\infty$; position is completely indefinite, with variance $\mel p{(\Delta\op x)^2}p=\infty$.
+Hence $[\op x,\op p]=\ii\hbar\mathbf1$. The uncertainty relation gives $\Delta x\,\Delta p\ge\hbar/2$ for normalized states with finite variances. A plane wave is a generalized momentum eigenstate with constant position density; it is the idealized limit of increasingly broad normalized wave packets with increasingly narrow momentum distributions.
+
 \paragraph{Example 3: Minimum-uncertainty wave packet.}
 For equality to hold in the uncertainty relation
 \begin{equation}
@@ -360,12 +323,17 @@ In the position representation,
 =\ii a(x-\langle\op x\rangle)\psi(x),\qquad
 \psi(x)=\braket x\psi.
 \end{equation}
-The solution is
+Divide the differential equation by $-\ii\hbar$ and separate the variables:
+\begin{equation}
+\frac{\psi'(x)}{\psi(x)}
+=-\frac a\hbar(x-\langle\op x\rangle)+\frac\ii\hbar\langle\op p\rangle.
+\end{equation}
+Integrating with respect to $x$ gives
 \begin{equation}
 \psi(x)=A\exp\left[-\frac{a(x-\langle\op x\rangle)^2}{2\hbar}\right]
 \exp\left(\frac\ii\hbar\langle\op p\rangle x\right),
 \end{equation}
-a Gaussian wave packet in position space.
+a Gaussian wave packet in position space. Normalizability requires $a>0$, and the Gaussian integral fixes $|A|=(a/\pi\hbar)^{1/4}$. Its position variance is $\hbar/(2a)$; the minimum uncertainty condition gives the momentum variance $a\hbar/2$.
 \paragraph{Example 4: The ground state of the hydrogen atom.}
 Given the state in the position representation
 \begin{equation}
@@ -374,7 +342,7 @@ Given the state in the position representation
 \end{equation}
 find the expectation value of the momentum.
 
-Since $\braket{\vect r}\psi$ is not a plane wave, momentum has no definite value. The probability for momentum $\vect p$ is $|\braket{\vect p}\psi|^2$, where
+The momentum probability density is $|\braket{\vect p}\psi|^2$. We obtain it by Fourier transforming the normalized position wavefunction:
 \begin{equation}\begin{aligned}
 \braket{\vect p}\psi
 &=\int\dd^3r\,\braket{\vect p}{\vect r}\braket{\vect r}\psi
@@ -384,7 +352,7 @@ Since $\braket{\vect r}\psi$ is not a plane wave, momentum has no definite value
 \frac1{\sqrt{\pi a_0^3}}e^{-r/a_0}\\
 &=\frac{(2a_0\hbar)^{3/2}\hbar}{\pi(a_0^2p^2+\hbar^2)^2}.
 \end{aligned}\end{equation}
-Since $\braket{\vect p}\psi$ depends only on the magnitude of momentum, the expectation value of the momentum magnitude is
+Spherical symmetry gives $\langle\op{\vect p}\rangle=0$ because each component is odd under reflection of that component. The mean magnitude of momentum is positive and is calculated from the radial probability density:
 \begin{equation}
 \langle p\rangle=\frac{\displaystyle\int\dd p\,p^3|\braket{\vect p}\psi|^2}
 {\displaystyle\int\dd p\,p^2|\braket{\vect p}\psi|^2}.
