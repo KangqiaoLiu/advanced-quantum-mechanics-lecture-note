@@ -1,13 +1,13 @@
 {
   "title": "Advanced Quantum Mechanics — Interactive Companion",
   "revision": "2026-10-17: Curated flagship self-study scope; 27 selected investigations, 8 already-authored reference tools, and 27 externally supported reading topics.",
-  "status": "All 35 curated interactive labs implemented and numerically tested, plus 27 guided reading topics. Nine-chapter after-class self-study content complete under the selected scope.",
+  "status": "All 35 curated interactive labs implemented and numerically tested, plus 27 guided reading topics. Ten-chapter after-class self-study content complete under the selected scope.",
   "version": "1.0.0-curated-complete",
   "notes": "../pdf/advanced-quantum-mechanics.pdf",
   "chapters": [
     {
       "number": 1,
-      "name": "Basic Concepts"
+      "name": "Fundamental Concepts of Quantum Mechanics"
     },
     {
       "number": 2,
@@ -15,31 +15,35 @@
     },
     {
       "number": 3,
-      "name": "Angular Momentum Theory"
+      "name": "Angular Momentum"
     },
     {
       "number": 4,
-      "name": "Approximation Methods"
+      "name": "Density Operators, Quantum Measurements, and Quantum Information"
     },
     {
       "number": 5,
-      "name": "Scattering Theory"
+      "name": "Approximation Methods"
     },
     {
       "number": 6,
-      "name": "Quantum Many-Body Systems"
+      "name": "Scattering Theory"
     },
     {
       "number": 7,
-      "name": "Relativistic Quantum Mechanics"
+      "name": "Identical Particles and Second Quantization"
     },
     {
       "number": 8,
-      "name": "Topological Condensed Matter Physics"
+      "name": "Relativistic Quantum Mechanics"
     },
     {
       "number": 9,
-      "name": "Quantum Neural Networks and Machine Learning"
+      "name": "Topological Condensed Matter Physics"
+    },
+    {
+      "number": 10,
+      "name": "Quantum Machine Learning"
     }
   ],
   "labs": [
@@ -169,7 +173,7 @@
     },
     {
       "id": "IC-01-09",
-      "chapter": 1,
+      "chapter": 2,
       "title": "Elementary non-Hermitian eigenvalues",
       "level": "advanced",
       "source": "chapters/ch01/03_eigensystems.tex",
@@ -412,82 +416,6 @@
       "page": "labs/IC-03-02/index.html"
     },
     {
-      "id": "IC-03-03",
-      "chapter": 3,
-      "title": "Pure states and statistical mixtures",
-      "level": "foundation",
-      "source": "chapters/ch03/03_density_operators.tex",
-      "question": "Can two different ensembles represent the same density operator?",
-      "observable": "Bloch ball, density matrices, purity",
-      "route": "core",
-      "stage": "implemented",
-      "minutes": "5–10",
-      "page": "labs/IC-03-03/index.html",
-      "editorial_track": "reference"
-    },
-    {
-      "id": "IC-03-04",
-      "chapter": 3,
-      "title": "Entanglement and partial trace",
-      "level": "foundation",
-      "source": "chapters/ch03/03a_quantum_measurement.tex",
-      "question": "Why can a pure composite state have a mixed subsystem?",
-      "observable": "Two-qubit state, reduced matrices, entropy and purity",
-      "route": "core",
-      "stage": "implemented",
-      "minutes": "5–10",
-      "page": "labs/IC-03-04/index.html",
-      "editorial_track": "selected"
-    },
-    {
-      "id": "IC-03-05",
-      "chapter": 3,
-      "title": "POVM effects versus instruments",
-      "level": "guided",
-      "source": "chapters/ch03/03a_quantum_measurement.tex",
-      "question": "What additional information specifies the postmeasurement state?",
-      "observable": "Effects, Kraus operators, conditioned and average updates",
-      "route": "core",
-      "stage": "implemented",
-      "minutes": "15–30",
-      "page": "labs/IC-03-05/index.html",
-      "editorial_track": "selected"
-    },
-    {
-      "id": "IC-03-06",
-      "chapter": 3,
-      "title": "Bell correlations and CHSH",
-      "level": "guided",
-      "source": "chapters/ch03/07_bell_inequality.tex",
-      "question": "How does the CHSH value vary with four measurement directions?",
-      "observable": "Correlators, CHSH expression, quantum/classical limits",
-      "route": "extension",
-      "stage": "implemented",
-      "minutes": "15–30",
-      "editorial_track": "selected",
-      "page": "labs/IC-03-06/index.html"
-    },
-    {
-      "id": "IC-03-07",
-      "chapter": 3,
-      "title": "Teleportation with classical outcomes",
-      "level": "advanced",
-      "source": "chapters/ch03/08_quantum_teleportation.tex",
-      "question": "Which conditional correction recovers the unknown input qubit?",
-      "observable": "Bell measurement, outcome, corrected state fidelity",
-      "route": "extension",
-      "stage": "planned",
-      "minutes": "30–60+",
-      "editorial_track": "reading",
-      "reading_resource": {
-        "label": "IBM Quantum Learning · quantum teleportation",
-        "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
-        "task": "Track the four classical measurement outcomes and the corresponding corrective Pauli operator.",
-        "related_lab": "IC-03-04"
-      },
-      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
-    },
-    {
       "id": "IC-03-08",
       "chapter": 3,
       "title": "Orbital angular momentum patterns",
@@ -508,8 +436,84 @@
       "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
     },
     {
-      "id": "IC-04-01",
+      "id": "IC-03-03",
       "chapter": 4,
+      "title": "Pure states and statistical mixtures",
+      "level": "foundation",
+      "source": "chapters/ch03/03_density_operators.tex",
+      "question": "Can two different ensembles represent the same density operator?",
+      "observable": "Bloch ball, density matrices, purity",
+      "route": "core",
+      "stage": "implemented",
+      "minutes": "5–10",
+      "page": "labs/IC-03-03/index.html",
+      "editorial_track": "reference"
+    },
+    {
+      "id": "IC-03-04",
+      "chapter": 4,
+      "title": "Entanglement and partial trace",
+      "level": "foundation",
+      "source": "chapters/ch03/03a_quantum_measurement.tex",
+      "question": "Why can a pure composite state have a mixed subsystem?",
+      "observable": "Two-qubit state, reduced matrices, entropy and purity",
+      "route": "core",
+      "stage": "implemented",
+      "minutes": "5–10",
+      "page": "labs/IC-03-04/index.html",
+      "editorial_track": "selected"
+    },
+    {
+      "id": "IC-03-05",
+      "chapter": 4,
+      "title": "POVM effects versus instruments",
+      "level": "guided",
+      "source": "chapters/ch03/03a_quantum_measurement.tex",
+      "question": "What additional information specifies the postmeasurement state?",
+      "observable": "Effects, Kraus operators, conditioned and average updates",
+      "route": "core",
+      "stage": "implemented",
+      "minutes": "15–30",
+      "page": "labs/IC-03-05/index.html",
+      "editorial_track": "selected"
+    },
+    {
+      "id": "IC-03-06",
+      "chapter": 4,
+      "title": "Bell correlations and CHSH",
+      "level": "guided",
+      "source": "chapters/ch03/07_bell_inequality.tex",
+      "question": "How does the CHSH value vary with four measurement directions?",
+      "observable": "Correlators, CHSH expression, quantum/classical limits",
+      "route": "extension",
+      "stage": "implemented",
+      "minutes": "15–30",
+      "editorial_track": "selected",
+      "page": "labs/IC-03-06/index.html"
+    },
+    {
+      "id": "IC-03-07",
+      "chapter": 4,
+      "title": "Teleportation with classical outcomes",
+      "level": "advanced",
+      "source": "chapters/ch03/08_quantum_teleportation.tex",
+      "question": "Which conditional correction recovers the unknown input qubit?",
+      "observable": "Bell measurement, outcome, corrected state fidelity",
+      "route": "extension",
+      "stage": "planned",
+      "minutes": "30–60+",
+      "editorial_track": "reading",
+      "reading_resource": {
+        "label": "IBM Quantum Learning · quantum teleportation",
+        "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+        "task": "Track the four classical measurement outcomes and the corresponding corrective Pauli operator.",
+        "related_lab": "IC-03-04"
+      },
+      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
+    },
+    {
+      "id": "IC-04-01",
+      "chapter": 5,
       "title": "Avoided crossings and perturbation theory",
       "level": "guided",
       "source": "chapters/ch04/03_degenerate_perturbation.tex",
@@ -523,7 +527,7 @@
     },
     {
       "id": "IC-04-02",
-      "chapter": 4,
+      "chapter": 5,
       "title": "Variational energy landscape",
       "level": "guided",
       "source": "chapters/ch04/04_variational_method.tex",
@@ -537,7 +541,7 @@
     },
     {
       "id": "IC-04-03",
-      "chapter": 4,
+      "chapter": 5,
       "title": "Driven two-level resonance",
       "level": "guided",
       "source": "chapters/ch04/06_time_dependent_perturbation.tex",
@@ -551,7 +555,7 @@
     },
     {
       "id": "IC-04-04",
-      "chapter": 4,
+      "chapter": 5,
       "title": "Strong-coupling versus weak-coupling views",
       "level": "advanced",
       "source": "chapters/ch04/05_strong_coupling.tex",
@@ -571,7 +575,7 @@
     },
     {
       "id": "IC-04-05",
-      "chapter": 4,
+      "chapter": 5,
       "title": "Interaction-picture ordering",
       "level": "advanced",
       "source": "chapters/ch04/07_interaction_picture.tex",
@@ -591,7 +595,7 @@
     },
     {
       "id": "IC-05-01",
-      "chapter": 5,
+      "chapter": 6,
       "title": "Scattering geometry and momentum transfer",
       "level": "foundation",
       "source": "chapters/ch05/01_scattering_overview.tex",
@@ -611,7 +615,7 @@
     },
     {
       "id": "IC-05-02",
-      "chapter": 5,
+      "chapter": 6,
       "title": "Green-function outgoing boundary conditions",
       "level": "advanced",
       "source": "chapters/ch05/02_green_functions.tex",
@@ -631,7 +635,7 @@
     },
     {
       "id": "IC-05-03",
-      "chapter": 5,
+      "chapter": 6,
       "title": "Lippmann–Schwinger, T matrix and Born regime",
       "level": "advanced",
       "source": "chapters/ch05/03_lippmann_schwinger.tex",
@@ -646,7 +650,7 @@
     },
     {
       "id": "IC-05-04",
-      "chapter": 5,
+      "chapter": 6,
       "title": "Born approximation range",
       "level": "guided",
       "source": "chapters/ch05/04_born_series.tex",
@@ -666,7 +670,7 @@
     },
     {
       "id": "IC-05-05",
-      "chapter": 5,
+      "chapter": 6,
       "title": "Partial-wave interference and unitarity",
       "level": "guided",
       "source": "chapters/ch05/05_partial_waves.tex",
@@ -680,7 +684,7 @@
     },
     {
       "id": "IC-06-01",
-      "chapter": 6,
+      "chapter": 7,
       "title": "Permutation and exchange",
       "level": "foundation",
       "source": "chapters/ch06/01_permutation_symmetry.tex",
@@ -694,7 +698,7 @@
     },
     {
       "id": "IC-06-02",
-      "chapter": 6,
+      "chapter": 7,
       "title": "Symmetric and antisymmetric states",
       "level": "guided",
       "source": "chapters/ch06/02_symmetrized_states.tex",
@@ -714,7 +718,7 @@
     },
     {
       "id": "IC-06-03",
-      "chapter": 6,
+      "chapter": 7,
       "title": "Bosonic Fock occupation rules",
       "level": "foundation",
       "source": "chapters/ch06/03_bosons.tex",
@@ -728,7 +732,7 @@
     },
     {
       "id": "IC-06-04",
-      "chapter": 6,
+      "chapter": 7,
       "title": "Fermionic creation and ordering signs",
       "level": "foundation",
       "source": "chapters/ch06/04_fermions.tex",
@@ -742,7 +746,7 @@
     },
     {
       "id": "IC-06-05",
-      "chapter": 6,
+      "chapter": 7,
       "title": "One-body operators in Fock space",
       "level": "guided",
       "source": "chapters/ch06/03_bosons.tex",
@@ -762,7 +766,7 @@
     },
     {
       "id": "IC-06-06",
-      "chapter": 6,
+      "chapter": 7,
       "title": "Two-body interactions and prefactors",
       "level": "advanced",
       "source": "chapters/ch06/04_fermions.tex",
@@ -782,7 +786,7 @@
     },
     {
       "id": "IC-07-01",
-      "chapter": 7,
+      "chapter": 8,
       "title": "From Schrödinger to Pauli",
       "level": "guided",
       "source": "chapters/ch07/01_relativistic_wave_equations.tex",
@@ -796,7 +800,7 @@
     },
     {
       "id": "IC-07-02",
-      "chapter": 7,
+      "chapter": 8,
       "title": "Klein–Gordon versus Dirac",
       "level": "guided",
       "source": "chapters/ch07/01_relativistic_wave_equations.tex",
@@ -810,7 +814,7 @@
     },
     {
       "id": "IC-07-03",
-      "chapter": 7,
+      "chapter": 8,
       "title": "Dirac spinor components",
       "level": "guided",
       "source": "chapters/ch07/03_free_dirac_plane_waves.tex",
@@ -830,7 +834,7 @@
     },
     {
       "id": "IC-07-04",
-      "chapter": 7,
+      "chapter": 8,
       "title": "Nonrelativistic Dirac limit",
       "level": "advanced",
       "source": "chapters/ch07/02_relativistic_covariance.tex",
@@ -850,7 +854,7 @@
     },
     {
       "id": "IC-08-01",
-      "chapter": 8,
+      "chapter": 9,
       "title": "Bloch bands from a real-space chain",
       "level": "foundation",
       "source": "chapters/ch08/01_crystals_bloch.tex",
@@ -870,7 +874,7 @@
     },
     {
       "id": "IC-08-02",
-      "chapter": 8,
+      "chapter": 9,
       "title": "SSH bulk, winding and edges",
       "level": "guided",
       "source": "chapters/ch08/02_ssh_bulk.tex",
@@ -884,7 +888,7 @@
     },
     {
       "id": "IC-08-03",
-      "chapter": 8,
+      "chapter": 9,
       "title": "SSH boundary termination and symmetry",
       "level": "advanced",
       "source": "chapters/ch08/03_edge_states.tex",
@@ -898,7 +902,7 @@
     },
     {
       "id": "IC-08-04",
-      "chapter": 8,
+      "chapter": 9,
       "title": "Zak phase and Berry gauge",
       "level": "guided",
       "source": "chapters/ch08/02_ssh_bulk.tex",
@@ -912,7 +916,7 @@
     },
     {
       "id": "IC-08-05",
-      "chapter": 8,
+      "chapter": 9,
       "title": "Two-dimensional Berry curvature",
       "level": "guided",
       "source": "chapters/ch08/04_chern_insulators.tex",
@@ -932,7 +936,7 @@
     },
     {
       "id": "IC-08-06",
-      "chapter": 8,
+      "chapter": 9,
       "title": "Chern insulator phase diagram",
       "level": "advanced",
       "source": "chapters/ch08/04_chern_insulators.tex",
@@ -946,7 +950,7 @@
     },
     {
       "id": "IC-08-07",
-      "chapter": 8,
+      "chapter": 9,
       "title": "Thouless pumping over a cycle",
       "level": "advanced",
       "source": "chapters/ch08/05_quantum_pumping.tex",
@@ -960,7 +964,7 @@
     },
     {
       "id": "IC-09-01",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Parameterized quantum circuit output",
       "level": "foundation",
       "source": "chapters/ch09/01_ml_basics.tex",
@@ -974,7 +978,7 @@
     },
     {
       "id": "IC-09-02",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Data encoding and decision boundaries",
       "level": "guided",
       "source": "chapters/ch09/01_ml_basics.tex",
@@ -994,7 +998,7 @@
     },
     {
       "id": "IC-09-03",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Parameter-shift training",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1008,7 +1012,7 @@
     },
     {
       "id": "IC-09-04",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Finite shots and training noise",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1028,7 +1032,7 @@
     },
     {
       "id": "IC-09-05",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Quantum kernel geometry",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1042,7 +1046,7 @@
     },
     {
       "id": "IC-09-06",
-      "chapter": 9,
+      "chapter": 10,
       "title": "Trainability and gradient concentration",
       "level": "advanced",
       "source": "chapters/ch09/03_scope_limits.tex",
@@ -1056,7 +1060,7 @@
     },
     {
       "id": "IC-09-07",
-      "chapter": 9,
+      "chapter": 10,
       "title": "One- and two-qubit worked learning models",
       "level": "advanced",
       "source": "chapters/ch09/04_worked_models.tex",

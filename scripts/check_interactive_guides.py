@@ -46,5 +46,5 @@ for id,item in labs.items():
 assert len(found)==35
 print("PASS: all 35 live experiments appear exactly once in contextual in-text lecture guides")
 print("PASS: direct public links correspond to every working browser experiment")
-print("Distribution: "+", ".join(f"{ch}: {sum(k[3:5]==f'{ch:02d}' for k,_ in found)}"
-                              for ch in range(1,10)))
+print("Distribution: "+", ".join(f"{ch}: {sum(labs[k]['chapter']==ch for k,_ in found)}"
+                              for ch in range(1,11)))

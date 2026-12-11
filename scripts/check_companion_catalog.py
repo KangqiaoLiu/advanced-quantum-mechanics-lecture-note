@@ -8,19 +8,24 @@ import re
 root=Path(__file__).resolve().parents[1]
 public=json.loads((root/"companion/catalog.json").read_text(encoding="utf-8"))
 labs=public["labs"]
-assert [x["number"] for x in public["chapters"]]==list(range(1,10))
+assert [x["number"] for x in public["chapters"]]==list(range(1,11))
 assert len(labs)==62
 assert len({x["id"] for x in labs})==len(labs)
 tracks=Counter(x["category"] for x in labs)
 assert tracks=={"featured":27,"foundation":8,"reading":27}, tracks
 assert sum(bool(x.get("page")) for x in labs)==35
-assert set(x["chapter"] for x in labs if x["category"]=="featured")==set(range(1,10))
+assert set(x["chapter"] for x in labs if x["category"]=="featured")==set(range(1,11))
 assert set(public)=={"title","chapters","labs"}, set(public)
 for hidden in ("stage","editorial_track","route","source","reading_reason","revision","version","status","curation","release_date"):
     assert all(hidden not in x for x in labs) and hidden not in public, hidden
 for x in labs:
     assert re.fullmatch(r"IC-0[1-9]-\d{2,3}",x["id"]),x["id"]
-    assert int(x["id"][3:5])==x["chapter"]
+    # Experiment IDs remain stable so existing public URLs continue to work.
+    original_chapter=int(x["id"][3:5])
+    expected_chapter=(2 if x["id"]=="IC-01-09" else
+                      4 if re.fullmatch(r"IC-03-0[3-7]",x["id"]) else
+                      original_chapter+1 if original_chapter>=4 else original_chapter)
+    assert x["chapter"]==expected_chapter, x["id"]
     assert x["title"] and x["question"] and x["minutes"]
     assert x.get("page") or x.get("reading"), x["id"]
     if x.get("page"):

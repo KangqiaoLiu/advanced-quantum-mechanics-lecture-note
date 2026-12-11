@@ -35,7 +35,7 @@ class Inspect(HTMLParser):
             self.links.append(a["href"])
 
 finished = [x for x in catalog["labs"] if x.get("page")]
-assert len(finished) >= 9, "The nine-chapter release needs a working laboratory in each chapter."
+assert {x["chapter"] for x in finished} == {x["number"] for x in catalog["chapters"]}, "Each chapter needs a working laboratory."
 for lab in finished:
     path = comp / lab["page"]
     assert path.is_file(), path
@@ -53,7 +53,7 @@ for lab in finished:
     for id in ("lab-core.js", "model.js", "lab.js"):
         assert id in page, (path, id)
     assert len(page) > 6500, (path, "Lab should contain substantial explanatory text")
-    assert 'aria-label="Next and previous laboratories"' in page, (path, "Missing nine-chapter navigation")
+    assert 'aria-label="Next and previous laboratories"' in page, (path, "Missing laboratory navigation")
     css = comp / "assets" / "lab.css"
     styles = css.read_text(encoding="utf-8")
     assert '@import url("site.css")' in styles, "Lab stylesheet must import the actual base stylesheet."

@@ -101,5 +101,5 @@ for l in (0.,.15,.7,1.5):
     assert etrial(optimum,l)<=etrial(optimum*.9,l)+1e-12
     assert etrial(optimum,l)<=etrial(optimum*1.1,l)+1e-12
 
-print("PASS: nine chapter-linked worked examples and three original diagrams")
+print("PASS: nine linked worked examples and three original diagrams")
 print("PASS: passive non-Hermitian matrix, EP, spectrum, survival and quartic variational bounds")

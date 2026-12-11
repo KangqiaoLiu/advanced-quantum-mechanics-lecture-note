@@ -16,17 +16,20 @@ def require(cond, description):
 main = (ROOT / 'main.tex').read_text()
 all_text = '\n'.join(p.read_text() for p in (ROOT / 'chapters').rglob('*.tex'))
 ref = (ROOT / 'references/topology_qml.bib').read_text()
-require(main.count('\\chapter{') == 9, 'nine active chapters, with Chapters 6 and 7 merged')
-require('\\chapter{Quantum Many-Body Systems}' in main, 'merged many-body chapter')
+require(main.count('\\chapter{') == 10, 'ten active chapters, including a dedicated quantum information chapter')
+require('\\chapter{Identical Particles and Second Quantization}' in main, 'merged many-body chapter')
 require('\\input{chapters/ch07/01_relativistic_wave_equations}' in main, 'relativity sourced from handwritten sequence')
 require('\\chapter{Topological Condensed Matter Physics}' in main, 'topological chapter')
-require('\\chapter{Quantum Neural Networks and Machine Learning}' in main, 'QNN chapter')
+require('\\chapter{Quantum Machine Learning}' in main, 'QNN chapter')
 require('Ten-minute lecture route' not in all_text and 'Instructor-Directed Expanded Edition' not in main,
         'student prose is free from scheduling and internal-edition notes')
 require('Instructor: Kangqiao LIU' in main, 'cover instructor')
 require('\\AddToShipoutPictureBG' in main and (ROOT/'COPYRIGHT.md').exists(), 'per-page and repository copyright')
 require('\\bibliography{references/topology_qml}' in main and ref.count('doi =') == 13, '13 DOI-identified citations')
 require(all((ROOT/'chapters'/f).exists() for f in ['ch06/03_bosons.tex','ch06/04_fermions.tex','ch08/05_quantum_pumping.tex','ch09/04_worked_models.tex']), 'all substantive modules exist')
+
+require(main.index(r'\input{chapters/ch02/01_time_evolution}') < main.index(r'\input{chapters/ch01/03a_nonhermitian_dimer}') < main.index(r'\input{chapters/ch02/02_pictures_ehrenfest}'), 'non-Hermitian model follows the Schrödinger equation')
+require(main.index(r'\chapter{Density Operators, Quantum Measurements, and Quantum Information}') < main.index(r'\input{chapters/ch03/03_density_operators}') < main.index(r'\input{chapters/ch03/03a_quantum_measurement}') < main.index(r'\input{chapters/ch03/07_bell_inequality}') < main.index(r'\input{chapters/ch03/08_quantum_teleportation}') < main.index(r'\chapter{Approximation Methods}'), 'density operators, measurements, Bell inequality and teleportation form an independent chapter')
 
 # Complex winding of q*(k) = t1 + t2 exp(+i k).
 def winding(t1,t2,n=2048):

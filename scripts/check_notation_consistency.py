@@ -56,17 +56,17 @@ def main():
     check(r"\op P_{ij}" in page and r"\timeorder" in page,
           "student page uses shared particle-exchange and time-ordering conventions")
     check(r"\op P_{ij}" in permutation and r"\op{\mathcal P}_\pm" in symmetrization,
-          "Chapter 6 uses consistent exchange operators and symmetrization projectors")
+          "Chapter 7 uses consistent exchange operators and symmetrization projectors")
     check(r"\op{\mathcal O}" in bosons and r"\op{\mathcal O}" in fermions
           and r"\op T" not in bosons + fermions,
           "many-body operators do not collide with scattering T")
     check(r"\timeorder" in measurement and r"\vect{\mathcal A}" in berry,
           "generalized measurement and Berry-phase additions use established notation")
     check(ordering.count(r"\timeorder") == 4 and not re.search(r"(?<!\\)T\\left\(", ordering),
-          "Chapter 4 Dyson time-ordering uses only the canonical symbol")
+          "Chapter 5 Dyson time-ordering uses only the canonical symbol")
     check("[A]" not in density and not re.search(r"\[s_[xyzi]\]", density)
           and density.count(r"\langle A\rangle_\rho") >= 4,
-          "Chapter 3 statistical expectations use a consistent angular-bracket convention")
+          "Chapter 4 statistical expectations use a consistent angular-bracket convention")
     check(r"\operatorname{tr}(\op\rho\op A)" in density,
           "mixed-state trace formula is preserved")
 

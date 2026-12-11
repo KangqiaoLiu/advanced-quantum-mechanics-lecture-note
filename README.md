@@ -8,15 +8,16 @@ The course develops quantum mechanics from its mathematical foundations through 
 
 ## Course contents
 
-1. **Basic Concepts:** state vectors, Hermitian operators, effective non-Hermitian Hamiltonians, measurement and representations.
-2. **Quantum Dynamics:** time evolution, pictures of quantum mechanics, oscillators, semiclassical approximations, path integrals and geometric phases.
-3. **Angular Momentum Theory:** rotations, spins, density operators, angular-momentum addition, entanglement and quantum communication.
-4. **Approximation Methods:** perturbation theory, variational methods and driven quantum dynamics.
-5. **Scattering Theory:** Green functions, Lippmann–Schwinger equation, Born approximations and partial-wave scattering.
-6. **Quantum Many-Body Systems:** permutation symmetry, identical particles, bosons and fermions.
-7. **Relativistic Quantum Mechanics:** Pauli and Dirac equations and relativistic spinors.
-8. **Topological Condensed Matter Physics:** SSH chains, edge states, Chern insulators and Thouless pumping.
-9. **Quantum Neural Networks and Machine Learning:** quantum circuits, variational training, gradients and quantum kernels.
+1. **Fundamental Concepts of Quantum Mechanics:** state vectors, Hermitian operators, measurement and representations.
+2. **Quantum Dynamics:** time evolution, effective non-Hermitian Hamiltonians, pictures of quantum mechanics, oscillators, semiclassical approximations, path integrals and geometric phases.
+3. **Angular Momentum:** rotations, spin, orbital angular momentum and angular-momentum addition.
+4. **Density Operators, Quantum Measurements, and Quantum Information:** pure and mixed states, density operators, composite systems, generalized measurements, Bell correlations and teleportation.
+5. **Approximation Methods:** perturbation theory, variational methods and driven quantum dynamics.
+6. **Scattering Theory:** Green functions, Lippmann–Schwinger equation, Born approximations and partial-wave scattering.
+7. **Identical Particles and Second Quantization:** permutation symmetry, identical particles, bosons, fermions and second quantization.
+8. **Relativistic Quantum Mechanics:** Pauli and Dirac equations and relativistic spinors.
+9. **Topological Condensed Matter Physics:** SSH chains, edge states, Chern insulators and Thouless pumping.
+10. **Quantum Machine Learning:** quantum circuits, variational training, gradients and quantum kernels.
 
 ## Studying with the interactive companion
 

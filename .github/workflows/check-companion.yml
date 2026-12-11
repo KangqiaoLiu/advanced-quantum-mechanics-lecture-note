@@ -55,7 +55,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Verify copyright, licenses and contribution attribution
         run: python3 scripts/check_license_policy.py
-      - name: Check nine-chapter catalog and note mappings
+      - name: Check ten-chapter catalog and note mappings
         run: python3 scripts/check_companion_catalog.py
       - name: Check that student pages have no internal milestones or developer links
         run: python3 scripts/check_student_surfaces.py
@@ -95,7 +95,7 @@ jobs:
           with urllib.request.urlopen(urljoin(base, "catalog.json")) as r:
               catalog = json.load(r)
               assert sum(bool(x.get("page")) for x in catalog["labs"]) == 35
-              assert {x["chapter"] for x in catalog["labs"] if x.get("page")} == set(range(1,10))
+              assert {x["chapter"] for x in catalog["labs"] if x.get("page")} == set(range(1,11))
           with urllib.request.urlopen(urljoin(base, "labs/IC-08-02/index.html")) as r:
               assert b"SSH" in r.read()
           print("PASS authenticated Codespaces HTTP preview preparation.")
