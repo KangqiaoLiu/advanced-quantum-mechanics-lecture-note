@@ -1,5 +1,7 @@
 % SOURCE: Chinese PDF viewer pp. 84--86 (until heading of Section 6).
 \section{Orbital Angular Momentum}
+The preceding section found the spectrum of any angular-momentum algebra. We now identify the eigenfunctions for a particle moving in three-dimensional space. Their angular dependence determines the familiar orbital shapes in central potentials.
+
 \subsection*{1) Eigenvalues and eigenstates}
 The classical orbital angular momentum and its quantum operator are
 \begin{equation}
@@ -12,7 +14,15 @@ From the fundamental commutation relations
 [\op x_i,\op x_j]=0,\qquad[\op p_i,\op p_j]=0,\qquad
 [\op x_i,\op p_j]=\ii\hbar\delta_{ij},
 \end{equation}
-one can show that
+we can first calculate the $z$ commutator directly:
+\begin{equation}
+\begin{aligned}
+[\op L_x,\op L_y]&=[\op y\op p_z-\op z\op p_y,\op z\op p_x-\op x\op p_z]\\
+&=-\ii\hbar\op y\op p_x+\ii\hbar\op x\op p_y
+=\ii\hbar\op L_z .
+\end{aligned}
+\end{equation}
+The other pairs follow by cyclic permutation of the coordinate labels. Together,
 \begin{equation}
 [\op L_i,\op L_j]=\ii\hbar\epsilon_{ijk}\op L_k.
 \end{equation}
@@ -79,7 +89,13 @@ This is
 +\frac1{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}
 +\frac{L^2}{\hbar^2}\right]Y_{lm}(\theta,\varphi)=0.
 \end{equation}
-Using separation of variables and the single-valuedness and finiteness conditions, one finds
+Insert $Y_{lm}=\Theta(\theta)e^{\ii m\varphi}$ and write $L^2=\lambda\hbar^2$. Since $\partial_\varphi^2Y=-m^2Y$, the polar equation is
+\begin{equation}
+\frac1{\sin\theta}\frac{\dd}{\dd\theta}
+\left(\sin\theta\frac{\dd\Theta}{\dd\theta}\right)
++\left(\lambda-\frac{m^2}{\sin^2\theta}\right)\Theta=0.
+\end{equation}
+With $u=\cos\theta$ it becomes $(1-u^2)\Theta''-2u\Theta'+[\lambda-m^2/(1-u^2)]\Theta=0$. From the general ladder spectrum, $\lambda=l(l+1)$ and the $m$ values advance in integer steps. The azimuthal single-valuedness already requires integer $m$, so $l$ must be integer. The regular solutions of the polar equation are the associated Legendre functions, with
 \begin{equation}
 L^2=l(l+1)\hbar^2,\qquad l=0,1,2,\ldots.
 \end{equation}
@@ -114,7 +130,7 @@ where $l=0,1,2,\ldots$ and $m=0,\pm1,\ldots,\pm l$. The component of angular mom
 This shows that orbital angular momentum realizes the general angular-momentum algebra in coordinate space. It is only one form of angular momentum: $l$ is restricted to zero and positive integers and cannot be a positive half-integer.
 
 \subsection*{2) Spatial rotation operator}
-The orbital-angular-momentum eigenstate is the projection of $\ket{l,m}$ onto a radial position basis state $\ket{\vect e_r(\theta,\varphi)}$:
+To relate spherical harmonics to rotations, let $\ket{\vect e_r(\theta,\varphi)}$ be a generalized direction eigenket on the unit sphere. Its overlap with the angular state $\ket{l,m}$ gives the angular wavefunction:
 \begin{equation}
 Y_{lm}(\theta,\varphi)=\braket{\vect e_r(\theta,\varphi)}{l,m}.
 \end{equation}
@@ -124,9 +140,9 @@ The unit vector $\vect e_r(\theta,\varphi)$ can be obtained from $\vect e_z(0,\v
 \ket{\vect e_r(\theta,\varphi)}
 =\op D_z(\varphi)\op D_y(\theta)\ket{\vect e_z(0,\varphi)}.
 \end{equation}
-Insert the complete basis:
+Project onto the fixed-$l$ subspace, whose projector $\op P_l=\sum_{m'}\ket{l,m'}\bra{l,m'}$ commutes with rotations. In that subspace,
 \begin{equation}
-\ket{\vect e_r(\theta,\varphi)}
+\op P_l\ket{\vect e_r(\theta,\varphi)}
 =\sum_{m'}\op D_z(\varphi)\op D_y(\theta)\ket{l,m'}
 \braket{l,m'}{\vect e_z(0,\varphi)}.
 \end{equation}
@@ -154,4 +170,4 @@ we obtain
 =e^{-\ii m\varphi}\sqrt{\frac{2l+1}{4\pi}}\,d^l_{m0}(\theta),\qquad
  d^l_{mm'}(\theta)=\mel{l,m}{\op D_y(\theta)}{l,m'}.}
 \end{equation}
-A spherical harmonic in any direction can thus be obtained by rotating a spherical harmonic along the $Z$ direction.
+The angular dependence of $Y_{lm}$ can thus be expressed through the same rotation matrix elements used for spin.

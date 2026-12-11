@@ -1,7 +1,7 @@
 % SOURCE: Chinese PDF viewer pp. 66--71.
 \section{Spin Angular Momentum}
 \subsection*{1) Spin precession (relation between the rotation operator and the time-evolution operator)}
-We have previously discussed the time evolution of spin precession about the $Z$ axis. In the particle's own coordinate frame there is no kinetic energy, only the interaction of its spin with the external magnetic field:
+We have previously discussed the time evolution of spin precession about the $Z$ axis. For the spin dynamics we retain the magnetic interaction Hamiltonian, with the signed electron charge convention of Chapter 2:
 \begin{equation}
 \op H=\omega\op s_z,\qquad \omega=-\frac{eB}{mc},\qquad
 \op U(t,0)=e^{-\ii\op Ht/\hbar}=e^{-\ii\omega\op s_zt/\hbar}.
@@ -46,7 +46,7 @@ Expand an arbitrary initial state in the eigenstates $\ket{s_z^\pm}$ of $\op s_z
 =e^{-\ii\varphi/2}\ket{s_z^+}\braket{s_z^+}\alpha
 +e^{\ii\varphi/2}\ket{s_z^-}\braket{s_z^-}\alpha.
 \end{aligned}\end{equation}
-When $\varphi=2\pi$, or $t=2\pi/\omega$, $\ket\alpha_\varphi=-\ket\alpha$; the state does not return to itself! Only after $\varphi=4\pi$ does it return. Unlike the period of the expectation values, $2\pi/\omega$, the period of the state is $4\pi/\omega$.
+At $\varphi=2\pi$, both exponentials equal $-1$, so $\ket\alpha_\varphi=-\ket\alpha$. The physical spin state and all spin probabilities return after $2\pi$; the ket returns with the same phase after $4\pi$. An interferometer can make this sign observable by rotating the spin in only one arm, producing a relative phase between the two arms.
 
 \subsection*{2) Neutron interference experiment (experimental verification of spin precession)}
 The neutron has spin $1/2$. A neutron beam with almost fixed energy is split into two beams, which travel along paths A and B to an interference region. Along path B a region containing a nonzero magnetic field is inserted, as illustrated.
@@ -65,37 +65,19 @@ The neutron has spin $1/2$. A neutron beam with almost fixed energy is split int
  \node[anchor=west,align=left] at (3.35,0) {Interference\\region};
 \end{tikzpicture}
 \end{center}
-The magnetic moment of the neutron is
+Write the neutron spin magnetic moment operator as $\op{\vect\mu}_n=\gamma_n\op{\vect s}$, where $\gamma_n$ is its signed gyromagnetic ratio (the neutron has $\gamma_n<0$). In the field region take $\vect B=B\vect e_z$, so $\op H=-\gamma_n B\op s_z=\omega\op s_z$, with $\omega=-\gamma_n B$. For a traversal time $T=l/v_n$, the spin evolution in arm B is
 \begin{equation}
-\mu_n=\frac{g_ne\hbar}{2m_nc},\qquad g_n=-1.91,
+\op U_B=e^{-\ii\omega\op s_zT/\hbar}.
 \end{equation}
-and the spin-precession frequency is
+Prepare the spin in $\ket{s_z^+}$. The spin part of the amplitude in arm B acquires the phase $e^{-\ii\omega T/2}$, while arm A retains its original spin. Let the phase difference from all other parts of the apparatus be $\delta$. For equal arm amplitudes of magnitude $A_0$, the recombined intensity is
 \begin{equation}
-\omega=\frac{g_neB}{m_nc}.
+I(B)=2A_0^2[1+\cos(\delta-\omega T/2)].
 \end{equation}
-(Note: for an electron, $g_e=-1$, and the precession frequency is $\omega=g_eeB/(m_ec)$ in the source's convention.) From the time evolution
+Increasing the magnitude of the spin rotation through $2\pi$ reverses the interference term; a $4\pi$ change restores it. The field interval for one complete fringe period is
 \begin{equation}
-\op U(t,0)=e^{-\ii\op Ht/\hbar}=e^{-\ii\omega\op s_zt/\hbar},
+|\Delta B|=\frac{4\pi}{|\gamma_n|T}.
 \end{equation}
-the state of the neutron following path B acquires an additional phase factor $e^{\pm\ii\omega T/2}$ after passing through the field region. Here $T$ is the time the neutron takes to traverse that region:
-\begin{equation}
-T=l/v_n=lm_n/p_n=lm_n\lambda/\hbar.
-\end{equation}
-The interference consequently has a term
-\begin{equation}
-\cos\!\left(\frac{\omega T}{2}+\delta\right),
-\end{equation}
-where $\delta$ is the phase difference between paths A and B in the absence of the magnetic field.
-
-Changing the external field $B$ changes the Larmor frequency and produces a periodic change in the interference intensity. The frequency change corresponding to one full period obeys
-\begin{equation}
-\frac{\Delta\omega\,T}{2}=2\pi,
-\end{equation}
-corresponding to
-\begin{equation}
-\boxed{\Delta B=\frac{4\pi m_nc}{g_neT}.}
-\end{equation}
-Such changes in interference intensity caused by varying the magnetic field have been confirmed experimentally.
+This is the spinor phase measured by neutron interference experiments.
 
 \subsection*{3) Pauli matrices}
 Introduce the Pauli operator $\op{\vect\sigma}$:
@@ -137,18 +119,23 @@ Consider rotations of a spin state. In the $s_z$ representation,
 D_n(\varphi)=e^{-\ii\op{\vect s}\cdot\vect e_n\varphi/\hbar}
 =e^{-\ii\vect\sigma\cdot\vect e_n\varphi/2}.
 \end{equation}
-It is straightforward to prove for arbitrary vectors $\vect a$ and $\vect b$ that
+Combining the commutator and anticommutator gives $\sigma_i\sigma_j=\delta_{ij}\mathbf1+\ii\epsilon_{ijk}\sigma_k$. Hence, for real vectors $\vect a,\vect b$,
+\begin{equation}
+\sum_{ij}a_i b_j\sigma_i\sigma_j
+=(\vect a\cdot\vect b)\mathbf1+\ii\sum_{ijk}\epsilon_{ijk}a_i b_j\sigma_k .
+\end{equation}
+Recognizing the cross product yields
 \begin{equation}
 (\vect\sigma\cdot\vect a)(\vect\sigma\cdot\vect b)
-=\vect a\cdot\vect b+\ii\vect\sigma\cdot(\vect a\times\vect b).
+=(\vect a\cdot\vect b)\mathbf1+\ii\vect\sigma\cdot(\vect a\times\vect b).
 \end{equation}
-In particular, $(\vect\sigma\cdot\vect a)^2=|\vect a|^2$, and
+In particular, $(\vect\sigma\cdot\vect a)^2=|\vect a|^2\mathbf1$, and
 \begin{equation}
 (\vect\sigma\cdot\vect e_n)^r=
 \begin{cases}\mathbf1,&r\text{ even},\\\vect\sigma\cdot\vect e_n,&r\text{ odd}.
 \end{cases}
 \end{equation}
-Therefore
+Separate the even and odd powers in the exponential series. Their scalar coefficients sum to the cosine and sine, giving
 \begin{equation}
 \boxed{D_n(\varphi)=\cos\frac\varphi2\,\mathbf1-\ii\vect\sigma\cdot\vect e_n\sin\frac\varphi2.}
 \end{equation}

@@ -1,6 +1,6 @@
 % SOURCE: Chinese PDF viewer pp. 86 (bottom)--91.
 \section{Coupling of Two Angular Momenta}
-Consider the addition of two arbitrary independent angular momenta $\op{\vect J}_1$ and $\op{\vect J}_2$:
+When an atom has both orbital and spin angular momentum, its interaction can depend on their total angular momentum. A pair of interacting spins provides another example. Let the two spaces have fixed $j_1$ and $j_2$. On their tensor product, $\op J_{1i}$ acts on the first factor and $\op J_{2i}$ acts on the second. The total angular momentum is
 \begin{equation}
 \op{\vect J}=\op{\vect J}_1+\op{\vect J}_2.
 \end{equation}
@@ -17,7 +17,12 @@ J_1^2=j_1(j_1+1)\hbar^2,\quad J_{1z}=m_1\hbar,\quad m_1=-j_1,\ldots,j_1,
 \begin{equation}
 J_2^2=j_2(j_2+1)\hbar^2,\quad J_{2z}=m_2\hbar,\quad m_2=-j_2,\ldots,j_2.
 \end{equation}
-It is easy to prove
+Expand the commutator of the total components. The cross terms vanish because the two operators act on different factors:
+\begin{equation}
+[\op J_i,\op J_j]=[\op J_{1i},\op J_{1j}]+[\op J_{2i},\op J_{2j}]
+=\ii\hbar\epsilon_{ijk}(\op J_{1k}+\op J_{2k}).
+\end{equation}
+Therefore
 \begin{equation}
 [\op J_i,\op J_j]=\ii\hbar\epsilon_{ijk}\op J_k.
 \end{equation}
@@ -85,24 +90,16 @@ The uncoupled basis vectors are linearly independent. Therefore for each term ei
 \begin{equation}
 \boxed{m=m_1+m_2.}
 \end{equation}
-Next consider the possible values of $j$. Let $j_{\min}\le j\le j_{\max}$. The maximum is
+Next consider the possible values of $j$. Suppose $j_1\ge j_2$; the labels can be interchanged for the other ordering. The largest possible $m$ is $j_1+j_2$, and only one product state has that value. This state is the top of the multiplet $j=j_1+j_2$. Lowering it generates one state for every $m$ down to $-j$.
+
+To count the remaining multiplets, let $d_m$ be the number of product states with $m_1+m_2=m$. For $j_1-j_2\le m\le j_1+j_2$, the allowed $m_2$ run from $m-j_1$ to $j_2$ in steps of one, so
 \begin{equation}
-j_{\max}=m_{\max}=(m_1)_{\max}+(m_2)_{\max}=j_1+j_2.
+d_m=j_1+j_2-m+1.
 \end{equation}
-The dimension of the uncoupled representation is
+For $0\le m<j_1-j_2$ in the allowed sequence, all $2j_2+1$ values of $m_2$ occur, and $d_m=2j_2+1$. Every multiplet of total angular momentum $j\ge m$ contributes one state to the subspace of nonnegative $m$. Consequently the number of multiplets with $j=m$ is $d_m-d_{m+1}$, with $d_{j_1+j_2+1}=0$. The difference is one from $j_1-j_2$ to $j_1+j_2$, and zero below. This establishes the complete list of multiplets. Their dimensions provide a check:
 \begin{equation}
-D=(2j_1+1)(2j_2+1),
+\sum_{j=j_1-j_2}^{j_1+j_2}(2j+1)=(2j_1+1)(2j_2+1).
 \end{equation}
-while the dimension of the coupled representation is
-\begin{equation}
-D=\sum_{j=j_{\min}}^{j_{\max}}(2j+1)
-=(j_{\max}+1)^2-j_{\min}^2.
-\end{equation}
-Equating the dimensions,
-\begin{equation}
-(2j_1+1)(2j_2+1)=(j_1+j_2+1)^2-j_{\min}^2,
-\end{equation}
-gives $j_{\min}^2=(j_1-j_2)^2$ and $j_{\min}=|j_1-j_2|$.
 Thus for fixed $(j_1,j_2)$,
 \begin{equation}
 \boxed{\begin{gathered}
@@ -112,7 +109,7 @@ J_z=m\hbar,\qquad m=m_1+m_2.
 \end{equation}
 
 \subsection*{3) Eigenstates $\ket{j_1j_2jm}$ of the coupled representation}
-The central task is to calculate the CG coefficients. We do not undertake a general treatment; standard tables are available.
+We now calculate the coefficients by solving a total-angular-momentum eigenvalue problem in the product basis. The two cases below illustrate the method.
 
 \textbf{Example 1: spin and orbital angular momentum.} Let $\op{\vect J}_1=\op{\vect L}$, $\op{\vect J}_2=\op{\vect S}$, and $\op{\vect J}=\op{\vect L}+\op{\vect S}$. The coupled basis is $\ket{l,\tfrac12;j,m}$ and the uncoupled basis is $\ket{l,m_l;\tfrac12,m_s}$.
 The transformation reads
@@ -188,13 +185,17 @@ Using the orbital-angular-momentum eigenvalues and ladder-operator coefficients 
 \end{equation}
 These equations determine $A,B$. The allowed total angular momenta are $j=l-\frac12$ and $j=l+\frac12$ (where permitted).
 
-For $j=l+\frac12$, normalization yields
+For $j=l+1/2$, the first equation reduces to
+\begin{equation}
+-(l-m+\tfrac12)A+\sqrt{(l-m+\tfrac12)(l+m+\tfrac12)}\,B=0.
+\end{equation}
+For interior $m$, this fixes $B/A=\sqrt{(l-m+1/2)/(l+m+1/2)}$. Together with $|A|^2+|B|^2=1$ and the positive phase choice this gives
 \begin{equation}
 \boxed{\ket{l,\tfrac12;j,m}
 =\sqrt{\frac{l+m+\frac12}{2l+1}}\ket{l,m-\tfrac12;\tfrac12,\tfrac12}
 +\sqrt{\frac{l-m+\frac12}{2l+1}}\ket{l,m+\tfrac12;\tfrac12,-\tfrac12}.}
 \end{equation}
-For $j=l-\frac12$,
+At the endpoints only the one allowed product state occurs. For $lge1$ the second multiplet has $j=l-\frac12$. Within the two-dimensional subspace of a fixed $m$, its eigenvector is orthogonal to the preceding normalized column. Taking the orthogonal column with the stated phase gives
 \begin{equation}
 \boxed{\ket{l,\tfrac12;j,m}
 =-\sqrt{\frac{l-m+\frac12}{2l+1}}\ket{l,m-\tfrac12;\tfrac12,\tfrac12}
@@ -217,7 +218,7 @@ The uncoupled basis states are
 \end{equation}
 The coupled basis is $\ket{\tfrac12,\tfrac12;s,m}$ with $(s,m)=(1,1),(1,0),(1,-1),(0,0)$. As in Example 1, coupled states can be expressed in the uncoupled basis.
 
-For $s=1$, the \emph{spin triplet} is
+The highest-$m$ state is $\ket{\uparrow\uparrow}$. Acting with $\op s_- = \op s_{1-}+\op s_{2-}$ once produces $\hbar(\ket{\downarrow\uparrow}+\ket{\uparrow\downarrow})$; the norm is $\sqrt2\hbar$. A second lowering gives the state with both spins down. The normalized \emph{spin triplet} is
 \begin{equation}\begin{aligned}
 \ket{\tfrac12,\tfrac12;1,1}
 &=\ket{\tfrac12,\tfrac12}\ket{\tfrac12,\tfrac12},\\
@@ -227,7 +228,7 @@ For $s=1$, the \emph{spin triplet} is
 \ket{\tfrac12,\tfrac12;1,-1}
 &=\ket{\tfrac12,-\tfrac12}\ket{\tfrac12,-\tfrac12}.
 \end{aligned}\end{equation}
-For $s=0$, the \emph{spin singlet} is
+The $m=0$ product space has dimension two. Its remaining normalized vector is orthogonal to the triplet with $m=0$; it belongs to $s=0$ and is called the \emph{spin singlet}:
 \begin{equation}
 \boxed{\ket{\tfrac12,\tfrac12;0,0}
 =\frac1{\sqrt2}\left(\ket{\tfrac12,\tfrac12}\ket{\tfrac12,-\tfrac12}

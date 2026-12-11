@@ -1,6 +1,6 @@
 % SOURCE: Chinese PDF viewer pp. 62--65 (p.62 begins with the previous chapter's final remark).
 \section{Rotations and Angular Momentum}
-Rotations and angular momentum have a unique position in quantum mechanics.
+We have seen that a magnetic field rotates a spin expectation vector. We now study rotations in general, beginning with ordinary spatial vectors. The way successive rotations compose determines the algebra of their quantum generators, which will allow us to calculate angular-momentum spectra.
 
 \subsection*{1) Classical rotations}
 Two rotations about the same axis commute. For instance, rotating first through $30^\circ$ about the $Z$ axis and then through $60^\circ$ is exactly equivalent to performing the $60^\circ$ rotation first and the $30^\circ$ rotation second.
@@ -31,11 +31,11 @@ A three-dimensional vector $\vect V=V_x\vect e_x+V_y\vect e_y+V_z\vect e_z$ beco
 \begin{equation}
 \vect V'=R(\varphi)\vect V.
 \end{equation}
-Here $R(\varphi)$ is a $3\times3$ matrix. Obviously, rotation does not change the length of a vector:
+Here $R(\varphi)$ is a real orthogonal $3\times3$ matrix, so $R^{\mathsf T}R=\mathbf1$. This preserves the length:
 \begin{equation}
 |\vect V'|=|\vect V|.
 \end{equation}
-The rotation matrix through an angle $\varphi$ about the $Z$ axis is easily obtained:
+Under an active rotation about $Z$, $\vect e_x$ maps to $\cos\varphi\vect e_x+\sin\varphi\vect e_y$, and $\vect e_y$ maps to $-\sin\varphi\vect e_x+\cos\varphi\vect e_y$. These vectors are the first two columns of the matrix; the third is $\vect e_z$:
 \begin{equation}
 R_z(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi&0\\ \sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix}.
 \end{equation}
@@ -48,7 +48,7 @@ where terms higher than the second order in $\epsilon$ have been omitted. Simila
 R_x(\epsilon)=\begin{pmatrix}1&0&0\\0&1-\epsilon^2/2&-\epsilon\\0&\epsilon&1-\epsilon^2/2\end{pmatrix},\qquad
 R_y(\epsilon)=\begin{pmatrix}1-\epsilon^2/2&0&\epsilon\\0&1&0\\-\epsilon&0&1-\epsilon^2/2\end{pmatrix}.
 \end{equation}
-Clearly,
+Write $R_i(\epsilon)=\mathbf1+\epsilon L_i+\epsilon^2 L_i^2/2+O(\epsilon^3)$, where $L_i$ is the coefficient of $\epsilon$ in the matrix above. Multiplying the two series in both orders cancels the terms of order zero and one and the separate squared terms. The remaining difference is $\epsilon^2[L_x,L_y]$. Multiplication of the displayed matrices gives, through second order,
 \begin{equation}
 R_x(\epsilon)R_y(\epsilon)-R_y(\epsilon)R_x(\epsilon)
 =\begin{pmatrix}0&-\epsilon^2&0\\\epsilon^2&0&0\\0&0&0\end{pmatrix}
@@ -86,7 +86,9 @@ Because rotations about one axis commute, a finite rotation can be regarded as a
 \begin{equation}
 \boxed{\op D(\varphi)=\exp\!\left(-\frac{\ii}{\hbar}\op{\vect J}\cdot\vect e_n\varphi\right).}
 \end{equation}
-Assume that $\op D$ in quantum mechanics and $R$ in classical mechanics satisfy the same commutation relations:
+The quantum operators represent the same continuous rotations, so their group commutator near the identity obeys
+$\op D_i(\epsilon)\op D_j(\epsilon)\op D_i(-\epsilon)\op D_j(-\epsilon)
+=\op D_k(\epsilon_{ijk}\epsilon^2)+O(\epsilon^3)$ for distinct axes. Multiplying on the right by $\op D_j(\epsilon)\op D_i(\epsilon)$ and keeping terms through second order gives
 \begin{equation}
 \big[\op D_i(\epsilon),\op D_j(\epsilon)\big]
 =\epsilon_{ijk}\big[\op D_k(\epsilon^2)-\mathbf1\big].
@@ -97,7 +99,7 @@ Retaining terms through $\epsilon^2$,
 \mathbf1-\frac{\ii}{\hbar}\op J_j\epsilon-\frac{\op J_j^2\epsilon^2}{2\hbar^2}\right]
 =\epsilon_{ijk}\left(\mathbf1-\frac{\ii}{\hbar}\op J_k\epsilon^2-\mathbf1\right).
 \end{equation}
-Hence
+On the left, only the commutator of the two first-order terms contributes at order $\epsilon^2$, giving $-\epsilon^2[\op J_i,\op J_j]/\hbar^2$. On the right the same coefficient is $-\ii\epsilon_{ijk}\epsilon^2\op J_k/\hbar$. Equating them yields
 \begin{equation}
 \boxed{[\op J_i,\op J_j]=\ii\hbar\epsilon_{ijk}\op J_k,}\qquad
 \op{\vect J}\times\op{\vect J}=\ii\hbar\op{\vect J}.
@@ -120,10 +122,14 @@ to
 =\mel{\alpha_\varphi}{\op J_x}{\alpha_\varphi}
 =\bra\alpha e^{\ii\op J_z\varphi/\hbar}\op J_xe^{-\ii\op J_z\varphi/\hbar}\ket\alpha.
 \end{equation}
-Expand $e^{\pm\ii\op J_z\varphi/\hbar}$ in a power series and use
+To evaluate the conjugation, define $\op X(\varphi)=e^{\ii\op J_z\varphi/\hbar}\op J_xe^{-\ii\op J_z\varphi/\hbar}$ and $\op Y(\varphi)$ by replacing $\op J_x$ with $\op J_y$. Differentiating gives
 \begin{equation}
-[\op J_z,\op J_x]=\ii\hbar\op J_y.
+\begin{aligned}
+\partial_\varphi\op X&=\frac{\ii}{\hbar}e^{\ii\op J_z\varphi/\hbar}[\op J_z,\op J_x]e^{-\ii\op J_z\varphi/\hbar}=-\op Y,\\
+\partial_\varphi\op Y&=\frac{\ii}{\hbar}e^{\ii\op J_z\varphi/\hbar}[\op J_z,\op J_y]e^{-\ii\op J_z\varphi/\hbar}=\op X .
+\end{aligned}
 \end{equation}
+Thus $\op X''=-\op X$, with $\op X(0)=\op J_x$ and $\op X'(0)=-\op J_y$.
 We obtain
 \begin{equation}
 e^{\ii\op J_z\varphi/\hbar}\op J_xe^{-\ii\op J_z\varphi/\hbar}

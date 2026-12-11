@@ -27,15 +27,15 @@ Because $\op{\vect J}^{\,2}$ and $\op J_z$ commute, they possess common eigensta
 \op{\vect J}^{\,2}\ket{\lambda,m}=\lambda\hbar^2\ket{\lambda,m},\qquad
 \op J_z\ket{\lambda,m}=m\hbar\ket{\lambda,m}.
 \end{equation}
-The question is: $\lambda=?$, $m=?$
+We will find the allowed values of $\lambda$ and $m$ by constructing operators that change $m$ in steps, as in the oscillator ladder.
 
 \subsection*{2) Construct a new set of operators}
-Replace $\op J_x,\op J_y,\op J_z$ by
+Since $[\op J_z,\op J_x]=\ii\hbar\op J_y$ and $[\op J_z,\op J_y]=-\ii\hbar\op J_x$, the combinations $\op J_x\pm\ii\op J_y$ have particularly simple commutators with $\op J_z$. Define
 \begin{equation}
 \op J_+=\op J_x+\ii\op J_y,\qquad
 \op J_-=\op J_x-\ii\op J_y=\op J_+^\dagger,\qquad\op J_z.
 \end{equation}
-It follows that
+Multiplying the two combinations gives $\op J_+\op J_-=\op J_x^2+\op J_y^2-\ii[\op J_x,\op J_y]$. Substituting the angular-momentum commutator yields
 \begin{equation}
 \op J_+\op J_-=\op{\vect J}^{\,2}-\op J_z^2+\hbar\op J_z,
 \end{equation}
@@ -134,10 +134,10 @@ The choice $j'=j+1>j$ contradicts the fact that $j$ is the maximum and $j'$ the 
 \op{\vect J}^{\,2}\ket{j,m}=j(j+1)\hbar^2\ket{j,m},\qquad
 \op J_z\ket{j,m}=m\hbar\ket{j,m},
 \end{equation}
-where $m=-j,-j+1,\ldots,j-1,j$ comprises $2j+1$ values. We relabel $\ket{\lambda,m}$ as $\ket{j,m}$. The remaining question is: which values of $j$ are possible?
+where $m=-j,-j+1,\ldots,j-1,j$ comprises $2j+1$ values. We relabel $\ket{\lambda,m}$ as $\ket{j,m}$. We now determine the allowed values of the upper endpoint $j$.
 
 \subsection*{6) Allowed angular-momentum quantum numbers}
-Applying $\op J_-$ to $\ket{j,j}$ exactly $2j$ times produces $\ket{j,-j}$; applying $\op J_+$ to $\ket{j,-j}$ exactly $2j$ times produces $\ket{j,j}$. Therefore $2j$ is zero or a positive integer, so $j$ may be zero, a positive integer, or a positive half-integer.
+Each nonzero lowering step decreases $m$ by one. To connect the upper endpoint $j$ to the lower endpoint $-j$ requires exactly $2j$ steps. Therefore $2j$ is zero or a positive integer, so $j$ may be zero, a positive integer, or a positive half-integer.
 
 In summary,
 \begin{equation}
@@ -148,7 +148,7 @@ j=0,\frac12,1,\frac32,\ldots,\\
 m=-j,-j+1,\ldots,j\quad(2j+1\text{ values}).
 \end{gathered}}
 \end{equation}
-For $j$ zero or a positive integer, $\op{\vect J}$ can be explained by orbital angular momentum $\op{\vect L}$. What is the physical meaning of $\op{\vect J}$ when $j$ is a positive half-integer? The angular-momentum commutation relation itself establishes the possibility of a new type of angular momentum: spin angular momentum.
+The algebra permits both integer and half-integer multiplets. The spin-$1/2$ observed in the Stern--Gerlach experiment is the smallest nontrivial half-integer example. The next section will show why the orbital angular momentum of an ordinary scalar wavefunction has integer quantum numbers.
 
 \subsection*{7) Matrix elements of raising and lowering operators}
 Because the eigenvalue pair $(j,m)$ labels a unique eigenstate in an irreducible fixed-$j$ multiplet,
@@ -230,7 +230,7 @@ If an eigenstate of $\op J_z$ has components $(a,b)^{\mathsf T}$, its eigenvalue
 \end{equation}
 After normalization, the eigenstate is $(1,0)^{\mathsf T}$ for $m=1/2$ and $(0,1)^{\mathsf T}$ for $m=-1/2$.
 
-\textbf{Example 2: $j=1$ (photon spin).} Here $\op{\vect J}^{\,2}=2\hbar^2$, $m=-1,0,1$, and $D=3$. Choose the ordered basis $\ket{1,1}$, $\ket{1,0}$, $\ket{1,-1}$:
+\textbf{Example 2: $j=1$ (a spin-one multiplet).} Here $\op{\vect J}^{\,2}=2\hbar^2$, $m=-1,0,1$, and $D=3$. Choose the ordered basis $\ket{1,1}$, $\ket{1,0}$, $\ket{1,-1}$:
 \begin{equation}
 J_x=\frac\hbar{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad
 J_y=\frac\hbar{\sqrt2}\begin{pmatrix}0&-\ii&0\\\ii&0&-\ii\\0&\ii&0\end{pmatrix},\qquad
@@ -276,7 +276,7 @@ For $j=1$, in the common representation,
 \begin{equation}
 J_y=\frac\hbar{\sqrt2}\begin{pmatrix}0&-\ii&0\\\ii&0&-\ii\\0&\ii&0\end{pmatrix}.
 \end{equation}
-One can verify
+Let $Y=J_y/\hbar$. Its eigenvalues are $-1,0,1$ because $J_y$ is a rotated $J_z$. Thus $Y^3=Y$, $Y^{2k+1}=Y$ and $Y^{2k}=Y^2$ for $k\ge1$ (the first odd power also equals $Y$). Grouping the exponential series into even and odd powers gives
 \begin{equation}
 e^{-\ii J_y\beta/\hbar}
 =\mathbf1-\frac\ii\hbar\sin\beta\,J_y

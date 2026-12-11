@@ -27,10 +27,10 @@ A measurement of $\op s_x$ instead yields $+\hbar/2$ with certainty because $\ke
 P_{\mathrm I}(s_x=+\hbar/2)=|\braket{s_x^+}\psi|^2=1,\qquad
 P_{\mathrm I}(s_x=-\hbar/2)=|\braket{s_x^-}\psi|^2=0.
 \end{equation}
-Although the outcome of an $s_z$ measurement is random, the preparation is not random.
+Every run has the same preparation, and the $s_z$ measurement produces a random outcome.
 
 \paragraph{Source II: a random choice of quantum state.}
-Suppose the second source prepares $\ket+$ with probability $1/2$ and $\ket-$ with probability $1/2$, without telling us which state was prepared in a particular run. This is a \emph{mixed ensemble}. The probabilities of preparation are ordinary statistical probabilities, not quantum amplitudes.
+Suppose the second source prepares $\ket+$ with probability $1/2$ and $\ket-$ with probability $1/2$, without telling us which state was prepared in a particular run. This is a \emph{mixed ensemble}. The probability of each recorded outcome is the preparation-weighted average of its conditional probabilities.
 
 For a measurement of $\op s_z$, a particle prepared in $\ket+$ always yields $+\hbar/2$, whereas one prepared in $\ket-$ always yields $-\hbar/2$. Averaging over the two preparations gives
 \begin{equation}
@@ -84,7 +84,7 @@ The ensemble average is
 \begin{equation}
 \langle A\rangle_\rho=\sum_\alpha w_\alpha\langle A\rangle_\alpha,
 \end{equation}
-where $w_\alpha$ is the probability of preparing $\ket\alpha$. The label $\alpha$ identifies the preparation, while $b,b'$ label basis vectors; these labels need not describe the same set of states. The preparation probabilities satisfy
+where $w_\alpha$ is the probability of preparing $\ket\alpha$. The index $\alpha$ enumerates source preparations, and $b,b'$ enumerate the orthonormal basis. The preparation probabilities satisfy
 \begin{equation}
 \sum_\alpha w_\alpha=1.
 \end{equation}
@@ -123,7 +123,13 @@ The ensemble average becomes
 =\int\dd^3x\,\mel{\vect x}{\op\rho\op A}{\vect x}.
 \end{equation}
 
-The density matrix satisfies the normalization condition
+The matrix elements have a simple interpretation. For $b=b'$, $\rho_{bb}=\sum_\alpha w_\alpha|\braket b\alpha|^2$ is the probability of the projective measurement outcome $b$. For $b\ne b'$, the complex matrix element describes coherence between basis states; it affects measurements in other bases, as the two spin sources illustrate.
+
+The density operator is Hermitian because each $\ket\alpha\bra\alpha$ is Hermitian and $w_\alpha$ is real. Its positivity follows by evaluating the expectation in any ket $\ket v$:
+\begin{equation}
+\mel v{\op\rho}v=\sum_\alpha w_\alpha|\braket\alpha v|^2\ge0.
+\end{equation}
+In particular, its eigenvalues are nonnegative. The density matrix satisfies the normalization condition
 \begin{equation}\begin{aligned}
 \operatorname{tr}\op\rho
 &=\sum_{\alpha,b}w_\alpha\braket b\alpha\braket\alpha b\\
@@ -134,26 +140,22 @@ The density matrix satisfies the normalization condition
 &=\sum_\alpha w_\alpha=1
 &&\text{(statistical normalization)}.
 \end{aligned}\end{equation}
-Suppose the density operator has an eigenstate $\ket\theta$:
+By the spectral theorem we may choose an orthonormal eigenbasis of $\op\rho$:
 \begin{equation}
-\op\rho\ket\theta=\theta\ket\theta,\qquad
-\op\rho^2\ket\theta=\theta^2\ket\theta.
+\op\rho=\sum_j p_j\ket{r_j}\bra{r_j},\qquad p_j\ge0,\quad\sum_jp_j=1.
 \end{equation}
-For a pure ensemble all systems are in the same state $\ket n$:
-\begin{equation}
-w_\alpha=\begin{cases}1,&\alpha=n,\\0,&\alpha\ne n.\end{cases}
-\end{equation}
-Then
+For a pure state $\ket n$ we have
 \begin{equation}
 \op\rho=\ket n\bra n,\qquad
-\op\rho^2=\ket n\braket n n\bra n=\ket n\bra n=\op\rho,
+\op\rho^2=\ket n\braket n n\bra n=\op\rho.
 \end{equation}
-so $\theta^2=\theta$ and its eigenvalues are $\theta=0,1$. If $\ket n$ is a basis state of the chosen representation, the density matrix is diagonal:
+The eigenvalues are one for $\ket n$ and zero on the orthogonal complement. In a basis containing $\ket n$, the only nonzero entry is $\rho_{nn}=1$.
+
+The purity is
 \begin{equation}
-\rho_{bb'}=\braket b n\braket n{b'}=\delta_{bn}\delta_{b'n},\qquad
-\rho=\begin{pmatrix}0&&&&\\&\ddots&&&\\&&1&&\\&&&\ddots&\\&&&&0\end{pmatrix}.
+\mathcal P=\operatorname{tr}\op\rho^2=\sum_jp_j^2.
 \end{equation}
-Only one matrix entry is $1$; all others are $0$.
+Since $\sum_jp_j=1$, we have $1-\mathcal P=2\sum_{j<k}p_jp_k$. Purity equals one exactly when one eigenvalue is one and all others vanish. In dimension $N$, Cauchy--Schwarz gives $1=(\sum_jp_j)^2\le N\sum_jp_j^2$, so $1/N\le\mathcal P\le1$. The lower bound is attained when all eigenvalues equal $1/N$.
 
 For a maximally mixed state in an $N$-dimensional Hilbert space, choose an ensemble that prepares each vector of a complete orthonormal basis with equal probability $w_\alpha=1/N$. Then
 \begin{equation}
@@ -204,7 +206,7 @@ In the $s_z$ representation,
 \rho_{++}=\frac12,\quad\rho_{+-}=0,\quad\rho_{-+}=0,\quad\rho_{--}=\frac12,\qquad
 \rho=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \end{equation}
-The density matrix of a completely mixed ensemble is proportional to the identity. The expectation values in a completely unpolarized ensemble obviously cancel:
+The density matrix of a completely mixed ensemble is proportional to the identity. The mean spin follows directly from the trace formula:
 \begin{equation}
 \langle s_i\rangle_\rho=\operatorname{tr}(\op\rho\op s_i)=\frac12\operatorname{tr}(\op s_i).
 \end{equation}
@@ -226,7 +228,13 @@ so that
 \end{equation}
 
 
-\interactiveguide{IC-03-03}{Pure and mixed density operators}{After comparing ensembles, use different Bloch-ball decompositions to prepare the same density matrix. Check trace normalization, purity $operatorname{Tr}ho^2$, and which ensemble details a measurement can actually distinguish.}
+For this partially polarized state,
+\begin{equation}
+\operatorname{tr}\rho^2=\frac{7^2+1^2+1^2+1^2}{8^2}=\frac{13}{16}.
+\end{equation}
+A mixed density operator can have many preparation descriptions. For example, the equal mixture of $\ket{s_x^+}$ and $\ket{s_x^-}$ also gives $\mathbf1_2/2$, because their projectors sum to the identity. Both this ensemble and Source II predict the same statistics for every observable.
+
+\interactiveguide{IC-03-03}{Pure and mixed density operators}{After comparing ensembles, use different Bloch-ball decompositions to prepare the same density matrix. Check trace normalization, purity $\operatorname{tr}\rho^2$, and the resulting spin measurements.}
 
 \subsection*{3) Evolution of the ensemble}
 How does the density operator evolve in time? For a closed system, suppose each prepared state evolves under the same Hermitian Hamiltonian and the preparation weights $w_\alpha$ remain fixed. The state of the ensemble at time $t$ is then
@@ -245,4 +253,4 @@ we obtain
 -\ket{\alpha,t}\bra{\alpha,t}\op H\right)\\
 &=-[\op\rho,\op H].
 \end{aligned}\end{equation}
-This is the density operator's time-evolution equation. It resembles the equation of motion of mechanical quantities in the Heisenberg picture, differing by a minus sign; however $\op\rho$ is not an observable operator but an operator constructed from states in the Schrödinger picture.
+This is the von Neumann equation, $\ii\hbar\partial_t\op\rho=[\op H,\op\rho]$. Equivalently, evolving every ket and bra in the ensemble gives $\op\rho(t)=\op U(t,0)\op\rho(0)\op U^\dagger(t,0)$. This unitary conjugation preserves the eigenvalues, trace and purity. In the next section we study the state of a subsystem when its partner is left unobserved.
