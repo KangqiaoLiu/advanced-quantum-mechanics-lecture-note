@@ -166,28 +166,16 @@ Here the convention for Fourier transform and unit cell determines phase signs; 
 
 ### VI. Quantum neural networks and machine learning — Periods 41–44
 
-A working classroom **entry model** is a parameterized quantum circuit with measurable expectation values and a classical optimization objective. This is one rigorous point of entry into quantum machine learning; the complete notes and companion can offer alternative forms and more sophisticated models.
+The classroom example is a one-qubit prediction model. The four periods follow the derivation order of Chapter 9.
 
 | Period | Primary derivation | Result |
 |---|---|---|
-| **41** | Revisit one- and two-qubit gates, tensor products and controllable rotations; define a parameterized circuit \(U(\theta)\) | How trainable parameters enter a quantum state |
-| **42** | Input encoding, a measurement-defined function \(f_\theta(x)=\langle 0|U_\theta^\dagger(x) O U_\theta(x)|0\rangle\), and a transparent elementary loss | What the model outputs and what a training objective measures |
-| **43** | Derive one-qubit analytic expectation and the parameter-shift gradient for a two-eigenvalue generator | How to calculate/train a quantum model, with a direct check |
-| **44** | Small two-qubit entangling model or learning example; compare representational capacity, shot noise and optimization difficulty with simple baselines | What is meant by learning and which limitations matter |
+| **41** | Dataset, model, squared loss, and two explicit gradient descent steps; recall qubits, Pauli measurements and rotation gates | The learning objective and the quantum operations needed for prediction |
+| **42** | Build the parameterized quantum circuit in stages; derive \(f_\theta(x)=\cos(x+\theta)\), calculate a full parameter update, and work out the two-qubit CNOT prediction | A complete learning model and its extension to two inputs |
+| **43** | Derive the shot-mean variance and parameter-shift identity; calculate the loss derivative and reproduce the training update using shifted predictions | Training by measured expectation values |
+| **44** | Choose the kernel regression example or the global-versus-local gradient calculation and noise example, depending on classroom pace | A second learning method or an explicit analysis of training resources |
 
-**Reference blackboard calculation:** for \(R_y(\theta)|0\rangle\) and \(O=Z\),
-
-\[
-f(\theta)=\cos\theta,\quad
-\partial_\theta f(\theta)=-\sin\theta
- =\tfrac12\big[f(\theta+\pi/2)-f(\theta-\pi/2)\big].
-\]
-
-This is a transparent example of the parameter-shift rule for an appropriate gate generator; general parameter-shift formulas depend on the generator spectrum. A second stage can combine it with an explicit loss and an actual parameter update.
-
-**Scope cautions:** parameterized circuits are not the entire quantum-ML field, and training one circuit does not establish quantum advantage. Do not conflate quantum neural networks with classical neural networks; explain the relation and differences via concrete mathematical operations. For claims about quantum benefit, use only well-identified tasks, assumptions and benchmarks.
-
-**Extended material, kept open:** data re-uploading and expressivity; quantum kernels; variational classifiers; quantum convolutional networks; quantum generative learning; quantum data versus classical data; barren plateaus and gradient scaling; noise and finite-shot learning; optimization, generalization and classical baselines; advanced links to the instructor's stochastic-optimization/training-dynamics research if educationally useful. The whole topic may later become a substantial independent module.
+The full notes also contain data re-uploading, quantum kernel regression, statistical concentration, and supervised estimation from quantum states using a Bell-state measurement. The Haar moment calculation is further reading. The instructor can select these extensions after completing the one-qubit training sequence.
 
 ### VII. Relativistic quantum mechanics — Periods 45–48
 

@@ -1,117 +1,168 @@
-% Original complete parameter shift and finite shot worked derivation.
-\subsection*{Worked derivation: parameter shift and the measurement cost}
-The parameter-shift formula above is simple to quote.
-To see why it is exact, start from a single rotation
-$\op R(\theta)=\exp(-\ii\theta\sigma_\mu/2)$.
-Since $\sigma_\mu^2=\mathbf1$, even and odd powers in the
-exponential sum separately to
-\begin{equation}
-\op R(\theta)=\mathbf1\cos\frac\theta2
--\ii\sigma_\mu\sin\frac\theta2.
-\end{equation}
-For any fixed input density matrix $\rho$ and Hermitian
-measurement operator $\op O$, write
-$f(\theta)=\operatorname{tr}[\op O\op R(\theta)
-\rho\op R^\dagger(\theta)]$. Substitute the two-term
-rotation decomposition and expand the four products.
-Terms containing two factors $\cos(\theta/2)$ or two
-factors $\sin(\theta/2)$ give
-$\cos^2(\theta/2)$ and $\sin^2(\theta/2)$;
-the two cross terms give
-$\sin(\theta/2)\cos(\theta/2)$.
-Using
-\begin{equation}
-\cos^2\frac\theta2=\frac{1+\cos\theta}2,\qquad
-\sin^2\frac\theta2=\frac{1-\cos\theta}2,\qquad
-2\sin\frac\theta2\cos\frac\theta2=\sin\theta,
-\end{equation}
-we obtain
-\begin{equation}
-f(\theta)=A+B\cos\theta+C\sin\theta,
-\end{equation}
-for real coefficients $A,B,C$ independent of $\theta$.
-This holds with arbitrary fixed unitaries before and after
-the displayed rotation; they simply modify the effective
-$\rho$ and $\op O$.
-Differentiate analytically:
-\begin{equation}
-\frac{\dd f}{\dd\theta}=-B\sin\theta+C\cos\theta.
-\end{equation}
-Now evaluate the function at shifted arguments:
-\begin{align}
-f(\theta+\pi/2)&=A-B\sin\theta+C\cos\theta,\\
-f(\theta-\pi/2)&=A+B\sin\theta-C\cos\theta.
-\end{align}
-Subtracting and dividing by two gives
-\begin{equation}
-\boxed{f'(\theta)=\frac12
-\left[f(\theta+\pi/2)-f(\theta-\pi/2)\right],}
-\end{equation}
-which is exactly Eq.~\eqref{eq:qnn-shift}.
+\subsection*{4) Statistical uncertainty of a shifted derivative}
 
-\paragraph{The gradient is exact; measurements introduce noise.}
-For each of the two shifted circuits, suppose we measure
-a Pauli observable with independent outputs $z=\pm1$.
-If the true expectation is $f_\pm$, then
-$E[z]=f_\pm$, $E[z^2]=1$ and
-$\operatorname{Var}(z)=1-f_\pm^2$.
-With $M$ independent shots per shift,
-the sample mean $\widehat f_\pm$ has variance
+Use $N_{\mathrm{shots}}$ independent measurements for each shifted expectation $f_+=f(\theta+\pi/2)$ and $f_-=f(\theta-\pi/2)$. Let their sample means be $\widehat f_+$ and $\widehat f_-$. The derivative estimator is
 \begin{equation}
-\operatorname{Var}(\widehat f_\pm)
-=\frac{1-f_\pm^2}{M}.
+\widehat g=\frac{\widehat f_+-\widehat f_-}{2},\qquad
+\mathbb E[\widehat g]=\frac{f_+-f_-}{2}=f'(\theta).
 \end{equation}
-The two batches are independent, so for
-$\widehat g=(\widehat f_+-\widehat f_-)/2$,
-\begin{align}
-E[\widehat g]
-&=\tfrac12(f_+-f_-)=f'(\theta),\\
+The two batches are independent. Using the sample-mean variance derived above gives
+\begin{equation}
+\begin{aligned}
 \operatorname{Var}(\widehat g)
-&=\tfrac14\bigl[\operatorname{Var}(\widehat f_+)
-+\operatorname{Var}(\widehat f_-)\bigr]\notag\\
-&=\boxed{\frac{2-f_+^2-f_-^2}{4M}
-\leq\frac1{2M}.}
-\end{align}
-The estimator is unbiased, and its uncertainty depends on
-measurement outcomes as well as the shot budget.
+&=\tfrac14[\operatorname{Var}(\widehat f_+)+\operatorname{Var}(\widehat f_-)]\\
+&=\frac{2-f_+^2-f_-^2}{4N_{\mathrm{shots}}}
+\le\frac1{2N_{\mathrm{shots}}}.
+\end{aligned}
+\end{equation}
+For $N_{\mathrm{shots}}=512$ per shift, the standard deviation is at most $1/32=0.03125$. If the derivative we want to measure is of this size, we may need more shots to estimate it reliably.
 
-\paragraph{A useful counterexample to a universal claim.}
-Consider $n$ independently rotated qubits
-$\ket{\psi(\vect\theta)}=\bigotimes_{j=1}^n
-R_y(\theta_j)\ket0$. Measuring the global observable
-$Z^{\otimes n}$ gives
-\begin{equation}
-f_{\mathrm{global}}(\vect\theta)
-=\prod_{j=1}^n\cos\theta_j,\qquad
-\partial_{\theta_1}f_{\mathrm{global}}
-=-\sin\theta_1\prod_{j=2}^n\cos\theta_j.
-\end{equation}
-When each $\theta_j$ is independent and uniform
-on $[-\pi,\pi]$, the averages
-$E[\sin^2\theta_j]=E[\cos^2\theta_j]=1/2$
-give
-\begin{equation}
-E[(\partial_{\theta_1}f_{\mathrm{global}})^2]
-=\left(\frac12\right)^n.
-\end{equation}
-For the local observable $Z_1$, however,
-$f_{\mathrm{local}}=\cos\theta_1$ and
-\begin{equation}
-E[(\partial_{\theta_1}f_{\mathrm{local}})^2]
-=\frac12
-\end{equation}
-for \emph{every} $n$. The same product circuit can
-therefore have exponentially small global gradients and
-a dimension-independent local gradient. The precise
-cost observable and parameter ensemble matter.
-The
-\href{https://kangqiaoliu.github.io/courses/advanced-quantum-mechanics/companion/labs/IC-09-06/index.html}
-{gradient concentration lab} tests these exact moments
-against reproducible random ensembles.
+\subsection*{5) How data encoding determines the prediction functions}
 
-\paragraph{Checkpoint.}
-At $n=10$, calculate the expected squared global
-gradient and compare it with the local value.
-For $M=512$, compute the conservative standard-deviation
-bound $\sqrt{1/(2M)}$ for a two-shift estimator.
-Which gradients are easier to distinguish from shot noise?
+The one-qubit prediction was a cosine. We can understand its origin from the spectrum of the encoding generator. Consider a single data-dependent gate $U_{\mathrm{enc}}(x)=e^{-\ii x\op G}$, where $\op G$ is Hermitian with eigenstates $\ket a$ and eigenvalues $g_a$. Absorb all fixed preceding gates into the initial state $\ket{\psi_0}=\sum_a c_a\ket a$, and all following gates into an effective observable $\op O_{\mathrm{eff}}$. Then
+\begin{equation}
+e^{-\ii x\op G}\ket{\psi_0}
+=\sum_a c_a e^{-\ii xg_a}\ket a .
+\end{equation}
+The expectation is
+\begin{equation}
+\begin{aligned}
+f_\theta(x)
+&=\sum_{a,b}c_a^*c_b\,e^{\ii xg_a}e^{-\ii xg_b}
+\mel a{\op O_{\mathrm{eff}}}b\\
+&=\sum_{\omega\in\Omega}c_\omega(\theta)e^{\ii\omega x},
+\qquad
+\Omega=\{g_a-g_b\}_{a,b}.
+\end{aligned}
+\end{equation}
+Here $c_\omega(\theta)$ collects all terms with the same frequency $\omega$. Hermiticity makes the expectation real and gives $c_{-\omega}=c_\omega^*$. For $\op G=\sigma_y/2$, its eigenvalues are $\pm1/2$, so the frequency set is $\{-1,0,1\}$. These frequencies give the constant, sine and cosine terms.
+
+Repeatedly encoding the same input can introduce additional frequencies. This is called data re-uploading. Figure~\ref{fig:qml-reupload} shows an example in which two input rotations are separated by a trainable rotation.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+ \draw[thick] (-.2,0)--(11.2,0);
+ \node[left] at (-.2,0) {$\ket0$};
+ \foreach \x/\w/\text in {1.2/1.45/{$R_y(x)$},3.5/1.7/{$R_z(\theta_1)$},5.95/1.45/{$R_y(x)$},8.25/1.7/{$R_y(\theta_2)$}} {
+   \node[draw,rounded corners,fill=blue!5,minimum width=\w cm,minimum height=8.5mm,inner sep=2pt] at (\x,0) {\text};}
+ \node[draw,rounded corners,fill=green!9,minimum width=1.45cm,minimum height=8.5mm] at (10.25,0) {$\sigma_z$};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (.45,-.43)--(6.7,-.43) node[midway,below=5pt,font=\footnotesize] {repeated input encoding};
+\end{tikzpicture}
+\caption{Data re-uploading: the same input $x$ appears in multiple encoding gates separated by adjustable rotations. The measured output depends jointly on $x$ and $\theta_1,\theta_2$.}
+\label{fig:qml-reupload}
+\end{figure}
+To calculate a simple case, set both trainable angles in this figure to zero. The two input rotations combine:
+\begin{equation}
+R_y(x)R_y(x)\ket0=R_y(2x)\ket0
+=\cos x\ket0+\sin x\ket1,\qquad f(x)=\cos(2x).
+\end{equation}
+The repeated encoding has made frequency 2 available. With nonzero intervening trainable rotations, the coefficients of the available frequencies depend on their angles. More generally, multiplying several spectral expansions adds their eigenvalue differences, enlarging the set of frequencies that may appear in the prediction~\cite{SchuldSwekeMeyer2021}. The set of functions available to a model is called its expressivity.
+
+\section{Quantum Kernel Methods}
+
+So far we have used a circuit to predict an output directly. We now use quantum states to compare inputs, and construct predictions from their similarities.
+
+\subsection*{1) From similarity to a prediction}
+
+Suppose each input $x$ is mapped to a real feature vector $\Phi(x)$. A feature vector is a numerical representation of the input. For example, $\Phi(x)=(1,x,x^2)^{\mathsf T}$ allows a linear model in feature space to represent a quadratic function of $x$. Define the kernel as the inner product of feature vectors:
+\begin{equation}
+K(x,x')=\Phi(x)^{\mathsf T}\Phi(x').
+\end{equation}
+One learning method constructs a prediction from similarities to the training inputs,
+\begin{equation}
+f_\alpha(x)=\sum_{i=1}^M\alpha_i K(x,x_i),
+\end{equation}
+with adjustable real coefficients $\alpha_i$. This is a linear model in feature space because $f_\alpha(x)=(\sum_i\alpha_i\Phi(x_i))^{\mathsf T}\Phi(x)$.
+
+To determine the coefficients, let $\mathtt K$ denote the $M$-by-$M$ matrix with entries $K(x_i,x_j)$, and let $y=(y_1,\ldots,y_M)^{\mathsf T}$. The predictions on all training examples are the components of $\mathtt K\alpha$. With an additional positive penalty $\lambda\|\sum_i\alpha_i\Phi(x_i)\|^2$, consider the loss
+\begin{equation}
+\mathcal L_{\mathrm{ker}}(\alpha)
+=\tfrac12\|\mathtt K\alpha-y\|^2+\tfrac{\lambda}{2}\alpha^{\mathsf T}\mathtt K\alpha,\qquad\lambda>0.
+\end{equation}
+Since $\mathtt K^{\mathsf T}=\mathtt K$, differentiation gives
+\begin{equation}
+\nabla_\alpha\mathcal L_{\mathrm{ker}}
+=\mathtt K(\mathtt K\alpha-y)+\lambda\mathtt K\alpha .
+\end{equation}
+A solution with zero gradient is
+\begin{equation}
+\alpha=(\mathtt K+\lambda\mathbf1_M)^{-1}y.
+\end{equation}
+The kernel matrix is positive semidefinite: for every real $v$,
+$v^{\mathsf T}\mathtt K v=\|\sum_i v_i\Phi(x_i)\|^2\ge0$.
+Therefore $\mathtt K+\lambda\mathbf1_M$ is invertible, and the loss has a positive semidefinite Hessian. The displayed solution minimizes it. This is kernel ridge regression. Once the kernel values are known, the training and prediction use ordinary matrix algebra.
+
+\subsection*{2) Quantum feature states}
+
+Choose the same state encoding as before,
+\begin{equation}
+\ket{\phi(x)}=U_{\mathrm{enc}}(x)\ket{0^n},\qquad
+\rho_x=\ket{\phi(x)}\bra{\phi(x)}.
+\end{equation}
+We can use the density operators themselves as feature vectors, with the trace inner product. Their kernel is
+\begin{equation}
+\begin{aligned}
+K(x,x')&=\operatorname{tr}(\rho_x\rho_{x'})\\
+&=\operatorname{tr}\bigl(\ket{\phi(x)}
+\braket{\phi(x)}{\phi(x')}\bra{\phi(x')}\bigr)\\
+&=\braket{\phi(x)}{\phi(x')}\braket{\phi(x')}{\phi(x)}
+=|\braket{\phi(x)}{\phi(x')}|^2 .
+\end{aligned}
+\label{eq:qkernel}
+\end{equation}
+The final expression is the transition probability between the encoded pure states. To verify positive semidefiniteness, take any real coefficients $v_i$ and set $D=\sum_i v_i\rho_{x_i}$. Then
+\begin{equation}
+\sum_{ij}v_i v_j K(x_i,x_j)
+=\operatorname{tr}(D^\dagger D)=\sum_{a,b}|D_{ab}|^2\ge0.
+\end{equation}
+Thus the same kernel regression formula can use this quantum kernel.
+
+How can we measure the kernel? First prepare $U_{\mathrm{enc}}(x)\ket{0^n}$. Then apply the inverse encoding $U_{\mathrm{enc}}^\dagger(x')$ and measure in the computational basis. The amplitude of the all-zero outcome is
+\begin{equation}
+\bra{0^n}U_{\mathrm{enc}}^\dagger(x')U_{\mathrm{enc}}(x)\ket{0^n}
+=\braket{\phi(x')}{\phi(x)}.
+\end{equation}
+Its squared modulus is precisely $K(x,x')$. Figure~\ref{fig:qml-overlap-circuit} shows the sequence. Repeating it estimates the kernel from the fraction of all-zero outcomes.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=12mm]
+ \node[draw,rounded corners,minimum width=19mm,minimum height=9mm,align=center] (zero) {$\ket{0^n}$};
+ \node[draw,rounded corners,right=of zero,minimum width=24mm,minimum height=9mm,align=center,fill=blue!6] (a) {$U_{\rm enc}(x)$};
+ \node[draw,rounded corners,right=of a,minimum width=27mm,minimum height=9mm,align=center,fill=orange!8] (b) {$U_{\rm enc}^{\dagger}(x')$};
+ \node[draw,rounded corners,right=of b,minimum width=28mm,minimum height=9mm,align=center,fill=green!8] (p) {$\Pr(0^n)$};
+ \draw[->] (zero)--(a);\draw[->] (a)--(b);\draw[->] (b)--(p);
+\end{tikzpicture}
+\caption{An overlap-based kernel evaluation: prepare $U_{\rm enc}^{\dagger}(x')U_{\rm enc}(x)\ket{0^n}$ and measure the all-zero probability, equal to $K(x,x')$.}
+\label{fig:qml-overlap-circuit}
+\end{figure}
+
+\subsection*{3) A complete one-qubit kernel example}
+
+For our rotation encoding, $\ket{\phi(x)}=\cos(x/2)\ket0+\sin(x/2)\ket1$. The overlap is
+\begin{equation}
+\braket{\phi(x)}{\phi(x')}
+=\cos(x/2)\cos(x'/2)+\sin(x/2)\sin(x'/2)
+=\cos[(x-x')/2].
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{K(x,x')=\cos^2[(x-x')/2].}
+\end{equation}
+Figure~\ref{fig:qml-kernel-matrix} plots the matrix of these similarities on a grid of inputs.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.60\linewidth]{figures/qml/one_qubit_kernel.pdf}
+\caption{Exact one-qubit quantum kernel $K(x_i,x_j)=\cos^2[(x_i-x_j)/2]$ on 17 equally spaced inputs in $[-\pi,\pi]$. The diagonal entries equal one; off-diagonal similarities depend on the relative encoded angle.}
+\label{fig:qml-kernel-matrix}
+\end{figure}
+Take two training inputs $x_1=0$, $x_2=\pi$, with targets $y_1=1$, $y_2=0$. The two feature states are orthogonal, so the kernel matrix is $\mathtt K=\mathbf1_2$. With $\lambda=1$, the fitted coefficients are
+\begin{equation}
+\alpha=(2\mathbf1_2)^{-1}\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}1/2\\0\end{pmatrix}.
+\end{equation}
+For the new input $x=\pi/2$, both kernel values are $1/2$. The prediction is
+\begin{equation}
+f_\alpha(\pi/2)=\tfrac12 K(\pi/2,0)+0\cdot K(\pi/2,\pi)=\tfrac14.
+\end{equation}
+This example illustrates the full sequence from encoding to kernel measurements, coefficient fitting and prediction. Larger feature maps can be constructed using multiqubit gates~\cite{Havlicek2019}.
+
+\interactiveguide{IC-09-05}{Quantum kernel geometry}{After calculating the one-qubit kernel, generate a small quantum kernel matrix. Compare overlap probabilities, matrix eigenvalues and the analytic kernel values.}

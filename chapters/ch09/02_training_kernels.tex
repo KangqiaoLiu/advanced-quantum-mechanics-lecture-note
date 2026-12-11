@@ -1,35 +1,91 @@
 \section{How Quantum Circuits Are Trained}
-\subsection*{1) Expectation values from repeated measurements}
-Suppose a Pauli readout produces outcomes $z_s=\pm1$ for $s=1,\ldots,N_{\mathrm{shots}}$. The sample mean
+
+The one-qubit model gave us an exact prediction and an exact gradient. On a quantum device the state is accessed through measurements. We now calculate how many measurements are needed to estimate a prediction and how the derivative can be obtained by running the circuit at different gate angles.
+
+\subsection*{1) Repeated measurements of a prediction}
+
+Suppose the observable $\op O$ is a Pauli readout with outcomes $+1,-1$. A single execution of the circuit, including preparation and readout, is called a shot. Each shot is performed on a freshly prepared state. For a fixed input and parameter value, the mean outcome is $f_\theta(x)$.
+
+Run the same circuit $N_{\mathrm{shots}}$ times, recording the outcomes $z_s\in\{+1,-1\}$. Estimate the prediction by their sample mean:
 \begin{equation}
- \widehat f_\theta(x)=\frac1{N_{\mathrm{shots}}}\sum_{s=1}^{N_{\mathrm{shots}}}z_s
+\widehat f_\theta(x)=\frac1{N_{\mathrm{shots}}}\sum_{s=1}^{N_{\mathrm{shots}}}z_s.
 \end{equation}
-is an unbiased estimate of $f_\theta(x)=\langle\op O\rangle$. For statistically independent shots,
+For example, 80 positive and 20 negative outcomes in 100 shots give $(80-20)/100=0.6$. Taking the statistical expectation of the sample mean gives
 \begin{equation}
- \operatorname{Var}(\widehat f_\theta)=\frac{1-f_\theta(x)^2}{N_{\mathrm{shots}}}
+\mathbb E[\widehat f_\theta(x)]
+=\frac1{N_{\mathrm{shots}}}\sum_s\mathbb E[z_s]=f_\theta(x).
+\end{equation}
+Here $\mathbb E$ denotes averaging over repeated measurement outcomes. Since $z_s^2=1$, the variance of one outcome is
+\begin{equation}
+\operatorname{Var}(z_s)=\mathbb E[z_s^2]-\mathbb E[z_s]^2
+=1-f_\theta(x)^2.
+\end{equation}
+If the shots are statistically independent, their covariances vanish. Thus
+\begin{equation}
+\begin{aligned}
+\operatorname{Var}(\widehat f_\theta)
+&=\frac1{N_{\mathrm{shots}}^2}\sum_s\operatorname{Var}(z_s)\\
+&=\frac{1-f_\theta(x)^2}{N_{\mathrm{shots}}}
 \le\frac1{N_{\mathrm{shots}}}.
+\end{aligned}
 \end{equation}
-Thus the typical sampling error shrinks as $N_{\mathrm{shots}}^{-1/2}$. Larger circuits and complicated observables may require many repeated measurements to estimate the loss and its gradients accurately.
+The standard deviation of the estimate is at most $1/\sqrt{N_{\mathrm{shots}}}$. To achieve a standard deviation no larger than $\epsilon$, a sufficient shot budget is $N_{\mathrm{shots}}\ge\epsilon^{-2}$. For example, $\epsilon=0.01$ gives $10^4$ shots. These fluctuations exist even for ideal quantum gates.
 
-\subsection*{2) The parameter-shift rule}
-Consider one gate $R_\mu(\theta)=e^{-\ii\theta\sigma_\mu/2}$ inside a circuit, with all other gates fixed. Its expectation value has the form
-\begin{equation}
-f(\theta)=A+B\cos\theta+C\sin\theta,
-\end{equation}
-where the constants depend on the other gates, initial state, and observable. It follows that
-\begin{equation}\label{eq:qnn-shift}
-\boxed{\frac{\dd f(\theta)}{\dd\theta}=
-\frac12\left[f\left(\theta+\frac\pi2\right)
--f\left(\theta-\frac\pi2\right)\right].}
-\end{equation}
-This is the \emph{parameter-shift rule}. It expresses an exact derivative as a difference of two expectation values measurable on the device. It applies under the two-eigenvalue generator assumption just used; gates with more general generators may require other shift formulas. Combining the chain rule with Eq.~\eqref{eq:ml-mse} gives
-\begin{equation}
-\frac{\partial\mathcal L}{\partial\theta_j}=
-\frac2M\sum_{i=1}^M[f_\theta(x_i)-y_i]
-\frac{\partial f_\theta(x_i)}{\partial\theta_j}.
-\end{equation}
-Each parameter derivative may therefore require two or more circuit settings. With many parameters and repeated shots, measurement cost becomes part of the optimization problem.
+\subsection*{2) Derive the parameter-shift rule}
 
+To perform gradient descent we need $\partial f_\theta(x)/\partial\theta_j$. Consider one adjustable gate $R(\theta)=e^{-\ii\theta\op G/2}$, with $\op G$ a Pauli matrix or a Pauli product, so that $\op G^2=\mathbf1$. In this calculation $\theta$ is the angle of this single gate. Hold the input and every other gate fixed. Write the complete circuit as $U_{\mathrm{after}}R(\theta)U_{\mathrm{before}}$.
+
+Let $\rho_{\mathrm{in}}$ be the initial density matrix. Define the state entering the adjustable gate and the effective readout by
+\begin{equation}
+\rho=U_{\mathrm{before}}\rho_{\mathrm{in}}U_{\mathrm{before}}^\dagger,\qquad
+\op O_{\mathrm{eff}}=U_{\mathrm{after}}^\dagger\op O U_{\mathrm{after}} .
+\end{equation}
+The original prediction becomes
+\begin{equation}
+\begin{aligned}
+f(\theta)&=\operatorname{tr}\bigl[\op O U_{\mathrm{after}}R(\theta)\rho
+R^\dagger(\theta)U_{\mathrm{after}}^\dagger\bigr]\\
+&=\operatorname{tr}[\op O_{\mathrm{eff}} R(\theta)\rho R^\dagger(\theta)] .
+\end{aligned}
+\end{equation}
+The second line follows from cyclicity of the trace. Thus all the dependence on this angle resides in one rotation.
+
+Set $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$. The rotation formula gives $R=c\mathbf1-\ii s\op G$ and $R^\dagger=c\mathbf1+\ii s\op G$. Expanding the product gives
+\begin{equation}
+\begin{aligned}
+R\rho R^\dagger
+&=(c\mathbf1-\ii s\op G)\rho(c\mathbf1+\ii s\op G)\\
+&=c^2\rho+s^2\op G\rho\op G+\ii cs(\rho\op G-\op G\rho).
+\end{aligned}
+\end{equation}
+Insert this result into the trace. With $c^2=(1+\cos\theta)/2$, $s^2=(1-\cos\theta)/2$ and $cs=\tfrac12\sin\theta$, we obtain
+\begin{equation}
+\begin{aligned}
+f(\theta)&=A+B\cos\theta+C\sin\theta,\\
+A&=\tfrac12\operatorname{tr}[\op O_{\mathrm{eff}}(\rho+\op G\rho\op G)],\\
+B&=\tfrac12\operatorname{tr}[\op O_{\mathrm{eff}}(\rho-\op G\rho\op G)],\\
+C&=\tfrac{\ii}{2}\operatorname{tr}[\op O_{\mathrm{eff}}(\rho\op G-\op G\rho)].
+\end{aligned}
+\end{equation}
+The three coefficients are real and independent of $\theta$. We can differentiate this function:
+\begin{equation}
+f'(\theta)=-B\sin\theta+C\cos\theta.
+\end{equation}
+Now evaluate the same function at two shifted gate angles:
+\begin{equation}
+\begin{aligned}
+f(\theta+\pi/2)&=A-B\sin\theta+C\cos\theta,\\
+f(\theta-\pi/2)&=A+B\sin\theta-C\cos\theta.
+\end{aligned}
+\end{equation}
+Subtract the second line from the first and divide by two. The result is the derivative:
+\begin{equation}
+\boxed{f'(\theta)=\tfrac12[f(\theta+\pi/2)-f(\theta-\pi/2)].}
+\label{eq:qnn-shift}
+\end{equation}
+This is the parameter-shift rule. It is an exact identity for a single gate with the stated generator. The two shifted circuits supply the derivative using the same observable as the original prediction. If a parameter is shared by several gates, first treat their angles as separate variables, compute each partial derivative, then sum the contributions by the chain rule.
+
+For the one-qubit model, $f_\theta(x)=\cos(x+\theta)$. The two shifted expectations are $-\sin(x+\theta)$ and $+\sin(x+\theta)$, giving $-\sin(x+\theta)$ after subtraction and division by two. Figure~\ref{fig:qml-parameter-shift} shows this calculation at a particular angle.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.77\linewidth]{figures/qml/parameter_shift.pdf}
@@ -37,74 +93,27 @@ Each parameter derivative may therefore require two or more circuit settings. Wi
 \label{fig:qml-parameter-shift}
 \end{figure}
 
-\interactiveguide{IC-09-03}{Parameter-shift training}{After deriving the two-shift gradient formula, run a short circuit-training experiment. Compare shifted expectation values against the analytic derivative, then vary shot noise and step size to inspect optimization behavior.}
+\subsection*{3) From prediction derivatives to the loss derivative}
 
-\subsection*{3) More expressive data encodings}
-A single use of $R_y(x)$ produced the simple trigonometric function in Eq.~\eqref{eq:qnn-onequbit}. A generic data-encoding layer may be written $e^{-\ii x\op G}$ for some Hermitian generator $\op G$. Inserting its spectral decomposition reveals factors $e^{-\ii x(g_a-g_b)}$. Consequently a circuit expectation can be written as a finite Fourier-type series in the input:
+The training objective is Eq.~\eqref{eq:ml-mse}. Apply the chain rule to each squared error:
 \begin{equation}
- f_\theta(x)=\sum_{\omega\in\Omega}c_\omega(\theta)e^{\ii\omega x},\qquad
- c_{-\omega}=c_\omega^*.
+\frac{\partial\mathcal L}{\partial\theta_j}
+=\frac2M\sum_{i=1}^M[f_\theta(x_i)-y_i]\,
+\frac{\partial f_\theta(x_i)}{\partial\theta_j}.
 \end{equation}
-The same input can be encoded more than once, as in the following elementary one-qubit sequence.
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
- \draw[thick] (-.2,0)--(11.2,0);
- \node[left] at (-.2,0) {$\ket0$};
- \foreach \x/\w/\text in {1.2/1.45/{$R_y(x)$},3.5/1.7/{$R_y(\theta_1)$},5.95/1.45/{$R_y(x)$},8.25/1.7/{$R_z(\theta_2)$}} {
-   \node[draw,rounded corners,fill=blue!5,minimum width=\w cm,minimum height=8.5mm,inner sep=2pt] at (\x,0) {\text};}
- \node[draw,rounded corners,fill=green!9,minimum width=1.45cm,minimum height=8.5mm] at (10.25,0) {$\sigma_z$};
- \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (.45,-.43)--(6.7,-.43) node[midway,below=5pt,font=\footnotesize] {repeated input encoding};
-\end{tikzpicture}
-\caption{Data re-uploading: the same input $x$ appears in multiple encoding gates separated by adjustable rotations. The measured output depends jointly on $x$ and $\theta_1,\theta_2$.}
-\label{fig:qml-reupload}
-\end{figure}
-The available frequency set $\Omega$ is constrained by the eigenvalue differences of the encoding generators. Repeating data encodings between trainable gates (\emph{data re-uploading}) can enrich the possible frequency spectrum. This precise relation between data encoding and expressivity is developed in the work of Schuld, Sweke and Meyer~\cite{SchuldSwekeMeyer2021}. Richer possible functions still need a useful loss, sufficient data, and a trainable parameterization.
-
-\section{Quantum Kernel Methods}
-Parameterized circuits are one way to use quantum states in learning. A different approach is to encode each input as a quantum feature state
+For a parameter appearing in one gate, the last factor is
 \begin{equation}
- \ket{\phi(x)}=U_{\mathrm{enc}}(x)\ket{0^n}
+\frac{\partial f_\theta(x_i)}{\partial\theta_j}
+=\tfrac12[f_{\theta+(\pi/2)e_j}(x_i)
+-f_{\theta-(\pi/2)e_j}(x_i)] .
 \end{equation}
-and compare two inputs using their overlap. Define
-\begin{equation}\label{eq:qkernel}
-\boxed{K(x,x')=|\braket{\phi(x)}{\phi(x')}|^2.}
-\end{equation}
-This is a \emph{quantum kernel}: it measures similarity of the corresponding density operators $\rho_x=\ket{\phi(x)}\bra{\phi(x)}$ because $K(x,x')=\operatorname{tr}(\rho_x\rho_{x'})$.
+Here $e_j$ is the unit coordinate vector in parameter space. In a full-batch training step, evaluate the unshifted prediction for each input, evaluate the two shifted predictions for each gate angle, combine them using the chain rule, and apply the gradient descent update from the first section. For $p$ independent single-gate parameters and one Pauli readout, this procedure uses $M(1+2p)$ circuit settings per step, each with its own repeated shots.
 
-\subsection*{1) Why it is a valid kernel}
-For any complex coefficients $c_i$,
+Let us reproduce the first training step of the one-qubit example in Section 9.3 using only shifted circuit predictions. At $\theta=0$, for the input $x_1=0$, the two shifted expectations are $\cos(\pi/2)=0$ and $\cos(-\pi/2)=0$. For the input $x_2=\pi/2$, they are $\cos\pi=-1$ and $\cos0=1$. Thus the derivatives of the two predictions are $0$ and $-1$. Their unshifted errors are $1/2$ and $\sqrt3/2$, respectively. Inserting these into the loss derivative gives
 \begin{equation}
-\sum_{ij}c_i^*c_jK(x_i,x_j)
-=\operatorname{tr}\left[\left(\sum_i c_i\rho_{x_i}\right)^\dagger
-\left(\sum_jc_j\rho_{x_j}\right)\right]\ge0.
+\mathcal L'(0)=\frac22\left[\tfrac12\cdot0+\tfrac{\sqrt3}2\cdot(-1)\right]
+=-\frac{\sqrt3}2.
 \end{equation}
-Hence the matrix $K_{ij}=K(x_i,x_j)$ is positive semidefinite. This mathematical property allows its use in kernel regression or support-vector classification. A quantum device may estimate kernel entries by preparing $U_{\mathrm{enc}}(x')^\dagger U_{\mathrm{enc}}(x)\ket{0^n}$ and measuring the probability of obtaining $0^n$.
+With learning rate $1/4$, the updated angle is $\sqrt3/8$, the same value found by analytic differentiation. This completes a training step using expectation values alone.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=Latex,node distance=12mm]
- \node[draw,rounded corners,minimum width=19mm,minimum height=9mm,align=center] (zero) {$\ket{0^n}$};
- \node[draw,rounded corners,right=of zero,minimum width=24mm,minimum height=9mm,align=center,fill=blue!6] (a) {$U_{\rm enc}(x)$};
- \node[draw,rounded corners,right=of a,minimum width=27mm,minimum height=9mm,align=center,fill=orange!8] (b) {$U_{\rm enc}^{\dagger}(x')$};
- \node[draw,rounded corners,right=of b,minimum width=28mm,minimum height=9mm,align=center,fill=green!8] (p) {$\Pr(0^n)$};
- \draw[->] (zero)--(a);\draw[->] (a)--(b);\draw[->] (b)--(p);
-\end{tikzpicture}
-\caption{An overlap-based kernel evaluation: prepare $U_{\rm enc}^{\dagger}(x')U_{\rm enc}(x)\ket{0^n}$ and measure the all-zero probability, equal to $K(x,x')$.}
-\label{fig:qml-overlap-circuit}
-\end{figure}
-\subsection*{2) A one-qubit example}
-For $\ket{\phi(x)}=R_y(x)\ket0$,
-\begin{equation}
- \braket{\phi(x)}{\phi(x')}=\cos\frac{x-x'}2,
- \qquad\boxed{K(x,x')=\cos^2\frac{x-x'}2.}
-\end{equation}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.60\linewidth]{figures/qml/one_qubit_kernel.pdf}
-\caption{Exact one-qubit quantum kernel $K(x_i,x_j)=\cos^2[(x_i-x_j)/2]$ on 17 equally spaced inputs in $[-\pi,\pi]$. The diagonal entries equal one; off-diagonal similarities depend on the relative encoded angle.}
-\label{fig:qml-kernel-matrix}
-\end{figure}
-The result is simple enough to evaluate classically. The research question for larger quantum feature maps is whether useful kernel values can be estimated efficiently on suitable quantum hardware while the corresponding classical computation remains costly for the relevant data distribution. The existence of an exponentially large Hilbert space alone does not establish such a benefit~\cite{Havlicek2019}.
-
-\interactiveguide{IC-09-05}{Quantum kernel geometry}{After proving that the overlap matrix is positive semidefinite, generate a small quantum kernel Gram matrix. Compare overlap probabilities, matrix eigenvalues and the one-qubit analytic result.}
+\interactiveguide{IC-09-03}{Parameter-shift training}{After deriving the two-shift gradient formula, train a small circuit by combining shifted predictions with the squared-error derivative. Vary shot noise and the learning rate to see their effect on the updates.}

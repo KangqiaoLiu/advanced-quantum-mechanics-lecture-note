@@ -1,84 +1,109 @@
-Machine learning is now widely used to extract patterns from data, recognize images and signals, and build predictive models. Quantum mechanics offers a different physical way to process information: a system can occupy superpositions of basis states, several systems can become entangled, and quantum operations can change the probabilities of measurement outcomes through interference. \emph{Quantum machine learning} (QML) brings these ideas into learning problems. Its central question is how quantum states, gates and measurements can be organized into useful models that learn from examples~\cite{Cerezo2021}.
-
-There are two natural starting points. One is the familiar machine-learning situation in which the inputs are ordinary numbers, images or other classical data. A quantum circuit can encode these inputs into quantum states, process them with adjustable gates and return predictions through measurements. This has motivated research on quantum classifiers, quantum kernels, generative models and hybrid quantum--classical networks. The other starting point comes directly from quantum physics: the data may already be quantum states produced in an experiment or a simulation. Here learning can help identify phases of matter, detect entanglement, characterize quantum devices or estimate physical properties from measurements. A quantum processor is especially natural to consider when the information being studied is itself quantum.
-
-The word \emph{neural network} creates a useful connection with familiar classical models. In a conventional neural network, trainable weights combine numerical inputs, nonlinear activation functions transform them, and successive layers produce a prediction. In the quantum-circuit models studied here, trainable parameters instead specify quantum gates. The intermediate object is a quantum state, and predictions are obtained from measurement probabilities or expectation values. Quantum evolution is linear in the state, while the full input-to-output function can be nonlinear in the encoded classical data. Both approaches learn by adjusting parameters to improve a loss function; a quantum circuit is commonly paired with a classical optimizer.
-
-The interesting questions therefore concern the kinds of relationships quantum circuits can represent, the cost of preparing inputs and measuring outputs, and the situations in which a quantum model is useful compared with a well-designed classical method. These questions bring together ideas developed throughout this course: Hilbert spaces and operators, unitary dynamics, entanglement, density matrices, and quantum measurement. We will first formulate an ordinary learning task, then build its quantum-circuit counterpart, train a small model and examine what the resulting predictions mean.
-
 \section{What Is Machine Learning?}
-Machine learning studies how a model uses examples to learn a rule that can make predictions on new inputs. We first introduce the classical problem, because the learning objective is the same whether the model is evaluated by an ordinary computer or by a quantum circuit.
 
-\subsection*{1) Inputs, labels, and a model}
-In supervised learning, a \emph{dataset} consists of input--target pairs
+Suppose we are given measurements of a physical system at different control settings, and we want to predict the result at a setting that we have yet to measure. We can construct a mathematical model with adjustable parameters, fit it to the available measurements, and use the fitted model to make predictions. This is a basic example of supervised machine learning. In this chapter we will build such a model using a quantum circuit. The physical ingredients are the quantum states, unitary evolution and measurements studied earlier in this course.
+
+\subsection*{1) A dataset, a prediction and a loss function}
+
+Let the dataset contain $M$ examples,
 \begin{equation}
-\mathcal D=\{(x_1,y_1),(x_2,y_2),\ldots,(x_M,y_M)\}.
+\mathcal D=\{(x_i,y_i):i=1,\ldots,M\}.
 \end{equation}
-An input $x_i$ can be a real number, an image represented by a vector, a measurement signal, or any other record. The target $y_i$ is a desired answer, for example $0$ or $1$ in binary classification. A \emph{model} $f_\theta(x)$ maps an input to a prediction. Its parameters $\theta=(\theta_1,\ldots,\theta_p)$ are adjusted to fit the examples.
+Here $x_i$ is an input and $y_i$ is the corresponding target. In a regression problem the target is a real number; in binary classification it is a label $0$ or $1$. A model is a function $f_\theta(x)$ whose adjustable parameters are collected in $\theta=(\theta_1,\ldots,\theta_p)$. The input $x$ changes from example to example, while the same parameter values are used for all examples.
 
-For regression with real targets, a convenient objective is the mean squared error
-\begin{equation}\label{eq:ml-mse}
-\mathcal L(\theta)=\frac1M\sum_{i=1}^M\bigl[f_\theta(x_i)-y_i\bigr]^2.
-\end{equation}
-A step of gradient descent has the form
+For a simple illustration, consider a model $f_\theta(x)=\theta x$ and the two training examples $(1,2)$ and $(2,4)$. At $\theta=1$ the predictions are $1$ and $2$, and their errors are $-1$ and $-2$. A convenient way to combine these errors into a single number is to square them and take their mean. For a general model this gives the mean squared error, called the loss:
 \begin{equation}
- \theta_j\longleftarrow\theta_j-\eta\frac{\partial\mathcal L}{\partial\theta_j},
+\boxed{\mathcal L(\theta)=\frac1M\sum_{i=1}^M[f_\theta(x_i)-y_i]^2.}
+\label{eq:ml-mse}
 \end{equation}
-where $\eta>0$ is the \emph{learning rate}. For class probabilities $p_\theta(y|x)$, a common alternative is the negative log-likelihood (cross-entropy) $-M^{-1}\sum_i\log p_\theta(y_i|x_i)$.
+In our two-example problem,
+\begin{equation}
+\mathcal L(\theta)=\tfrac12[(\theta-2)^2+(2\theta-4)^2]
+=\tfrac52(\theta-2)^2.
+\end{equation}
+The loss is $5/2$ at $\theta=1$, and reaches zero at $\theta=2$. The aim of training is to find parameter values with small loss.
 
-A model that describes the training examples perfectly may still perform poorly on new data. We therefore separate the examples into training and held-out test sets. \emph{Generalization} refers to prediction quality on inputs not used to adjust the parameters. Model complexity, data volume, statistical noise, and the choice of training objective all affect generalization; the fact that a circuit is quantum does not remove these requirements.
+\subsection*{2) Training by gradient descent}
 
-\subsection*{2) Quantum data and classical data}
-Two types of learning problems must be distinguished. \emph{Classical-data QML} starts from ordinary numbers $x$ and uses a quantum device to prepare a state and evaluate a prediction. This may require substantial input-encoding effort. \emph{Quantum-data learning} starts from quantum states $\rho_x$ produced by an experiment or a physical system, and aims to classify, estimate, or characterize their properties. Quantum-data problems can have a natural physical reason for using a quantum processor: the input itself is quantum. Most introductory quantum neural networks use the classical-data setting, which we study first.
+If we change a parameter by a small amount $\delta\theta$, Taylor expansion gives
+\begin{equation}
+\mathcal L(\theta+\delta\theta)
+=\mathcal L(\theta)+\mathcal L'(\theta)\delta\theta+O(\delta\theta^2).
+\end{equation}
+Choose $\delta\theta=-\eta\mathcal L'(\theta)$, with a small positive learning rate $\eta$. The leading change in loss is $-\eta[\mathcal L'(\theta)]^2$. This motivates the update for a model with several parameters:
+\begin{equation}
+\boxed{\theta_j^{(r+1)}=\theta_j^{(r)}
+-\eta\frac{\partial\mathcal L}{\partial\theta_j}(\theta^{(r)}),}
+\end{equation}
+where $r$ counts training iterations. All derivatives are evaluated at the current parameters. For our example $\mathcal L'(\theta)=5(\theta-2)$. Starting at $\theta^{(0)}=1$ and taking $\eta=0.1$, we get $\theta^{(1)}=1.5$, with loss $5/8$, and $\theta^{(2)}=1.75$, with loss $5/32$. This repeated calculation is gradient descent.
+
+After training we can predict a new target, for example $f_{\theta}(3)$. In practice the training data are used to adjust the parameters, and a separate test set measures prediction quality on unseen examples. This ability to predict new examples is called generalization.
+
+\subsection*{3) From a classical model to a quantum model}
+
+A classical neural network constructs a prediction by composing simple functions. For example, with input components $x_j$, a hidden unit can calculate $h_\ell=g(\sum_j w_{\ell j}x_j+b_\ell)$, where $g$ is an activation function, such as $g(z)=\max(0,z)$. An output unit combines the hidden values. The weights and biases are adjusted by minimizing the loss.
+
+In quantum machine learning (QML), a model can be constructed by encoding the input in a quantum state, applying adjustable unitary operations and measuring an observable. Its prediction is a real number determined by the quantum state. We train this model by the same loss-minimization procedure. We will first learn how to evaluate a quantum prediction, then how to calculate its derivative and update its parameters~\cite{Cerezo2021,Abbas2021}.
 
 \section{Qubits, Quantum Gates, and Readout}
-\subsection*{1) One qubit}
-A qubit has an orthonormal basis $\ket0,\ket1$. A pure qubit state is
-\begin{equation}
- \ket\psi=\alpha\ket0+\beta\ket1,\qquad
- |\alpha|^2+|\beta|^2=1.
-\end{equation}
-A projective measurement of $\sigma_z=\ket0\bra0-\ket1\bra1$ gives $+1$ with probability $|\alpha|^2$ and $-1$ with probability $|\beta|^2$, hence
-\begin{equation}
- \langle\sigma_z\rangle_\psi=|\alpha|^2-|\beta|^2.
-\end{equation}
-A general density operator gives the same mean as $\operatorname{tr}(\rho\sigma_z)$; the formalism was developed in the earlier measurement chapter. Finite experimental sampling returns an estimate of this expectation, with statistical uncertainty.
 
-\subsection*{2) Gates as adjustable rotations}
-A gate is a unitary operator. Three common single-qubit rotations are
+\subsection*{1) The qubit and its measured output}
+
+A qubit is a two-level quantum system. Choose the orthonormal basis $\ket0=(1,0)^{\mathsf T}$ and $\ket1=(0,1)^{\mathsf T}$. In the spin example studied earlier these can be the two eigenstates of $\sigma_z$. A normalized state is
 \begin{equation}
- R_\mu(\theta)=e^{-\ii\theta\sigma_\mu/2},\qquad \mu=x,y,z.
+\ket\psi=\alpha\ket0+\beta\ket1,\qquad |\alpha|^2+|\beta|^2=1.
 \end{equation}
-Since $\sigma_\mu^2=\mathbf1_2$, their exponential can be evaluated exactly:
+Measure $\sigma_z=\ket0\bra0-\ket1\bra1$. The outcomes $+1,-1$ occur with probabilities $|\alpha|^2,|\beta|^2$, respectively. Their expectation is
 \begin{equation}
- R_\mu(\theta)=\cos\frac\theta2\,\mathbf1_2
- -\ii\sin\frac\theta2\,\sigma_\mu.
+\langle\sigma_z\rangle_\psi=(+1)|\alpha|^2+(-1)|\beta|^2=|\alpha|^2-|\beta|^2.
 \end{equation}
-For the $y$ axis,
+We can use this real expectation as a prediction. For a mixed state the corresponding formula is $\langle\sigma_z\rangle=\operatorname{tr}(\rho\sigma_z)$.
+
+\subsection*{2) Quantum gates as rotations}
+
+A quantum gate is a unitary operation on a quantum state. For example, evolution under the Hamiltonian $\op H=\hbar\omega\sigma_y/2$ for time $\tau$ gives $e^{-\ii\omega\tau\sigma_y/2}$. Defining the adjustable angle $\theta=\omega\tau$ gives a rotation gate. For any Pauli matrix $\sigma_\mu$ define
 \begin{equation}
- R_y(\theta)=\begin{pmatrix}
- \cos(\theta/2)&-\sin(\theta/2)\\
- \sin(\theta/2)&\cos(\theta/2)
- \end{pmatrix}.
+R_\mu(\theta)=e^{-\ii\theta\sigma_\mu/2},\qquad\mu=x,y,z.
 \end{equation}
-A \emph{controlled-NOT} gate (CNOT) acts on two qubits. Its first qubit is the control; it flips the second, called the target, if and only if the control is $\ket1$:
+Because $\sigma_\mu^2=\mathbf1_2$, the even powers of $\sigma_\mu$ in the exponential series give the identity and the odd powers give $\sigma_\mu$:
 \begin{equation}
-\ket{00}\mapsto\ket{00},\quad\ket{01}\mapsto\ket{01},\quad
-\ket{10}\mapsto\ket{11},\quad\ket{11}\mapsto\ket{10}.
+\begin{aligned}
+R_\mu(\theta)
+&=\sum_{m=0}^\infty\frac{(-1)^m(\theta/2)^{2m}}{(2m)!}\mathbf1_2
+-\ii\sum_{m=0}^\infty\frac{(-1)^m(\theta/2)^{2m+1}}{(2m+1)!}\sigma_\mu\\
+&=\cos(\theta/2)\mathbf1_2-\ii\sin(\theta/2)\sigma_\mu.
+\end{aligned}
 \end{equation}
-It can create entanglement. For example,
+Using $\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$ we obtain
 \begin{equation}
-\mathrm{CNOT}(\ket+\otimes\ket0)=
-\frac{\ket{00}+\ket{11}}{\sqrt2},\qquad
-\ket+=\frac{\ket0+\ket1}{\sqrt2}.
+R_y(\theta)=\begin{pmatrix}\cos(\theta/2)&-\sin(\theta/2)\\
+\sin(\theta/2)&\cos(\theta/2)\end{pmatrix}.
 \end{equation}
-These gates suffice for the examples below.
+In particular,
+\begin{equation}
+R_y(\theta)\ket0=\cos(\theta/2)\ket0+\sin(\theta/2)\ket1.
+\end{equation}
+Its $\sigma_z$ expectation is $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$. We can therefore control the expectation by changing the gate angle.
+
+\subsection*{3) Two qubits and the controlled-NOT gate}
+
+For two qubits write $\ket{ab}=\ket a\otimes\ket b$ with $a,b\in\{0,1\}$. The controlled-NOT gate, abbreviated CNOT, flips the second qubit when the first is in $\ket1$. Its action on the four basis states is
+\begin{equation}
+\ket{00}\mapsto\ket{00},\quad \ket{01}\mapsto\ket{01},\quad
+\ket{10}\mapsto\ket{11},\quad \ket{11}\mapsto\ket{10}.
+\end{equation}
+The gate is unitary because it permutes an orthonormal basis. Linearity determines its action on every superposition. For example,
+\begin{equation}
+\mathrm{CNOT}(R_y(\pi/2)\otimes\mathbf1_2)\ket{00}
+=\mathrm{CNOT}\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\end{equation}
+The final state is entangled. Its first-qubit measurement alone gives either outcome with probability $1/2$, while measuring both qubits gives perfectly correlated outcomes.
 
 \section{A Quantum Neural Network as a Parameterized Circuit}
-The term \emph{quantum neural network} (QNN) often means a \emph{parameterized quantum circuit} used as a prediction model~\cite{Cerezo2021,Abbas2021}. It follows a simple sequence: prepare an initial quantum state, encode the input with gates, apply adjustable gates, and measure an observable. The measured output is used to evaluate a loss, and a classical optimizer updates the adjustable gate angles.
 
-Figure~\ref{fig:qml-model-comparison} places this construction beside a conventional neural network. Classical neurons exchange numerical activations; quantum gates act on amplitudes in a joint Hilbert space, allowing interference and entanglement to influence the measured output. Repeating a circuit measurement gives an estimate of a prediction, while classical matrix operations usually evaluate a conventional network's output directly. Figure~\ref{fig:qml-optimization-loop} shows how the two kinds of computation work together during training.
+\subsection*{1) Build the prediction model one operation at a time}
 
+A quantum circuit is a sequence of gates. In this chapter, a quantum neural network (QNN) is a prediction model built from a parameterized circuit. Figure~\ref{fig:qml-model-comparison} shows the two model constructions introduced above. The quantum circuit acts on a state of $n$ qubits, initially $\ket{0^n}=\ket0^{\otimes n}$.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,x=1cm,y=1cm,thick]
@@ -102,15 +127,27 @@ Figure~\ref{fig:qml-model-comparison} places this construction beside a conventi
 \caption{Two predictive models. Classical networks combine weighted activations; a quantum circuit encodes inputs, applies trainable unitaries and reads out an observable. Both require a loss function and an optimization procedure.}
 \label{fig:qml-model-comparison}
 \end{figure}
-
-\subsection*{1) A precise mathematical definition}
-For $n$ qubits, let $\ket{0^n}=\ket0^{\otimes n}$. An input-dependent unitary $U_{\mathrm{enc}}(x)$ prepares the encoded state, and a parameterized circuit $U_\theta$ acts on it. The output is
-\begin{equation}\label{eq:qnn-model}
-\boxed{f_\theta(x)=\bra{0^n}U_{\mathrm{enc}}^\dagger(x)
- U_\theta^\dagger\op O U_\theta U_{\mathrm{enc}}(x)\ket{0^n},}
+First apply a unitary $U_{\mathrm{enc}}(x)$ whose gate angles depend on the input $x$. This defines the encoded state
+\begin{equation}
+\ket{\phi(x)}=U_{\mathrm{enc}}(x)\ket{0^n}.
 \end{equation}
-where $\op O$ is a Hermitian readout observable, such as $\sigma_z$ on one qubit. Because $\op O$ is Hermitian, $f_\theta(x)$ is real. If the spectrum of $\op O$ lies in $[-1,1]$, the prediction is also in that interval. A probability can then be constructed as $p_\theta(y=1|x)=[1-f_\theta(x)]/2$ when $y=1$ corresponds to the $-1$ measurement outcome.
+Next apply the trainable unitary $U_\theta$. The output state is
+\begin{equation}
+\ket{\psi_\theta(x)}=U_\theta\ket{\phi(x)}
+=U_\theta U_{\mathrm{enc}}(x)\ket{0^n}.
+\end{equation}
+Finally measure a Hermitian observable $\op O$, for instance $\sigma_z$ on the first qubit and the identity on all other qubits. The prediction is
+\begin{equation}
+\begin{aligned}
+f_\theta(x)&=\mel{\psi_\theta(x)}{\op O}{\psi_\theta(x)}\\
+&=\bra{0^n}U_{\mathrm{enc}}^\dagger(x)U_\theta^\dagger
+\op O U_\theta U_{\mathrm{enc}}(x)\ket{0^n}.
+\end{aligned}
+\label{eq:qnn-model}
+\end{equation}
+Taking the adjoint of the output ket reverses the order of the two unitaries, which gives the second line. If the readout has outcomes $\pm1$, with probabilities $p_+,p_-$, then $f=p_+-p_-$ and $p_++p_-=1$. Consequently $p_-=(1-f)/2$, which we can use as a predicted probability for class $1$. We use the expectation itself as the prediction for our regression examples.
 
+The training loop is shown in Fig.~\ref{fig:qml-optimization-loop}. For each input the quantum device estimates $f_\theta(x)$ by measurements. A classical computer evaluates the loss and updates the parameters.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[>=Latex,thick,node distance=8mm, every node/.style={font=\small,align=center}]
 \node[draw,rounded corners,minimum width=23mm,minimum height=11mm] (initial) {$\ket{0^n}$\\preparation};
@@ -125,42 +162,81 @@ where $\op O$ is a Hermitian readout observable, such as $\sigma_z$ on one qubit
 \end{tikzpicture}
 \caption{Hybrid quantum--classical optimization loop. Circuit measurements produce predictions and a loss, and the classical optimizer updates the gate parameters $\theta$.}\label{fig:qml-optimization-loop}
 \end{figure}
-The quantum circuit evaluates the function; the classical optimization loop adjusts $\theta$. An implementation must repeat measurements to estimate expected values and gradients.
 
-\subsection*{2) An exactly soluble one-qubit model}
-Encode a real input $x$ as
+\subsection*{2) Solve a complete one-qubit prediction}
+
+Let the input be a real angle $x$. Encode it with $U_{\mathrm{enc}}(x)=R_y(x)$, then apply a trainable gate $U_\theta=R_y(\theta)$. Both exponentials have the same generator and commute, so their product is $R_y(\theta+x)$. The output state is
 \begin{equation}
-\ket{\phi(x)}=R_y(x)\ket0=
-\cos\frac x2\ket0+\sin\frac x2\ket1.
+\ket{\psi_\theta(x)}=\cos\frac{x+\theta}{2}\ket0+
+\sin\frac{x+\theta}{2}\ket1.
 \end{equation}
-Apply a second, trainable rotation $R_y(\theta)$ and measure $\sigma_z$. Rotations around the same axis add, so
+The $\sigma_z$ measurement therefore gives
 \begin{equation}
-R_y(\theta)R_y(x)=R_y(x+\theta).
-\end{equation}
-The predicted value can be computed without approximation:
-\begin{equation}\label{eq:qnn-onequbit}
-\boxed{f_\theta(x)=\bra0 R_y^\dagger(x+\theta)\sigma_z R_y(x+\theta)\ket0
+\boxed{f_\theta(x)=\bra0R_y^\dagger(x+\theta)\sigma_zR_y(x+\theta)\ket0
+=\cos^2\frac{x+\theta}{2}-\sin^2\frac{x+\theta}{2}
 =\cos(x+\theta).}
+\label{eq:qnn-onequbit}
 \end{equation}
-The learnable angle shifts the phase of the cosine. This is a nonlinear function of the classical input even though the quantum dynamics is linear in state vectors. The nonlinearity is introduced through the input encoding and the measurement probability, followed by the classical loss function.
+The trainable angle shifts the phase of the cosine. The circuit is a concrete model of a nonlinear input-to-output function. The cosine arises from the input-dependent rotation and the measurement probabilities.
 
-For one training example $(x,y)$, the squared loss is $[\cos(x+\theta)-y]^2$, with gradient
+\interactiveguide{IC-09-01}{Parameterized quantum circuits}{After deriving the one-qubit output, change the input and trainable gate angles. Compare the measured expectation with the cosine predicted by the state amplitudes.}
+
+\subsection*{3) Train the one-qubit model}
+
+Suppose the training examples are $(0,1/2)$ and $(\pi/2,-\sqrt3/2)$. The model's loss is
 \begin{equation}
-\frac{\partial\mathcal L}{\partial\theta}=-2[\cos(x+\theta)-y]\sin(x+\theta).
+\mathcal L(\theta)=\tfrac12[(\cos\theta-\tfrac12)^2+
+(-\sin\theta+\tfrac{\sqrt3}2)^2].
 \end{equation}
-This simple example makes clear that a quantum circuit does not automatically produce a better predictor than a classical cosine model. Its purpose is to show the precise form of the quantum learning procedure.
-
-
-\interactiveguide{IC-09-01}{Parameterized quantum circuits}{After computing the exact one-qubit expectation value, vary gate angles and input encodings. Compare the measured circuit output with its analytic Bloch-vector and Pauli-expectation predictions.}
-
-\subsection*{3) Two qubits and entangling gates}
-Start in $\ket{00}$, encode two real inputs by $R_y(x_1)\otimes R_y(x_2)$, then apply a CNOT with the first qubit as the control. Measure $\sigma_z$ on the second qubit. The CNOT transforms the measured operator in the Heisenberg picture as
+Differentiating each square by the chain rule gives
 \begin{equation}
-\mathrm{CNOT}^\dagger(\mathbf1\otimes\sigma_z)\mathrm{CNOT}
-=\sigma_z\otimes\sigma_z.
+\mathcal L'(\theta)=-(\cos\theta-\tfrac12)\sin\theta
++(\sin\theta-\tfrac{\sqrt3}2)\cos\theta.
 \end{equation}
-Therefore the measured expectation is exactly
-\begin{equation}\label{eq:qnn-two-qubit}
-\boxed{f(x_1,x_2)=\cos x_1\cos x_2.}
+At $\theta^{(0)}=0$ the predictions are $1,0$, the loss is $1/2$, and the derivative is $-\sqrt3/2$. A gradient descent step with $\eta=1/4$ gives
+\begin{equation}
+\theta^{(1)}=0-\tfrac14(-\tfrac{\sqrt3}2)=\tfrac{\sqrt3}8
+\simeq0.2165,\qquad \mathcal L(\theta^{(1)})\simeq0.3256.
 \end{equation}
-The gate may entangle the intermediate state, yet this particular output has a simple classical expression. With additional noncommuting trainable rotations and repeated input embeddings, circuits can represent more complex coupled dependencies. The attainable functions depend strongly on the encoding, circuit architecture and measured observable.
+Repeating these steps trains the angle. In this example the exact fit occurs at $\theta=\pi/3$ modulo $2\pi$.
+
+More generally, suppose the targets are generated by $y_i=\cos(x_i+\theta_*)$. Near the exact fit write $\theta=\theta_*+\delta\theta$. Taylor expansion gives
+\begin{equation}
+\cos(x_i+\theta)-y_i=-\sin(x_i+\theta_*)\delta\theta+O(\delta\theta^2),
+\end{equation}
+so the mean squared error becomes
+\begin{equation}
+\mathcal L(\theta_*+\delta\theta)
+=\left[\frac1M\sum_i\sin^2(x_i+\theta_*)\right](\delta\theta)^2+O(\delta\theta^3).
+\end{equation}
+The coefficient gives the local curvature of the loss up to a factor of two. Inputs near cosine extrema provide little first-order information about the angle. Figure~\ref{fig:qml-training-curve} shows training for a larger set of inputs.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.76\linewidth]{figures/qml/one_qubit_training.pdf}
+\caption{Full-batch gradient descent for $f_\theta(x)=\cos(x+\theta)$ using 31 equally spaced inputs in $[-1.35,1.35]$, exact targets $\cos(x+0.6)$, initial $\theta_0=-1.05$, and learning rate $0.34$. The graph plots the exact mean-squared error over 35 steps, without sampling noise.}
+\label{fig:qml-training-curve}
+\end{figure}
+
+\subsection*{4) Two-qubit predictions}
+
+To see how two inputs can interact, prepare $\ket{00}$, encode $x^{(1)},x^{(2)}$ by $R_y(x^{(1)})\otimes R_y(x^{(2)})$, and apply CNOT. Here superscripts label input components. Write $c_j=\cos(x^{(j)}/2)$ and $s_j=\sin(x^{(j)}/2)$. The encoded state is
+\begin{equation}
+c_1c_2\ket{00}+c_1s_2\ket{01}+s_1c_2\ket{10}+s_1s_2\ket{11}.
+\end{equation}
+After CNOT it is
+\begin{equation}
+c_1c_2\ket{00}+c_1s_2\ket{01}+s_1s_2\ket{10}+s_1c_2\ket{11}.
+\end{equation}
+Measure the second qubit's $\sigma_z$. Its $+1$ outcome comes from basis states $00,10$, and its $-1$ outcome from $01,11$. Thus
+\begin{equation}
+\begin{aligned}
+f(x^{(1)},x^{(2)})
+&=c_1^2c_2^2+s_1^2s_2^2-c_1^2s_2^2-s_1^2c_2^2\\
+&=(c_1^2-s_1^2)(c_2^2-s_2^2)
+=\cos x^{(1)}\cos x^{(2)} .
+\end{aligned}
+\label{eq:qnn-two-qubit}
+\end{equation}
+Adding trainable rotations $R_y(\theta_1),R_y(\theta_2)$ immediately after the two encoding rotations replaces each $x^{(j)}$ by $x^{(j)}+\theta_j$. This gives a two-parameter model whose prediction contains a product of functions of the two inputs.
+
+We have evaluated predictions and trained an analytically soluble circuit. For general circuits we need a way to obtain these expectations and their derivatives using measurements.

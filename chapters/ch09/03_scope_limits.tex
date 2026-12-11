@@ -1,39 +1,154 @@
-\section{Optimization, Trainability, and Practical Limits}
-A quantum prediction model must satisfy three different requirements: it should represent a useful relationship between inputs and outputs, its parameters should be learnable from available data, and it should run at a reasonable cost relative to alternative methods. The first is a question of \emph{expressivity}; the second concerns \emph{trainability}; the third concerns \emph{resources and quantum advantage}.
+\section{Optimization, Trainability, and Measurement Resources}
 
-\subsection*{1) Barren plateaus}
-A common difficulty for parameterized quantum circuits is the \emph{barren plateau} phenomenon. In some families of random-like circuits, the typical gradient becomes extremely small as the number $n$ of qubits increases. Schematically,
+A circuit may represent many different prediction functions. Training requires us to find suitable parameters using the derivatives of its loss. This section examines how the magnitude of the derivatives and the statistical accuracy of measurements depend on the number of qubits.
+
+\subsection*{1) Calculate the gradients of a product circuit}
+
+Consider $n$ qubits with independent adjustable rotation angles:
 \begin{equation}
-\operatorname{Var}_{\theta}\left(\frac{\partial\mathcal L}{\partial\theta_j}\right)
-\sim O(b^{-n})\quad\text{for some }b>1,
+\ket{\psi(\theta)}=\bigotimes_{j=1}^n R_y(\theta_j)\ket0.
 \end{equation}
-under the assumptions of the particular theorem. Then exponentially many measurements may be needed to resolve a typical tiny gradient from sampling noise. This behavior was identified in the foundational analysis of McClean \emph{et al.}~\cite{McClean2018} and is reviewed, including the influence of architecture, noise, initialization and measurement, in Larocca \emph{et al.}~\cite{Larocca2025}.
-
-A barren plateau is a property of particular circuit families and training objectives, not an inevitable characteristic of every quantum circuit. Shallow local circuits with carefully chosen initializations or local objectives can have different gradient behavior. At the same time, a model that is easy to train may be representationally restricted or classically simulable. Both questions must be considered together.
-
-\subsection*{2) Noise and finite shots}
-Physical devices have imperfect gates, readout errors, and limited coherence times. With noise, the ideal pure circuit state is replaced by a density operator $\rho_\theta(x)$, and the prediction becomes
+First measure $\sigma_z$ on every qubit, and multiply the $n$ outcomes. The expectation of this product is the expectation of the observable $\sigma_z^{\otimes n}$. Since the state is a tensor product, its expectation factorizes:
 \begin{equation}
- f_\theta(x)=\operatorname{tr}[\rho_\theta(x)\op O].
+\begin{aligned}
+f_{\mathrm{global}}(\theta)
+&=\mel{\psi(\theta)}{\sigma_z^{\otimes n}}{\psi(\theta)}\\
+&=\prod_{j=1}^n\bra0R_y^\dagger(\theta_j)\sigma_zR_y(\theta_j)\ket0\\
+&=\prod_{j=1}^n\cos\theta_j.
+\end{aligned}
 \end{equation}
-Noise modifies the loss landscape and can suppress the magnitude of observable-dependent information. A theoretical parameter-shift identity for an ideal gate must be applied with attention to which parts of the noisy implementation depend on the shifted parameter. Finite-shot estimates add statistical uncertainty to every measured output.
-
-\subsection*{3) Data input and fair comparisons}
-Classical input data must first be encoded into the quantum system. If preparing the encoded state is expensive, the preparation cost must be included in any end-to-end complexity estimate. A model must also be evaluated on genuinely held-out data. Useful baselines include simple trigonometric regression for the one-qubit example, classical kernel methods for the quantum-kernel example, and competitive conventional machine-learning models on the same inputs and splits.
-
-The term \emph{quantum advantage} has a specific meaning: a demonstrable improvement in a defined task and resource measure relative to the best relevant classical alternatives. It is stronger than showing that a quantum circuit can solve a toy task or that its state space has dimension $2^n$. Establishing such advantages for useful classical-data machine-learning tasks remains an active research problem. The review of variational quantum algorithms~\cite{Cerezo2021}, the expressivity analysis~\cite{SchuldSwekeMeyer2021}, and the 2025 overview of trainability obstacles~\cite{Larocca2025} provide a basis for assessing new claims.
-
-
-\interactiveguide{IC-09-06}{Gradient concentration and trainability}{After discussing barren plateaus, compare global and local costs as circuit size increases. Estimate gradient variances over parameter samples and connect the results with the measurement-shot requirements.}
-
-\section{Beyond the Introductory Models}
-Quantum learning also includes \emph{quantum convolutional} and recurrent-like architectures, generative modeling, quantum-data classification, learning properties of quantum phases, and hybrid quantum--classical methods. Their physical motivations differ. For example, classifying states of a many-body system can start directly from a measured or prepared quantum state, while training a classical-label classifier usually requires a chosen encoding of ordinary inputs. The preceding derivations establish a minimal mathematical language for these extensions:
+The derivative with respect to the first rotation angle is
 \begin{equation}
-\begin{gathered}
-\text{input}\longrightarrow\text{quantum state}
-\longrightarrow\text{parameterized evolution}\\[2pt]
-\longrightarrow\text{measurement}
-\longrightarrow\text{loss and optimization}.
-\end{gathered}
+\partial_{\theta_1} f_{\mathrm{global}}
+=-\sin\theta_1\prod_{j=2}^n\cos\theta_j.
 \end{equation}
-A physical model of learning is useful when each arrow has an explicit definition and a measurable cost. The broader connection between circuits and learning is analyzed in the review by Cerezo \emph{et al.}~\cite{Cerezo2021}; Abbas \emph{et al.}~\cite{Abbas2021} discuss the representational capacities of certain quantum neural networks, while recent work continues to clarify limitations due to statistical concentration and efficient classical representations~\cite{Larocca2025}.
+Each factor in this product has magnitude at most one. We will quantify the typical size of the derivative over random initial parameters.
+
+Choose each $\theta_j$ independently and uniformly on $[-\pi,\pi]$. The average derivative is zero because the average of $\sin\theta_1$ is zero. Its variance is therefore its mean square. The averages of the individual squares are
+\begin{equation}
+\begin{aligned}
+\mathbb E[\sin^2\theta_j]
+&=\frac1{2\pi}\int_{-\pi}^{\pi}\frac{1-\cos(2\theta_j)}2\dd\theta_j
+=\frac12,\\
+\mathbb E[\cos^2\theta_j]&=\frac12.
+\end{aligned}
+\end{equation}
+Independence allows the averages to factorize. Thus
+\begin{equation}
+\boxed{\operatorname{Var}_\theta(\partial_{\theta_1}f_{\mathrm{global}})
+=\mathbb E[\sin^2\theta_1]\prod_{j=2}^n\mathbb E[\cos^2\theta_j]
+=2^{-n}.}
+\end{equation}
+Its root-mean-square magnitude is $2^{-n/2}$.
+
+Now keep the same state preparation and measure only the first qubit, using the local observable $\sigma_z\otimes\mathbf1_{2^{n-1}}$. Every other qubit contributes a factor equal to its state's squared norm, which is one. We obtain
+\begin{equation}
+\begin{aligned}
+f_{\mathrm{local}}(\theta)&=\cos\theta_1,\\
+\partial_{\theta_1} f_{\mathrm{local}}&=-\sin\theta_1,\\
+\operatorname{Var}_\theta(\partial_{\theta_1}f_{\mathrm{local}})&=\frac12.
+\end{aligned}
+\end{equation}
+The two observables lead to very different gradient scales.
+
+\subsection*{2) What does a small gradient mean for training?}
+
+For an objective that uses the global expectation directly, the gradient variance just calculated decreases exponentially with the number of qubits. In variational quantum algorithms, a similar exponential suppression of gradients can occur for certain circuit ensembles and loss functions. This phenomenon is called a \emph{barren plateau}~\cite{McClean2018,Larocca2025}. The product-circuit example shows explicitly how the choice of readout affects the gradient scale.
+
+At $n=10$, the root-mean-square global derivative is $2^{-5}=1/32$, while the local derivative has root-mean-square magnitude $1/\sqrt2$. Recall the standard deviation bound for a parameter-shift gradient estimate using $N_{\mathrm{shots}}$ shots per shift:
+\begin{equation}
+\sqrt{\operatorname{Var}(\widehat g)}\le\frac1{\sqrt{2N_{\mathrm{shots}}}}.
+\end{equation}
+To make this conservative bound smaller than a fixed fraction $\kappa$ of the global root-mean-square gradient, with $0<\kappa<1$, choose
+\begin{equation}
+\frac1{\sqrt{2N_{\mathrm{shots}}}}\le\kappa\,2^{-n/2}
+\quad\Longleftrightarrow\quad
+N_{\mathrm{shots}}\ge\frac{2^{n-1}}{\kappa^2}.
+\end{equation}
+This is a sufficient shot budget based on the variance bound and the ensemble gradient scale. For the local derivative the analogous sufficient budget is $\kappa^{-2}$. Actual measurement requirements depend on the shifted expectations and the gradient at the chosen parameters. This illustrates why the observable, circuit architecture and initialization are important design choices.
+
+\interactiveguide{IC-09-06}{Gradient concentration and trainability}{After computing both gradient variances, sample random rotation angles at different circuit sizes. Compare the global and local gradient scales with the uncertainty of a shifted measurement.}
+
+\subsection*{3) The effect of physical noise}
+
+We have so far assumed ideal gates and independent measurement outcomes. To examine a simple model of imperfect state preparation, return to the one-qubit output density matrix $\rho_\theta(x)=\ket{\psi_\theta(x)}\bra{\psi_\theta(x)}$. Suppose the final state undergoes depolarizing noise, modeled by
+\begin{equation}
+\mathcal E_p(\rho)=(1-p)\rho+p\frac{\mathbf1_2}{2},\qquad 0\le p\le1.
+\end{equation}
+Here $p$ is the noise strength: the state is replaced by the maximally mixed state with probability $p$. Inserting the noisy state into the readout formula gives
+\begin{equation}
+\begin{aligned}
+f_{\theta,p}(x)
+&=\operatorname{tr}[\mathcal E_p(\rho_\theta(x))\sigma_z]\\
+&=(1-p)\operatorname{tr}[\rho_\theta(x)\sigma_z]+\tfrac p2\operatorname{tr}(\sigma_z)\\
+&=(1-p)\cos(x+\theta).
+\end{aligned}
+\end{equation}
+The last step uses $\operatorname{tr}(\sigma_z)=0$. For fixed $p$, differentiation gives
+\begin{equation}
+\partial_\theta f_{\theta,p}(x)=-(1-p)\sin(x+\theta).
+\end{equation}
+Increasing $p$ reduces the size of both the prediction and its derivative. At $p=1$, the output state is maximally mixed for every input and every angle. The measurement then carries no information about the angle. This example connects physical loss of information to the difficulty of parameter estimation.
+
+\subsection*{4) Evaluating the whole learning procedure}
+
+For a quantum model, the main resource requirements can be identified from the training loop: preparing the input state, applying the gates, measuring predictions and derivatives, and carrying out the classical optimization. A comparison with classical methods uses the same learning task and test data, together with specified resource measures such as prediction error, runtime and number of training examples. A quantum advantage is an improvement in the specified task and resources over the relevant classical methods. Finding such improvements is an active research area~\cite{Cerezo2021,Abbas2021,Larocca2025}.
+
+\subsection*{Further reading: concentration in the Hilbert space}
+
+The product-circuit example gave an exponential gradient scale without entanglement. A different source of small variations is the concentration of random states in a high-dimensional Hilbert space. We now calculate this effect for a uniform ensemble of pure states.
+
+Let $\ket\psi=\sum_{a=1}^d c_a\ket a$ be drawn from the unitarily invariant (Haar) distribution of normalized pure states in dimension $d\ge2$. This distribution is unchanged by every fixed unitary, including permutations of basis vectors and independent phase changes of their coefficients. Invariance and $\sum_a|c_a|^2=1$ imply
+\begin{equation}
+\mathbb E|c_a|^2=1/d.
+\end{equation}
+Define $A=\mathbb E|c_a|^4$ and $B=\mathbb E(|c_a|^2|c_b|^2)$ for $a\ne b$. Basis permutation invariance makes these numbers independent of the particular indices. Squaring the normalization condition and averaging gives
+\begin{equation}
+1=dA+d(d-1)B.
+\end{equation}
+We need a second relation. A unitary that replaces the first basis vector by $(\ket1+\ket2)/\sqrt2$ makes $(c_1+c_2)/\sqrt2$ have the same distribution as $c_1$. Therefore
+\begin{equation}
+A=\frac14\mathbb E|c_1+c_2|^4.
+\end{equation}
+Expand $|c_1+c_2|^2=|c_1|^2+|c_2|^2+c_1^*c_2+c_2^*c_1$ and square it. Terms with unequal numbers of $c_a$ and $c_a^*$ average to zero by independent phase invariance. The surviving terms give
+\begin{equation}
+\frac14\mathbb E|c_1+c_2|^4=\frac14(2A+4B).
+\end{equation}
+It follows that $A=2B$. Substituting into the normalization identity yields
+\begin{equation}
+B=\frac1{d(d+1)},\qquad A=\frac2{d(d+1)}.
+\end{equation}
+We can now compute the fluctuations of an observable $\op O$. Diagonalize it in an orthonormal basis, with real eigenvalues $o_a$. Haar invariance allows us to use that basis for the coefficients $c_a$. Its expectation in one state is $\langle\op O\rangle_\psi=\sum_a o_a|c_a|^2$. Averaging gives $\mathbb E\langle\op O\rangle_\psi=\operatorname{tr}(\op O)/d$. For a traceless observable, $\sum_a o_a=0$ and hence $\sum_{a\ne b}o_a o_b=-\sum_a o_a^2$. Its variance is
+\begin{equation}
+\begin{aligned}
+\operatorname{Var}(\langle\op O\rangle_\psi)
+&=A\sum_a o_a^2+B\sum_{a\ne b}o_a o_b\\
+&=(A-B)\sum_a o_a^2
+=\frac{\operatorname{tr}(\op O^2)}{d(d+1)}.
+\end{aligned}
+\end{equation}
+For a nonidentity Pauli product on $n$ qubits, $\operatorname{tr}(\op O)=0$, $\op O^2=\mathbf1_d$, and $d=2^n$. Therefore
+\begin{equation}
+\operatorname{Var}(\langle\op O\rangle_\psi)=\frac1{2^n+1}.
+\end{equation}
+For a concrete derivative calculation, start from the same random state, apply $R(\theta)=e^{-\ii\theta X_1/2}$, with $X_1=\sigma_x\otimes\mathbf1_{2^{n-1}}$, and measure the all-zero probability $f(\theta)=|\bra{0^n}R(\theta)\ket\psi|^2$. Set $a=\braket{0^n}{\psi}$ and $b=\braket{10^{n-1}}{\psi}$. The rotation formula gives
+\begin{equation}
+f(\theta)=\left|a\cos(\theta/2)-\ii b\sin(\theta/2)\right|^2.
+\end{equation}
+At zero angle, the amplitude derivative is $-\ii b/2$, so
+\begin{equation}
+f'(0)=2\operatorname{Re}\left(a^*\frac{-\ii b}{2}\right)=\operatorname{Im}(a^*b).
+\end{equation}
+Independent phase invariance makes the average zero and the real and imaginary parts of $a^*b$ have equal mean squares. The fourth moment calculated above gives
+\begin{equation}
+\boxed{\operatorname{Var}[f'(0)]
+=\tfrac12\mathbb E[|a|^2|b|^2]
+=\frac1{2d(d+1)}.}
+\end{equation}
+Figure~\ref{fig:qml-global-gradient} compares this exact result with numerical sampling. Both the expectation and derivative calculations show how the spread decreases as the state-space dimension increases.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.75\linewidth]{figures/qml/global_projector_gradients.pdf}
+\caption{Gradient concentration for this specific global-projector objective: exact Haar variance $[2d(d+1)]^{-1}$ versus 1,800 independent numerically sampled Haar states at each $n$. The model uses the global projector onto the all-zero computational basis state.}
+\label{fig:qml-global-gradient}
+\end{figure}
