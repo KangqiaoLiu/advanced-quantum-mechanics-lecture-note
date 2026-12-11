@@ -23,7 +23,7 @@ For an arbitrary state $\ket\psi$,
 \ket\psi=\int\dd x\,\ket x\braket x\psi
 =\int\dd p\,\ket p\braket p\psi.
 \end{equation}
-The functions $\braket x\psi$ and $\braket p\psi$ are the concrete forms of $\ket\psi$ in the position and momentum representations; they are continuous column matrices.
+The functions $\psi(x)=\braket x\psi$ and $\widetilde\psi(p)=\braket p\psi$ play the role of the components $a_n$ in a discrete basis. The Born rule gives the position probability $|\psi(x)|^2\dd x$ in an interval of width $\dd x$, with $\int|\psi(x)|^2\dd x=1$. The corresponding momentum probability is $|\widetilde\psi(p)|^2\dd p$.
 
 In three-dimensional space,
 \begin{equation}
@@ -104,15 +104,11 @@ If the translation is taken in the $x_j$ direction, $\dd\vect x=\epsilon\vect e_
 \begin{equation}
 [\op x_i,\op K_j]=\ii\delta_{ij}.
 \end{equation}
-Comparing with the fundamental quantum-mechanical commutation relation,
-\begin{equation}
-[\op x_i,\op p_j]=\ii\hbar\delta_{ij},
-\end{equation}
-we have
+To identify the generator physically, consider a plane wave of wavevector $\vect k$. Its translated wavefunction is multiplied by $e^{-\ii\vect k\cdot\dd\vect x}$, so its eigenvalue of $\op{\vect K}$ is $\vect k$. The de Broglie relation assigns it momentum $\vect p=\hbar\vect k$. Thus on the plane-wave basis
 \begin{equation}
 \op{\vect p}=\hbar\op{\vect K}.
 \end{equation}
-Momentum is therefore the generator of translations, and
+This identification also reproduces the canonical position--momentum commutator. The translation operator is
 \begin{equation}
 \boxed{\op U_{\mathrm{tr}}(\dd\vect x)=\mathbf1-\frac\ii\hbar\op{\vect p}\cdot\dd\vect x.}
 \end{equation}

@@ -260,37 +260,40 @@ According to Planck's studies of blackbody radiation, the electromagnetic field 
 \end{equation}
 Boundary conditions change the distribution of frequencies, hence the distribution of wave numbers $k$.
 
-The vacuum is the unexcited state, $n=0$, with vacuum energy
+The vacuum has $n_{\vect k}=0$, so the free-space energy density is formally
 \begin{equation}
-\frac{E}{\mathcal V}=\int\frac{\dd^3k}{(2\pi)^3}\hbar\omega_k,
+\frac{E_{\mathrm{vac}}}{\mathcal V}=\int\frac{\dd^3k}{(2\pi)^3}\hbar ck.
 \end{equation}
-which is infinite. In ordinary calculations it is subtracted as the background to excitations. The question is whether the vacuum energy itself has observable effects.
-
-Place two parallel plates in the electromagnetic radiation field, each of area $L^2$ with $L$ sufficiently large and separation $a\ll L$. Boundary conditions restrict the component of wave number perpendicular to the plates to $k_z=n\pi/a$; in the transverse direction there is no significant restriction because $L$ is large. The vacuum energy between the plates, in volume $L^2a$, is
+To calculate the observable change, place two ideal conducting plates of area $L^2$ at separation $a\ll L$. The transverse wavevector $\vect k_\perp$ is approximately continuous; the perpendicular standing waves have $k_z=n\pi/a$. There are two polarizations for $n\ge1$ and one for $n=0$. The vacuum energy per area is
 \begin{equation}
-E(a)=\hbar c\int\frac{\dd^2 k_\perp}{(2\pi/L)^2}
-\sum_{n=0}^{\infty}\sqrt{k_\perp^2+\left(\frac{n\pi}{a}\right)^2}.
+\frac{E(a)}{L^2}=\hbar c\int\frac{\dd^2k_\perp}{(2\pi)^2}
+\sum_{n=0}^{\infty}{}'\sqrt{k_\perp^2+(n\pi/a)^2},
 \end{equation}
-Here $\dd^2k_\perp/(2\pi/L)^2$ is the number of transverse modes in the element $\dd^2k_\perp$ near $\vect k_\perp$.
-
-The change in vacuum energy associated with inserting the plates into this volume is
+where the prime assigns weight $1/2$ to the zero mode. In free space the sum is replaced by an integral over $n\ge0$. To compare the two divergent energies, use the same exponential cutoff $e^{-\varepsilon k}$, where $\varepsilon>0$ has units of length. Write $b=\pi/a$ and $u=\sqrt{k_\perp^2+n^2b^2}$. Since $k_\perp\dd k_\perp=u\dd u$, the regulated difference is
 \begin{equation}
-\begin{split}
-\Delta E(a)=E(a)-E_0(a)
-=\hbar c\int\frac{\dd^2 k_\perp}{(2\pi/L)^2}
-\bigg[&\sum_{n=0}^{\infty}\sqrt{k_\perp^2+\left(\frac{n\pi}{a}\right)^2}\\[-2pt]
-&-\int_0^\infty\dd n\,\sqrt{k_\perp^2+\left(\frac{n\pi}{a}\right)^2}\bigg].
-\end{split}
+\frac{\Delta E_\varepsilon}{L^2}
+=\frac{\hbar c}{2\pi}
+\left[\sum_{n=0}^\infty{}'\int_{nb}^\infty u^2e^{-\varepsilon u}\dd u
+-\int_0^\infty\dd n\int_{nb}^\infty u^2e^{-\varepsilon u}\dd u\right].
 \end{equation}
-This change produces a force per unit area between the plates,
+Use $u^2e^{-\varepsilon u}=\partial_\varepsilon^2 e^{-\varepsilon u}$. Integrating the exponential and summing the geometric series gives
 \begin{equation}
-F(a)=-\frac1{L^2}\frac{\partial\Delta E(a)}{\partial a}.
+\frac{\Delta E_\varepsilon}{L^2}=
+\frac{\hbar c}{2\pi}\partial_\varepsilon^2
+\left[\frac1\varepsilon
+\left(\frac12+\frac1{e^{\varepsilon b}-1}\right)
+-\frac1{b\varepsilon^2}\right].
 \end{equation}
-Both $E(a)$ and $E_0(a)$ diverge (vacuum divergence), but $\Delta E(a)$ is finite. After calculation (see standard quantum-mechanics textbooks, for example those by Su Ru-Keng and Zhang Yong-De),
+The Taylor expansion $1/(e^z-1)=1/z-1/2+z/12-z^3/720+O(z^5)$ reduces the bracket to $b/12-b^3\varepsilon^2/720+O(\varepsilon^4)$. Differentiating twice and taking $\varepsilon\to0$ gives
 \begin{equation}
-\boxed{F(a)=-\frac{\hbar c\pi^2}{240a^4}.}
+\frac{\Delta E(a)}{L^2}=-\frac{\pi^2\hbar c}{720a^3}.
 \end{equation}
-The attractive force caused by the change (fluctuation) in vacuum energy when the plates are inserted, and its dependence on $a$, were experimentally observed in 1958. This is an observable effect of the vacuum energy.
+The force per unit area is the negative derivative of the interaction energy per area:
+\begin{equation}
+\boxed{F(a)=-\frac1{L^2}\frac{\partial\Delta E}{\partial a}
+=-\frac{\pi^2\hbar c}{240a^4}.}
+\end{equation}
+The negative sign means that the plates attract. Changing the electromagnetic boundary conditions changes the allowed oscillator modes and produces a measurable mechanical force. This is the Casimir effect.
 
 \subsection*{9) Time evolution of observables in the Heisenberg picture}
 Omitting the H subscript, the Heisenberg equations of motion give

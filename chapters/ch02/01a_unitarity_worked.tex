@@ -71,6 +71,16 @@ $\op U=\cos(\Omega t/2)\mathbf1-\ii\sin(\Omega t/2)\sigma_x$.
 Direct multiplication verifies
 $\op U^\dagger\op U=\mathbf1$, as expected.
 
+\paragraph{Example: the order of two spin pulses.}
+Take two pulses with Hamiltonians $\op H_x=\hbar\Omega\sigma_x/2$ and $\op H_y=\hbar\Omega\sigma_y/2$, each of duration $\tau$ with $\Omega\tau=\pi/2$. The corresponding matrices are $U_i=(\mathbf1-\ii\sigma_i)/\sqrt2$. For an initial spin-up state, multiplying the matrices in the order of application gives
+\begin{equation}
+U_yU_x\begin{pmatrix}1\\0\end{pmatrix}
+=\frac12\begin{pmatrix}1+\ii\\1-\ii\end{pmatrix},\qquad
+U_xU_y\begin{pmatrix}1\\0\end{pmatrix}
+=\frac12\begin{pmatrix}1-\ii\\1-\ii\end{pmatrix}.
+\end{equation}
+Both give equal probabilities for the two $s_z$ outcomes. Taking the overlap with $(1,1)^{\mathsf T}/\sqrt2$ instead gives the positive $s_x$ probabilities $1/2$ and $1$, respectively. The order of the pulses changes the physical state and the subsequent spin statistics.
+
 \paragraph{Checkpoint.}
 Repeat the first calculation using the \emph{effective} Hamiltonian
 of Sec.~\ref{sec:nh-two-cavities}. Identify precisely which step
