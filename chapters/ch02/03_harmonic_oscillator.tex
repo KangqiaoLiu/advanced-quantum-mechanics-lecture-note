@@ -130,7 +130,7 @@ we obtain $n_0=0$. Therefore
 \begin{equation}
 \boxed{E_n=\left(n+\frac12\right)\hbar\omega,\quad n=0,1,2,\ldots.}
 \end{equation}
-Notice that so far we have used only the commutation relation, without introducing any specific representation.
+The levels are separated by the same energy $\hbar\omega$, and even the ground state has energy $\hbar\omega/2$. A weak force oscillating at frequency $\omega$ can therefore resonantly transfer energy to the oscillator. The spacing follows from the operator algebra and is independent of the basis we use.
 
 \subsection*{4) Matrix elements of creation and annihilation operators}
 Since $\op a\ket n$ has eigenvalue $n-1$, and in the absence of degeneracy (one-dimensional bound states are nondegenerate),
@@ -190,7 +190,7 @@ x_{mn}=\sqrt{\frac\hbar{2m\omega}}
 p_{mn}=\ii\sqrt{\frac{m\hbar\omega}{2}}
 \bigl(-\sqrt n\delta_{m,n-1}+\sqrt{n+1}\delta_{m,n+1}\bigr).
 \end{equation}
-Both matrices connect neighboring levels. Their diagonal entries vanish, so $\mel n{\op x}n=\mel n{\op p}n=0$.
+Both matrices connect neighboring levels. Their diagonal entries vanish, so $\mel n{\op x}n=\mel n{\op p}n=0$. For example, a weak driving term $-F(t)\op x$ has a nonzero matrix element only between levels whose indices differ by one. This is the selection rule for transitions driven by a linear force; the transition amplitudes contain the factors $\sqrt{n+1}$ and $\sqrt n$.
 
 \subsection*{6) Coordinate representation}
 We know the energies and operator matrix elements. To predict where the oscillator is likely to be found, we need its position wavefunctions. Start from the ground-state condition and use the differential momentum operator of Section 1.6.
@@ -242,7 +242,7 @@ In the position representation each application of $\op a^\dagger$ acts as $\sqr
 \boxed{\psi_n(x)=\frac1{\sqrt{n!}}\left(\frac{m\omega}{2\hbar}\right)^{n/2}
 \left(x-\frac\hbar{m\omega}\frac{\dd}{\dd x}\right)^n\psi_0(x).}
 \end{equation}
-Thus the one-dimensional harmonic-oscillator problem has been solved completely.
+The ground-state density is a Gaussian with variance $\hbar/(2m\omega)$. Increasing the mass or the restoring frequency narrows the distribution. Acting once with the displayed differential operator produces $\psi_1(x)=\sqrt{2m\omega/\hbar}\,x\psi_0(x)$, whose density vanishes at the center. Thus the algebraic construction predicts the actual spatial shapes of successive energy eigenstates.
 
 \subsection*{7) Physical meaning of $\op a^{\dagger}\op a$}
 The harmonic-oscillator energies are
@@ -329,4 +329,4 @@ Although $\op x(t)$ and $\op p(t)$ oscillate, their expectation values in an ene
 \mel n{\op p(t)}n
 =\mel n{\op p(0)}n\cos\omega t-m\omega\mel n{\op x(0)}n\sin\omega t=0
 \end{equation}
-and thus show no oscillation.
+and thus show no oscillation of their means. For a general initial state the same operator solution yields $\langle x(t)\rangle=\langle x(0)\rangle\cos\omega t+\langle p(0)\rangle\sin\omega t/(m\omega)$. This is the classical oscillator trajectory for the means, exactly, because the potential is quadratic. We next construct a state whose density moves along this trajectory with a fixed width.

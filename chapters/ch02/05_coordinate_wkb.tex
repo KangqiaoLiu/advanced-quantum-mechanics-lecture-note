@@ -24,7 +24,7 @@ we obtain
 \ii\hbar\frac{\partial}{\partial t}\braket{\vect x}{\psi,t}
 =\left[-\frac{\hbar^2}{2m}\nabla^2+V(\vect x)\right]\braket{\vect x}{\psi,t}.
 \end{equation}
-Define the wavefunction $\psi(\vect x,t)=\braket{\vect x}{\psi,t}$. This is the Schr\"odinger equation in the coordinate representation.
+Define the wavefunction $\psi(\vect x,t)=\braket{\vect x}{\psi,t}$. This is the Schr\"odinger equation in the coordinate representation. Given an initial wavefunction and a potential, it predicts the later position density, including the spreading of a free packet and reflection from a barrier. Its kinetic term is precisely the differential operator obtained from spatial translations in Section 1.6.
 
 \subsection*{1) Time-independent Schr\"odinger equation}
 For a constant Hamiltonian, a stationary state acquires only an energy-dependent phase. We can find these states by separating the time and position dependence. Put
@@ -59,6 +59,7 @@ Stationary states are particular solutions when $\op H$ is time independent. The
 \begin{equation}
 \psi(\vect x,t)=\sum_Ec_E\psi_E(\vect x,t).
 \end{equation}
+For a discrete spectrum, the coefficients are fixed by projecting the initial wavefunction onto the stationary eigenfunctions; a continuum contribution is included by integration when present. The energy probabilities remain fixed, but cross terms between different energies oscillate at frequencies $(E-E')/\hbar$ and can change the spatial density.
 
 \subsection*{2) Probability interpretation of the wavefunction}
 To describe a particle passing through a detector or leaving a region, we need the rate at which probability crosses a surface. We obtain this rate from the evolution of the probability density. The probability density of finding the particle at a given point is
@@ -210,6 +211,6 @@ Substitution into the stationary Schr\"odinger equation gives
 -\frac{2m}{\hbar^2}\left.\frac{\dd V}{\dd x}\right|_{x_0}
 (x-x_0)\varphi=0.
 \end{equation}
-For a simple turning point with $V'(x_0)\ne0$, set $z=[2mV'(x_0)/\hbar^2]^{1/3}(x-x_0)$ using the real cube root. The equation becomes $\dd^2\varphi/\dd z^2-z\varphi=0$, the Airy equation. Its two independent solutions are $\operatorname{Ai}(z)$ and $\operatorname{Bi}(z)$. Their large-$|z|$ behavior connects the oscillating solution in the allowed region to the growing and decaying solutions in the forbidden region. The connection is the basis for semiclassical estimates of tunneling and bound-state energies.
+For a simple turning point with $V'(x_0)\ne0$, set $z=[2mV'(x_0)/\hbar^2]^{1/3}(x-x_0)$ using the real cube root. The equation becomes $\dd^2\varphi/\dd z^2-z\varphi=0$, the Airy equation. Its two independent solutions are $\operatorname{Ai}(z)$ and $\operatorname{Bi}(z)$. Their large-$|z|$ behavior connects the oscillating solution in the allowed region to the growing and decaying solutions in the forbidden region. The connection is the basis for semiclassical estimates of tunneling and bound-state energies. In particular, inside a barrier between two turning points $x_a,x_b$, the decreasing solution has an amplitude factor $\exp[-\int_{x_a}^{x_b}\sqrt{2m(V-E)}\,\dd x/\hbar]$. Squaring it gives the leading exponential dependence of the transmission probability for an opaque barrier. A wider or higher barrier therefore suppresses transmission exponentially. This explains the extreme distance sensitivity of the current in a scanning tunneling microscope.
 
 \interactiveguide{IC-02-05}{WKB near a turning point}{After the WKB derivation, compare the approximate wavefunction with the exact reference near a turning point. Locate the region where the semiclassical approximation fails and inspect how the error changes with the parameters.}
