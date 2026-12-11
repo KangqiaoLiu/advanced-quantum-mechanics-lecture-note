@@ -3,7 +3,7 @@
 The time evolution of a measured mean can be calculated by evolving the state, or by transforming the observable while keeping the initial state fixed. We derive their relation before using the operator equations to study oscillator dynamics.
 
 \subsection*{1) Two kinds of unitary transformations}
-The spatial-translation operator $\op U(\dd\vect x)$ and time-translation operator $\op U(\dd t)$ discussed earlier both act on the state:
+Suppose we only want to predict the mean position of a translated wave packet or the mean spin at a later time. Computing every component of the final state may be unnecessary. We can instead transform the measured observable. First recall the two operations acting on states:
 \begin{equation}
 \ket\alpha\longrightarrow\op U(\dd\vect x)\ket\alpha
 =\left(\mathbf1-\frac{\ii}{\hbar}\op{\vect p}\cdot\dd\vect x\right)\ket\alpha,
@@ -12,7 +12,7 @@ The spatial-translation operator $\op U(\dd\vect x)$ and time-translation operat
 \ket\alpha\longrightarrow\op U(\dd t)\ket\alpha
 =\left(\mathbf1-\frac{\ii}{\hbar}\op H\dd t\right)\ket\alpha.
 \end{equation}
-The physical quantities remain unchanged; observable differences arise from changes in the state. Under a unitary change of the state,
+The physical quantities remain unchanged; observable differences arise from changes in the state. If $\ket{\alpha'}=\op U\ket\alpha$, its mean of $\op A$ is $\bra\alpha\op U^\dagger\op A\op U\ket\alpha$. This suggests evaluating the transformed observable in the original state. For general matrix elements the corresponding relation is
 \begin{equation}
 \mel\beta{\op A}\alpha\longrightarrow
 \bra\beta\op U^{\dagger}\op A\op U\ket\alpha.
@@ -113,7 +113,7 @@ Basis&$\ket a_{\mathrm S}$ fixed&$\ket{a,t}_{\mathrm H}=\op U^{\dagger}(t)\ket{a
 \end{tabular}\end{center}
 
 \subsection*{3) Equation of motion in the Heisenberg picture}
-In classical mechanics, only physical quantities evolve with time and the notion of a state vector is not introduced. The Heisenberg picture of quantum mechanics is therefore easier to compare with classical mechanics.
+The computational advantage of the Heisenberg picture appears when only a few observables are needed. We derive equations for these operators directly. If their commutators with the Hamiltonian close among a few operators, the equations can be solved without constructing the full evolution matrix.
 
 Differentiate
 \begin{equation}
@@ -148,7 +148,7 @@ We obtain the route from classical mechanics to quantum mechanics, canonical qua
 \end{equation}
 
 \subsection*{4) Ehrenfest theorem}
-How is $\op H$ constructed? For a quantum system with a classical counterpart, the Hamiltonian $H(\vect x,\vect p)$ of analytical mechanics is taken to the quantum Hamiltonian $\op H(\op{\vect x},\op{\vect p})$.
+Let us calculate the motion of a particle by solving the equations for position and momentum. Use the Hamiltonian constructed in Section 1.6, beginning with a free particle.
 
 For a free particle,
 \begin{equation}

@@ -1,6 +1,6 @@
 % Faithful translation baseline; Chinese source PDF pp. 42--47.
 \section{Schr\"odinger Equation in the Coordinate Representation and the WKB Approximation}
-Consider the abstract state $\ket{\psi,t}$, whose Schr\"odinger equation is
+The oscillator could be solved through its ladder algebra. For a general potential we need a method that uses the spatial dependence of the wavefunction directly. Combining the differential momentum operator of Chapter 1 with time evolution gives that method. Consider the state $\ket{\psi,t}$, whose Schr\"odinger equation is
 \begin{equation}
 \ii\hbar\frac{\partial}{\partial t}\ket{\psi,t}=\op H\ket{\psi,t}.
 \end{equation}
@@ -27,7 +27,7 @@ we obtain
 Define the wavefunction $\psi(\vect x,t)=\braket{\vect x}{\psi,t}$. This is the Schr\"odinger equation in the coordinate representation.
 
 \subsection*{1) Time-independent Schr\"odinger equation}
-Put
+For a constant Hamiltonian, a stationary state acquires only an energy-dependent phase. We can find these states by separating the time and position dependence. Put
 \begin{equation}
 \psi(\vect x,t)=\varphi(\vect x)T(t).
 \end{equation}
@@ -61,7 +61,7 @@ Stationary states are particular solutions when $\op H$ is time independent. The
 \end{equation}
 
 \subsection*{2) Probability interpretation of the wavefunction}
-The probability density of finding the particle at a given point is
+To describe a particle passing through a detector or leaving a region, we need the rate at which probability crosses a surface. We obtain this rate from the evolution of the probability density. The probability density of finding the particle at a given point is
 \begin{equation}
 \rho(\vect x,t)=|\braket{\vect x}{\psi(t)}|^2
 =|\psi(\vect x,t)|^2=\psi^*(\vect x,t)\psi(\vect x,t).
@@ -104,7 +104,7 @@ If we integrate over all space,
 Therefore $\int\dd^3r\,\rho(\vect r,t)$ is independent of time and is a constant. For vanishing flux at infinity, a normalized initial wavefunction remains normalized. If the potential includes an imaginary part, the same derivation gives a source term $2\operatorname{Im}V\,|\psi|^2/\hbar$ on the right of the continuity equation. This connects directly to the effective loss Hamiltonian introduced earlier.
 
 \subsection*{3) How does a quantum system approach a classical system?}
-An operator in a general state has no definite value, whereas its expectation value does. Thus expectation values of quantum observables correspond to physical quantities in classical mechanics.
+For a localized wave packet, its mean position and momentum provide a natural candidate for a classical trajectory. Ehrenfest's equations show how the mean force approaches the force at the mean position for a sufficiently narrow packet. The commutator form of those equations suggests a more general correspondence with classical Hamiltonian dynamics.
 
 The classical equation of motion is
 \begin{equation}
@@ -123,7 +123,7 @@ In the classical limit, observables commute, and $[\op O,\op H]\to0$. To recover
 \end{equation}
 
 \subsection*{4) WKB approximation to the time-independent equation}
-Only a few Schr\"odinger equations can be solved exactly. Expanding the Schr\"odinger equation in powers of $\hbar$ and solving it by successive approximations gives the WKB approximation (Wentzel, Kramers and Brillouin).
+A free particle of energy $E$ has plane waves $e^{\pm\ii px/\hbar}$ with $p=\sqrt{2mE}$. In a slowly varying potential the classical momentum becomes position dependent, $p(x)=\sqrt{2m[E-V(x)]}$. We try a wave whose local phase gradient is $p(x)/\hbar$. The WKB approximation (Wentzel, Kramers and Brillouin) makes this idea systematic and determines the amplitude.
 
 Write a stationary-state wavefunction as
 \begin{equation}
@@ -171,7 +171,6 @@ Keeping terms through first order in $\hbar$,
 \begin{equation}
 \begin{split}
 \psi_{\mathrm{II}}(x)
-&=\exp\left[\frac\ii\hbar\left(s_0(x)+\frac\hbar\ii s_1(x)\right)\right]\\
 &=\frac{C_1}{\sqrt{p(x)}}\exp\left(\frac\ii\hbar\int^xp(x')\dd x'\right)
 +\frac{C_2}{\sqrt{p(x)}}\exp\left(-\frac\ii\hbar\int^xp(x')\dd x'\right).
 \end{split}

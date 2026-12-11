@@ -69,6 +69,7 @@ E_n=\left(n+\frac12\right)\hbar\omega.
 \textbf{Questions:} What are the eigenvalues $n$? What are the coordinate-representation eigenstates $\braket x n$?
 
 \subsection*{1) Nonnegativity of the eigenvalues}
+The Hamiltonian is proportional to $\op a^\dagger\op a$ plus a constant. Finding its spectrum has become the problem of finding the eigenvalues of this product. We first establish a lower bound and then determine the spacing of its spectrum.
 Let
 \begin{equation}
 \op a\ket n=\ket b.
@@ -82,6 +83,7 @@ n\braket n n=\braket b b.
 Because $\braket b b\ge0$ and $\braket n n\ge0$, we have $n\ge0$.
 
 \subsection*{2) Raising and lowering operators}
+We need a way to generate new eigenstates from a known one. The commutator of $\op a$ with $\op a^\dagger\op a$ will tell us whether applying $\op a$ produces another eigenstate.
 From $[\op a,\op a^{\dagger}]=1$,
 \begin{equation}
 \begin{split}
@@ -191,6 +193,7 @@ p_{mn}=\ii\sqrt{\frac{m\hbar\omega}{2}}
 Both matrices connect neighboring levels. Their diagonal entries vanish, so $\mel n{\op x}n=\mel n{\op p}n=0$.
 
 \subsection*{6) Coordinate representation}
+We know the energies and operator matrix elements. To predict where the oscillator is likely to be found, we need its position wavefunctions. Start from the ground-state condition and use the differential momentum operator of Section 1.6.
 For the ground state $\ket0$,
 \begin{equation}
 \op a\ket0=0,\qquad
@@ -296,7 +299,7 @@ The force per unit area is the negative derivative of the interaction energy per
 The negative sign means that the plates attract. Changing the electromagnetic boundary conditions changes the allowed oscillator modes and produces a measurable mechanical force. This is the Casimir effect.
 
 \subsection*{9) Time evolution of observables in the Heisenberg picture}
-Omitting the H subscript, the Heisenberg equations of motion give
+We have obtained the stationary states and their energies. To follow the motion of a prepared wave packet, use the Heisenberg equations: the Hamiltonian has simple commutators with $\op a$ and $\op a^\dagger$. Omitting the H subscript, these equations give
 \begin{equation}
 \frac{\dd\op a}{\dd t}=\frac1{\ii\hbar}[\op a,\op H]=-\ii\omega\op a,\qquad
 \frac{\dd\op a^{\dagger}}{\dd t}=\frac1{\ii\hbar}[\op a^{\dagger},\op H]
