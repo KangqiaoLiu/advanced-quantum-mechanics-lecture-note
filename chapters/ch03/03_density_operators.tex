@@ -1,26 +1,81 @@
 % SOURCE: Chinese PDF viewer pp. 72--76.
 \section{Ensembles and the Density Operator}
-We consider the spin properties of a many-particle system.
+Until now, we have described a quantum system by a normalized ket. This is sufficient when the same quantum state is prepared in every run of an experiment. What if the preparation itself is random? We begin with a spin-$1/2$ example to see why a more general description of a quantum state is needed.
 
 \subsection*{1) Pure ensembles and mixed ensembles}
-Identical physical systems form an ensemble; for example, an ensemble may consist of particles with identical spins. The spin state of a spin-$1/2$ particle, with azimuthal and polar angles $\alpha,\beta$, is
+Consider two sources of spin-$1/2$ particles. Each source prepares one particle at a time, and we repeat the preparation and measurement on many independent particles. Such a collection of preparations is called an \emph{ensemble}.
+
+Let $\ket+$ and $\ket-$ denote the two normalized eigenstates of $\op s_z$, with eigenvalues $+\hbar/2$ and $-\hbar/2$, respectively. Recall that the normalized eigenstates of $\op s_x$ are
 \begin{equation}
-\chi(\alpha,\beta)=c_+(\alpha,\beta)\chi_++c_-(\alpha,\beta)\chi_-
-=\cos\frac\beta2e^{-\ii\alpha/2}\chi_+
-+\sin\frac\beta2e^{\ii\alpha/2}\chi_-,
+\ket{s_x^+}=\frac{\ket++\ket-}{\sqrt2},\qquad
+\ket{s_x^-}=\frac{\ket+-\ket-}{\sqrt2},
 \end{equation}
-where $\chi_+,\chi_-$ are eigenstates of $\op s_z$ and
+with eigenvalues $+\hbar/2$ and $-\hbar/2$.
+
+\paragraph{Source I: the same quantum state in every run.}
+Suppose every particle is prepared in the state
 \begin{equation}
-\frac{c_+}{c_-}=\frac{\cos(\beta/2)}{e^{\ii\alpha}\sin(\beta/2)}.
+\ket\psi=\ket{s_x^+}=\frac{\ket++\ket-}{\sqrt2}.
 \end{equation}
-If all particles are in the same state, e.g., their spins point in the same direction, the ensemble is called a \emph{pure ensemble} or a polarized system. If particles are in different states, e.g., their spins do not all point in one direction, the ensemble is called a \emph{mixed ensemble}. For example, if $70\%$ of particles have spin up and $30\%$ spin down, the system is partially polarized and forms a partially mixed ensemble. In a system with completely random spin directions, the probabilities of spin up and spin down are each $50\%$. Their overall contributions cancel and there is no net spin polarization.
+This is a \emph{pure ensemble}: every particle is prepared in the same pure state. By the Born rule, a measurement of $\op s_z$ on a freshly prepared particle yields
+\begin{equation}
+P_{\mathrm I}(s_z=+\hbar/2)=|\braket+\psi|^2=\frac12,\qquad
+P_{\mathrm I}(s_z=-\hbar/2)=|\braket-\psi|^2=\frac12.
+\end{equation}
+A measurement of $\op s_x$ instead yields $+\hbar/2$ with certainty because $\ket\psi$ is its positive eigenstate:
+\begin{equation}
+P_{\mathrm I}(s_x=+\hbar/2)=|\braket{s_x^+}\psi|^2=1,\qquad
+P_{\mathrm I}(s_x=-\hbar/2)=|\braket{s_x^-}\psi|^2=0.
+\end{equation}
+Although the outcome of an $s_z$ measurement is random, the preparation is not random.
+
+\paragraph{Source II: a random choice of quantum state.}
+Suppose the second source prepares $\ket+$ with probability $1/2$ and $\ket-$ with probability $1/2$, without telling us which state was prepared in a particular run. This is a \emph{mixed ensemble}. The probabilities of preparation are ordinary statistical probabilities, not quantum amplitudes.
+
+For a measurement of $\op s_z$, a particle prepared in $\ket+$ always yields $+\hbar/2$, whereas one prepared in $\ket-$ always yields $-\hbar/2$. Averaging over the two preparations gives
+\begin{equation}
+P_{\mathrm {II}}(s_z=+\hbar/2)=\frac12\cdot1+\frac12\cdot0=\frac12,\qquad
+P_{\mathrm {II}}(s_z=-\hbar/2)=\frac12.
+\end{equation}
+To calculate the probabilities for $\op s_x$, invert the expressions for $\ket{s_x^\pm}$:
+\begin{equation}
+\ket+=\frac{\ket{s_x^+}+\ket{s_x^-}}{\sqrt2},\qquad
+\ket-=\frac{\ket{s_x^+}-\ket{s_x^-}}{\sqrt2}.
+\end{equation}
+Both preparations separately give $s_x=+\hbar/2$ with probability $1/2$. Hence the total probability is
+\begin{equation}
+\begin{aligned}
+P_{\mathrm {II}}(s_x=+\hbar/2)
+&=\frac12|\braket{s_x^+}+|^2
+ +\frac12|\braket{s_x^+}-|^2\\
+&=\frac12\cdot\frac12+\frac12\cdot\frac12=\frac12.
+\end{aligned}
+\end{equation}
+The remaining outcome $s_x=-\hbar/2$ also has probability $1/2$.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Measurement outcome & Source I & Source II\\
+\midrule
+$s_z=+\hbar/2$ & $1/2$ & $1/2$\\
+$s_z=-\hbar/2$ & $1/2$ & $1/2$\\
+$s_x=+\hbar/2$ & $1$ & $1/2$\\
+$s_x=-\hbar/2$ & $0$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two sources give identical $s_z$ statistics but different $s_x$ statistics. In Source I the two components of the ket are added as amplitudes before taking the squared modulus. In Source II the probabilities from the two separate preparations are averaged. A coherent superposition is therefore physically different from a statistical mixture.
+
+More generally, a source may prepare any normalized ket $\ket\alpha$ with probability $w_\alpha$, where $w_\alpha\geq0$ and $\sum_\alpha w_\alpha=1$. The prepared states need not be mutually orthogonal. We seek a single mathematical object that predicts the measurement statistics of such an ensemble, including the special case in which every run prepares the same pure state. This object is the density operator, which we derive next.
 
 \subsection*{2) Ensemble averages and the density operator}
-For a fixed state $\ket\alpha$, the average of a mechanical quantity $\op A$ is
+For a fixed prepared state $\ket\alpha$, the expectation value of an observable $\op A$ is
 \begin{equation}
 \langle A\rangle_\alpha=\mel\alpha{\op A}\alpha.
 \end{equation}
-This is a \emph{quantum average}. Insert any complete basis $B$:
+This is a \emph{quantum average}. Choose any complete orthonormal basis $B=\{\ket b\}$ and insert the identity $\mathbf1=\sum_b\ket b\bra b$ on both sides of $\op A$:
 \begin{equation}
 \langle A\rangle_\alpha
 =\sum_{b,b'}\braket\alpha{b'}\mel{b'}{\op A}b\braket b\alpha.
@@ -29,7 +84,7 @@ The ensemble average is
 \begin{equation}
 \langle A\rangle_\rho=\sum_\alpha w_\alpha\langle A\rangle_\alpha,
 \end{equation}
-where $w_\alpha$ is the probability that the system occupies state $\ket\alpha$. It satisfies the normalization condition
+where $w_\alpha$ is the probability of preparing $\ket\alpha$. The label $\alpha$ identifies the preparation, while $b,b'$ label basis vectors; these labels need not describe the same set of states. The preparation probabilities satisfy
 \begin{equation}
 \sum_\alpha w_\alpha=1.
 \end{equation}
@@ -100,7 +155,7 @@ so $\theta^2=\theta$ and its eigenvalues are $\theta=0,1$. If $\ket n$ is a basi
 \end{equation}
 Only one matrix entry is $1$; all others are $0$.
 
-For a completely mixed ensemble, all possible states occur with equal probabilities $w_\alpha=w_0=1/N$, where $N$ is the number of states. Then
+For a maximally mixed state in an $N$-dimensional Hilbert space, choose an ensemble that prepares each vector of a complete orthonormal basis with equal probability $w_\alpha=1/N$. Then
 \begin{equation}
 \rho_{bb'}=\sum_\alpha w_\alpha\braket b\alpha\braket\alpha{b'}
 =\frac1N\braket b{b'}=\frac1N\delta_{bb'},
@@ -174,7 +229,7 @@ so that
 \interactiveguide{IC-03-03}{Pure and mixed density operators}{After comparing ensembles, use different Bloch-ball decompositions to prepare the same density matrix. Check trace normalization, purity $operatorname{Tr}ho^2$, and which ensemble details a measurement can actually distinguish.}
 
 \subsection*{3) Evolution of the ensemble}
-How does the density operator evolve in time? If the statistical properties of the ensemble do not vary in time, its probability distribution $w_\alpha$ is constant and
+How does the density operator evolve in time? For a closed system, suppose each prepared state evolves under the same Hermitian Hamiltonian and the preparation weights $w_\alpha$ remain fixed. The state of the ensemble at time $t$ is then
 \begin{equation}
 \op\rho(t)=\sum_\alpha w_\alpha\ket{\alpha,t}\bra{\alpha,t}.
 \end{equation}
