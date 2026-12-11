@@ -1,6 +1,6 @@
 \section{Charge Transport from a Slowly Varying Hamiltonian}
 
-The Hall calculation used a two-dimensional Brillouin zone and a filled band. We now show that a one-dimensional lattice can exhibit the same integer geometry when a control parameter changes periodically in time. This provides an especially direct application of the Berry phase developed earlier.
+The Hall calculation used two periodic momentum coordinates. Now we use a periodic momentum and a periodic drive to obtain quantized charge transport in a one-dimensional lattice.
 
 \subsection*{1) Why a periodic drive creates a two-dimensional parameter space}
 
@@ -9,9 +9,9 @@ Consider a one-dimensional periodic chain with Bloch Hamiltonian $\op h(k,t)$. T
 \op h(k+2\pi,t)=\op h(k,t),\qquad
 \op h(k,t+T)=\op h(k,t).
 \end{equation}
-Assume a noninteracting spinless electron system with one completely occupied isolated lower band and a finite energy gap for every $(k,t)$. The Hamiltonian at the end of a cycle is identical to that at the start. Does that necessarily mean that no charge has moved across the sample? The following calculation shows why the answer is no.
+Assume a noninteracting spinless electron system with one completely occupied isolated lower band and a finite energy gap for every $(k,t)$. The Hamiltonian returns to its initial value after each period. Our question is how much charge crosses a cell boundary during that period.
 
-The crystal momentum runs around a circle, and the time parameter over a cycle also runs around a circle. The pair $(k,t)$ therefore forms a torus. This is a two-dimensional space of parameters, even though the lattice has only one spatial direction. The Berry connection components for the lower band are
+The crystal momentum runs around a circle, and the time parameter over a cycle also runs around a circle. The pair $(k,t)$ therefore forms a torus.  The Berry connection components for the lower band are
 \begin{equation}
 \mathcal A_{-,k}=\ii\braket{u_-}{\partial_k u_-},
 \qquad
@@ -36,7 +36,7 @@ The velocity formula, Eq.~\eqref{eq:topology-adiabatic-velocity}, was derived fo
 \langle v(k,t)\rangle=\frac1\hbar\partial_k E_-(k,t)
 -\mathcal F_{-,kt}(k,t).
 \end{equation}
-For a ring of $N$ cells of unit spacing, the total charge current across a cell boundary is the sum of electron velocities multiplied by $-e/N$. In the large-$N$ limit, $(1/N)\sum_k$ becomes $\int_{\mathrm{BZ}}\dd k/(2\pi)$. Therefore
+For a ring of $N$ cells of unit spacing, the current is the total charge times its average velocity per unit length. Each occupied state contributes $-e\langle v(k,t)\rangle/N$ to the current. In the large-$N$ limit, $(1/N)\sum_k$ becomes $\int_{\mathrm{BZ}}\dd k/(2\pi)$. Therefore
 \begin{equation}
 \begin{aligned}
 J(t)&=-e\int_{-\pi}^{\pi}\frac{\dd k}{2\pi}
@@ -49,9 +49,9 @@ The energy-derivative term integrates to zero at each instant because the band e
 \boxed{Q=\int_0^T J(t)\dd t=e C_{kt}.}
 \label{eq:thouless-pump}
 \end{equation}
-Here positive $Q$ means positive electric charge transported toward increasing cell index. Since an electron carries charge $-e$, $C_{kt}=+1$ corresponds to one electron transported in the negative direction across each cell boundary. This sign convention follows directly from our Berry-curvature definition. The result assumes a filled band and the adiabatic limit; a partially filled band or a finite-rate drive need not give an integer transported charge.
+Here positive $Q$ means positive electric charge transported toward increasing cell index. Since an electron carries charge $-e$, $C_{kt}=+1$ corresponds to one electron transported in the negative direction across each cell boundary. The filled-band adiabatic cycle therefore transports an integer multiple of the elementary charge.
 
-This is the Thouless pump. The current can vary continuously during the cycle, but its time integral is fixed by an integer. On a ring the density can return to its original value even though a nonzero net charge has circulated. This does not violate particle-number conservation.
+This is the Thouless pump. During the cycle the current varies continuously. Its integral counts the net charge circulated around the ring.
 
 \subsection*{3) Construct a gapped cycle in the Rice--Mele chain}
 
@@ -63,7 +63,7 @@ t_2(t)\sin k\,\sigma_y+\Delta(t)\sigma_z .
 \end{equation}
 This is the Rice--Mele model. Its energy gap can close only if all three coefficients vanish. For positive hoppings, $d_y=0$ requires $k=0$ or $\pi$. At $k=0$, $d_x=t_1+t_2>0$, so no closing occurs there. At $k=\pi$, $d_x=t_1-t_2$. Thus the gap closes precisely at $k=\pi$, $t_1-t_2=0$, $\Delta=0$.
 
-Let $\delta=(t_1-t_2)/2$ and choose a fixed positive average hopping $t_0$. We use this half-difference so that the hopping parametrization agrees with the companion experiment. We drive the model along the cycle
+Let $\delta=(t_1-t_2)/2$ and choose a fixed positive average hopping $t_0$. We vary the hopping imbalance and staggered potential along the cycle
 \begin{equation}
 \begin{aligned}
 \zeta(t)&=2\pi t/T,\qquad 0<R<t_0,\\
@@ -87,7 +87,7 @@ Both hoppings remain positive. The pair $(\delta,\Delta)$ traces a counterclockw
 \fill[blue!65!black] (0,-1.18) circle (.045) node[below right] {$3T/4$};
 \end{tikzpicture}
 \end{center}
-At the beginning $t_1>t_2$ and $\Delta=0$. Halfway through, $t_2>t_1$ and $\Delta=0$. At the intermediate points the staggered potential is nonzero. Thus the cycle passes between the two chiral SSH limits without closing the gap, by temporarily breaking chiral symmetry. The Chern number of the entire cycle does not require chiral symmetry.
+At the beginning $t_1>t_2$ and $\Delta=0$. Halfway through, $t_2>t_1$ and $\Delta=0$. At the intermediate points the staggered potential is nonzero. The staggered potential keeps the gap open as the hopping imbalance changes sign. The entire cycle defines a Chern number through its isolated lower band.
 
 \subsection*{4) Calculate the integer and its sign}
 
@@ -95,10 +95,10 @@ We can evaluate the pump Chern number by exactly the same signed north-pole coun
 
 Since both hoppings are positive, $d_x=d_y=0$ requires $k=\pi$ and $\delta(t)=0$. There are two times with $\delta=0$, namely $T/4$ and $3T/4$. Only at $T/4$ is $\Delta=+R>0$. Thus there is exactly one north-pole preimage.
 
-To determine its orientation, expand around $k=\pi$ and $t=T/4$. Write $\delta k=k-\pi$ and $\delta t=t-T/4$, and let $\omega=2\pi/T$. At this point $t_1=t_2=t_0$ and $\Delta=R$. To first order,
+To determine its orientation, expand around $k=\pi$ and $t=T/4$. Write $\delta k=k-\pi$ and $\delta t=t-T/4$, and let $\omega=2\pi/T$. At this point $t_1=t_2=t_0$ and $\Delta=R$. The leading Taylor terms are $\cos(\pi+\delta k)\simeq-1$, $\sin(\pi+\delta k)\simeq-\delta k$, $\cos(\pi/2+\omega\delta t)\simeq-\omega\delta t$ and $\sin(\pi/2+\omega\delta t)\simeq1$. Substituting these into the hopping amplitudes and Bloch vector gives
 \begin{equation}
 \begin{aligned}
-d_x&=t_1+t_2\cos k\simeq -2R\omega\,\delta t,\\
+d_x&=t_1+t_2\cos k\simeq 2\delta(t)\simeq-2R\omega\,\delta t,\\
 d_y&=t_2\sin k\simeq -t_0\,\delta k,\qquad
 d_z\simeq R .
 \end{aligned}
@@ -113,13 +113,13 @@ There is one covering with negative orientation, so
 \begin{equation}
 C_{kt}=-1,\qquad Q=-e .
 \end{equation}
-In our convention one electron is pumped toward increasing cell index per cycle. Reversing the drive reverses the orientation and the sign of the transported charge. A sufficiently small loop around a point away from the gap closing can instead be contracted continuously to a static Hamiltonian while preserving the gap. A static Hamiltonian has $\mathcal F_{-,kt}=0$, hence such a contractible loop pumps zero charge. The quantization is a property of the whole cycle, not of the winding of any instantaneous SSH Hamiltonian.
+In our convention one electron is pumped toward increasing cell index per cycle. Reversing the drive reverses the orientation and the sign of the transported charge. A sufficiently small loop around a point away from the gap closing can instead be contracted continuously to a static Hamiltonian while preserving the gap. A static Hamiltonian has $\mathcal F_{-,kt}=0$, hence such a contractible loop pumps zero charge. The integer therefore characterizes the entire closed cycle.
 
 \interactiveguide{IC-08-07}{Thouless pumping}{After calculating the integer for a gapped Rice--Mele cycle, vary the pump path and orientation. Compare the transported charge with the curvature integral, and check how gap closure disrupts quantization.}
 
 \section{Other Topological Phases and Present Perspective}
 
-\subsection*{1) What is common, and what differs?}
+\subsection*{1) Three examples of band topology}
 
 The SSH model, the Chern insulator and the Thouless pump are examples of a common idea: a family of gapped eigenstates over a closed parameter space may carry an integer or a quantized geometric phase. The particular parameter space and the symmetry constraints determine which invariant exists and what it predicts physically.
 
@@ -134,10 +134,10 @@ Thouless pump & $(k,t)$ torus & $C_{kt}$ & Quantized charge per adiabatic cycle 
 \bottomrule
 \end{tabular}
 \end{center}
-The energy gap matters because it makes a band or symmetry sector identifiable throughout the parameter space. A topological invariant cannot change continuously within the class of Hamiltonians for which it is defined. This does not mean that every local feature, every boundary energy, or every transport measurement is unaffected by arbitrary perturbations.
+The energy gap matters because it makes a band or symmetry sector identifiable throughout the parameter space. A topological invariant cannot change continuously within the class of Hamiltonians for which it is defined. 
 
 \subsection*{2) Symmetry-protected phases beyond these models}
 
-A different example is a two-dimensional electronic system with time-reversal symmetry. For spin-$\frac12$ electrons the time-reversal operator squares to minus the identity, so states at time-reversal-invariant momenta come in orthogonal Kramers pairs. In the quantum spin Hall phase the edges support counterpropagating Kramers-related modes. Their net charge Hall conductivity vanishes, unlike that of a Chern insulator, but the edges may still conduct. This phase is described by a $\mathbb Z_2$ invariant rather than the total Chern number. For a single Kramers pair, nonmagnetic, time-reversal-symmetric perturbations cannot cause direct elastic backscattering under the usual single-particle assumptions. The invariant and the protecting symmetry differ from those of the SSH chain~\cite{QiZhang2011}. Three-dimensional topological insulators similarly exhibit characteristic surface states.
+A different example is a two-dimensional electronic system with time-reversal symmetry. For spin-$\frac12$ electrons the time-reversal operator squares to minus the identity, so states at time-reversal-invariant momenta come in orthogonal Kramers pairs. In the quantum spin Hall phase the edges support counterpropagating Kramers-related modes. Their net charge Hall conductivity vanishes, and the counterpropagating edge modes carry current along the boundary. A $\mathbb Z_2$ invariant distinguishes this phase from an ordinary time-reversal-symmetric insulator. For a single Kramers pair, nonmagnetic, time-reversal-symmetric perturbations cannot cause direct elastic backscattering under the usual single-particle assumptions. The invariant and the protecting symmetry differ from those of the SSH chain~\cite{QiZhang2011}. Three-dimensional topological insulators similarly exhibit characteristic surface states.
 
-These examples are an introduction rather than an exhaustive classification. Interacting topological phases, topological superconductors, higher-order boundary states, driven systems and non-Hermitian spectra require further tools. When reading about one of these problems, start by identifying the Hilbert space, the Hamiltonian, the gap and the relevant symmetries. Then determine the parameter space of the eigenstates and the physical observable that the proposed invariant controls. The book \emph{A Short Course on Topological Insulators} provides further solvable models~\cite{Asboth2016}; the review by Qi and Zhang develops the connection to real materials and other symmetry classes~\cite{QiZhang2011}.
+Interacting topological phases, topological superconductors, higher-order boundary states, driven systems and non-Hermitian spectra require further tools. When reading about one of these problems, start by identifying the Hilbert space, the Hamiltonian, the gap and the relevant symmetries. Then determine the parameter space of the eigenstates and the physical observable that the proposed invariant controls. The book \emph{A Short Course on Topological Insulators} provides further solvable models~\cite{Asboth2016}; the review by Qi and Zhang develops the connection to real materials and other symmetry classes~\cite{QiZhang2011}.

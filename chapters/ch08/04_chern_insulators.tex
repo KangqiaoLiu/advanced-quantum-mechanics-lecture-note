@@ -4,7 +4,7 @@ The SSH model taught us to follow the eigenvectors over an entire Brillouin zone
 
 \subsection*{1) From a Berry phase around a small loop to Berry curvature}
 
-For a square lattice with cell spacings set to one, the two Bloch momenta $\vect k=(k_x,k_y)$ are independently periodic with period $2\pi$. The BZ is the square $[-\pi,\pi)\times[-\pi,\pi)$ with opposite sides identified. First identify the two vertical sides to make a cylinder; identifying its two ends gives a torus. This is the topology of the parameter space, not the shape of the physical sample.
+For a square lattice with cell spacings set to one, the two Bloch momenta $\vect k=(k_x,k_y)$ are independently periodic with period $2\pi$. The BZ is the square $[-\pi,\pi)\times[-\pi,\pi)$ with opposite sides identified. First identify the two vertical sides to make a cylinder; identifying its two ends gives a torus. The resulting torus is our momentum parameter space.
 
 At each $\vect k$, let an isolated nondegenerate band have normalized eigenket $\ket{u_\lambda(\vect k)}$:
 \begin{equation}
@@ -17,12 +17,12 @@ We use $\lambda$ for the band index and reserve $n$ for lattice cells. Recall fr
 \qquad
 \mathcal A_{\lambda,y}=\ii\braket{u_\lambda}{\partial_{k_y}u_\lambda}.
 \end{equation}
-These are not components of an electromagnetic vector potential in real space. They describe how the internal band eigenket changes with momentum.
+They describe the variation of the internal band eigenket with momentum.
 
-To understand their curvature, take a small rectangular loop, starting at $(k_x,k_y)$ and traversing first in the positive $k_x$ direction and then in the positive $k_y$ direction. The Berry phase is the sum of the line integrals along its four sides. To first order in the area $\delta k_x\delta k_y$ it is
+To understand their curvature, take a small rectangular loop, starting at $(k_x,k_y)$ and traversing first in the positive $k_x$ direction and then in the positive $k_y$ direction. The Berry phase is the sum of the line integrals along its four sides. Keeping the leading term proportional to the area $\delta k_x\delta k_y$, the four integrals give
 \begin{equation}
 \begin{aligned}
-\delta\gamma={}&
+\delta\gamma\simeq{}&
 \mathcal A_x(k_x,k_y)\delta k_x+
 \mathcal A_y(k_x+\delta k_x,k_y)\delta k_y\\
 &-\mathcal A_x(k_x,k_y+\delta k_y)\delta k_x
@@ -43,7 +43,7 @@ where we suppressed the band label on $\mathcal A$. This is the leading area ter
 \end{aligned}
 \label{eq:topology-curvature}
 \end{equation}
-The second line follows from the product rule: terms containing $\partial_{k_x}\partial_{k_y}\ket u$ cancel because mixed partial derivatives commute. This curvature is real, since the two inner products are conjugates. In band theory it is also often denoted $\Omega_\lambda(\vect k)$; here we keep $\mathcal F$ to match the earlier chapter.
+The second line follows from the product rule: terms containing $\partial_{k_x}\partial_{k_y}\ket u$ cancel because mixed partial derivatives commute. The two inner products are complex conjugates, so the curvature is real.
 
 Under the same gauge convention $\ket{u_\lambda'}=e^{-\ii\beta(\vect k)}\ket{u_\lambda}$, the connection changes by $+\partial_{k_i}\beta$; the two mixed derivatives of $\beta$ cancel in the curvature. Thus the curvature is independent of the phase choice. It is the Berry phase per infinitesimal oriented area in momentum space.
 
@@ -55,9 +55,9 @@ C_\lambda=\frac1{2\pi}\int_{\mathrm{BZ}}
 \mathcal F_{\lambda,k_xk_y}\,\dd k_x\dd k_y .
 \label{eq:chern-def}
 \end{equation}
-At first this looks like an arbitrary real number. We will see that it is an integer. There is a subtlety: if one could choose a single smooth periodic eigenket everywhere on the BZ, Stokes' theorem would force the integral to vanish because the torus has no boundary. Nonzero values are possible precisely because a globally smooth periodic eigenket need not exist, even though the eigenspace and curvature are smooth.
+To determine its possible values, we integrate the two derivatives in the curvature over the periodic momentum coordinates. We must first choose an eigenket gauge on the integration domain.
 
-Here is a useful proof. Cut the torus along a line of constant $k_y$, leaving a cylinder with $k_x$ periodic and $-\pi\le k_y\le\pi$. On this cylinder we can choose a smooth eigenket periodic in $k_x$. One way to construct it is to choose a smooth eigenket around the lower $k_x$ circle, removing any endpoint phase mismatch by a smoothly varying phase along that circle, and then transport this choice continuously in the $k_y$ direction. The nondegenerate gapped band ensures a smooth rank-one projector, so this continuation can be done without encountering a singular eigenspace. Periodicity in $k_x$ is retained. At the upper and lower edges of the cylinder the Hamiltonian and eigenspace agree, but the eigenkets may differ by a phase:
+Cut the torus at $k_y=\pi$, leaving a cylinder with $k_x$ periodic and $-\pi\le k_y\le\pi$. On this cylinder we can choose a smooth eigenket periodic in $k_x$. One way to construct it is to choose a smooth eigenket around the lower $k_x$ circle, removing any endpoint phase mismatch by a smoothly varying phase along that circle, and then transport this choice continuously in the $k_y$ direction. The isolated band supplies a smooth eigenspace along this continuation, and periodicity in $k_x$ is retained. At the upper and lower edges of the cylinder the Hamiltonian and eigenspace agree, but the eigenkets may differ by a phase:
 \begin{equation}
 \ket{u_\lambda(k_x,\pi)}
 =e^{-\ii\beta(k_x)}\ket{u_\lambda(k_x,-\pi)} .
@@ -78,7 +78,7 @@ The first bracket vanishes by periodicity. Since the relative phase $e^{-\ii\bet
 \begin{equation}
 \boxed{C_\lambda\in\mathbb Z.}
 \end{equation}
-The integer is called the first Chern number. Just as the SSH winding could not change while its loop avoided the origin, this integer cannot change under a continuous deformation that keeps the band isolated: the curvature integral varies continuously while its value is restricted to integers. Unlike the SSH winding, this Chern number does not require chiral symmetry.
+This integer is the first Chern number. It measures the winding of the phase relating the two ends of the cylinder. If $C_\lambda\ne0$, that phase mismatch cannot be removed by a smooth gauge periodic in both directions. Under a continuous deformation of an isolated band, the curvature integral varies continuously and therefore its integer value stays fixed.
 
 \subsection*{3) Calculate the curvature of a general two-band Hamiltonian}
 
@@ -96,7 +96,7 @@ e^{\ii\varphi}\sin\vartheta&-\cos\vartheta
 \end{equation}
 For the lower eigenvalue $-1$ the first row gives
 $(1+\cos\vartheta)u_A=-e^{-\ii\varphi}\sin\vartheta\,u_B$.
-Using the half-angle formulas, $u_A=-e^{-\ii\varphi}\tan(\vartheta/2)u_B$. Choose $u_B=\cos(\vartheta/2)$ real and normalize:
+For $\vartheta\ne\pi$, use $\sin\vartheta=2\sin(\vartheta/2)\cos(\vartheta/2)$ and $1+\cos\vartheta=2\cos^2(\vartheta/2)$. This gives $u_A=-e^{-\ii\varphi}\tan(\vartheta/2)u_B$. Normalization fixes $|u_B|=\cos(\vartheta/2)$. Choosing its phase to be zero yields
 \begin{equation}
 \ket{u_-}=
 \begin{pmatrix}
@@ -104,7 +104,7 @@ Using the half-angle formulas, $u_A=-e^{-\ii\varphi}\tan(\vartheta/2)u_B$. Choos
 \cos(\vartheta/2)
 \end{pmatrix}.
 \end{equation}
-The second row is also satisfied, since $\sin\vartheta\sin(\vartheta/2)+\cos\vartheta\cos(\vartheta/2)=\cos(\vartheta/2)$. This gauge is smooth at the north pole but not at the south pole, where $\varphi$ is undefined and the first component retains its phase.
+Substituting into the second row gives $-\sin\vartheta\sin(\vartheta/2)-\cos\vartheta\cos(\vartheta/2)=-\cos(\vartheta/2)$, as required. The gauge extends smoothly to the north pole $\vartheta=0$.
 
 Compute the connection in the spherical parameters first:
 \begin{equation}
@@ -115,7 +115,8 @@ Compute the connection in the spherical parameters first:
 &=\begin{pmatrix}\ii e^{-\ii\varphi}\sin(\vartheta/2)\\0\end{pmatrix},\\
 \mathcal A_{-,\vartheta}
 &=\ii\,\frac{\sin(\vartheta/2)\cos(\vartheta/2)-\cos(\vartheta/2)\sin(\vartheta/2)}2=0,\\
-\mathcal A_{-,\varphi}&=\sin^2(\vartheta/2)=\frac{1-\cos\vartheta}{2}.
+\mathcal A_{-,\varphi}&=\ii(-e^{\ii\varphi}\sin(\vartheta/2))(\ii e^{-\ii\varphi}\sin(\vartheta/2))\\
+&=\sin^2(\vartheta/2)=\frac{1-\cos\vartheta}{2}.
 \end{aligned}
 \end{equation}
 The curvature is
@@ -124,7 +125,7 @@ The curvature is
 =\partial_\vartheta\mathcal A_{-,\varphi}-\partial_\varphi\mathcal A_{-,\vartheta}
 =\tfrac12\sin\vartheta.
 \end{equation}
-This is half the area element of a unit sphere. The result extends smoothly through the poles even when a particular angle or gauge does not.
+This is half the area element of a unit sphere. 
 
 Now use the chain rule to change the two parameters back to $k_x,k_y$. Since $\mathcal A_{-,k_i}=\mathcal A_{-,\varphi}\partial_{k_i}\varphi$, differentiating and subtracting cancels the mixed second derivatives of $\varphi$ and gives
 \begin{equation}
@@ -151,7 +152,12 @@ Applying the chain rule to the two momentum derivatives of $\vect n$ gives exact
 {2|\vect d|^3}.}
 \label{eq:chern-twoband}
 \end{equation}
-For the last equality differentiate $\vect n=\vect d/|\vect d|$. Every derivative term proportional to $\vect d$ drops out of the scalar triple product, leaving three factors of $1/|\vect d|$. This expression can be used without choosing any eigenvector gauge. The upper-band curvature has the opposite sign, as follows by using the orthogonal eigenket $(\cos(\vartheta/2),e^{\ii\varphi}\sin(\vartheta/2))^{\mathsf T}$.
+For the last equality, use
+\begin{equation}
+\partial_{k_i}\vect n=\frac{\partial_{k_i}\vect d}{|\vect d|}
+-\frac{\vect d\,\partial_{k_i}|\vect d|}{|\vect d|^2}.
+\end{equation}
+The scalar triple product vanishes whenever two of its vectors are parallel to $\vect d$, leaving the term with denominator $|\vect d|^3$. This formula gives the curvature directly from the Hamiltonian coefficients.
 
 The lower-band Chern number is thus the signed spherical area swept by $\vect n(\vect k)$ divided by $4\pi$, the area of the unit sphere:
 \begin{equation}
@@ -168,24 +174,24 @@ We now need a concrete Hamiltonian for which the vector $\vect n$ can cover the 
 (M+\cos k_x+\cos k_y)\sigma_z .
 \label{eq:q-w-z}
 \end{equation}
-The real parameter $M$ changes the $z$ component of the Bloch vector. This is a lattice model rather than a continuum Dirac equation. One can construct it using an on-site matrix $M\sigma_z$ and nearest-neighbor hopping matrices $(\sigma_z+\ii\sigma_x)/2$ along positive $x$ and $(\sigma_z+\ii\sigma_y)/2$ along positive $y$, with the adjoints along the reverse directions. In the Fourier convention of the SSH model a forward hopping matrix is multiplied by $e^{-\ii k_i}$. For example, along $x$ the sum of forward and reverse contributions is
+The real parameter $M$ changes the $z$ component of the Bloch vector. One can construct it using an on-site matrix $M\sigma_z$ and nearest-neighbor hopping matrices $(\sigma_z+\ii\sigma_x)/2$ along positive $x$ and $(\sigma_z+\ii\sigma_y)/2$ along positive $y$, with the adjoints along the reverse directions. In the Fourier convention of the SSH model a forward hopping matrix is multiplied by $e^{-\ii k_i}$. For example, along $x$ the sum of forward and reverse contributions is
 \begin{equation}
 \frac{\sigma_z+\ii\sigma_x}{2}e^{-\ii k_x}
 +\frac{\sigma_z-\ii\sigma_x}{2}e^{\ii k_x}
 =\sigma_z\cos k_x+\sigma_x\sin k_x .
 \end{equation}
-The $y$ direction gives the other sine and cosine terms in the same way. The two orbital components need not represent real electron spin. The two energies are $\pm|\vect d|$, so the gap closes only if all three components of $\vect d$ vanish simultaneously. The sine terms vanish only at $k_x,k_y=0$ or $\pi$ modulo $2\pi$. Substituting these four points into $d_z$ gives $M+2,M,M,M-2$, respectively. The only possible transitions therefore occur at $M=-2,0,2$.
+The $y$ direction gives the other sine and cosine terms in the same way. The two energies are $\pm|\vect d|$, so the gap closes only if all three components of $\vect d$ vanish simultaneously. The sine terms vanish only at $k_x,k_y=0$ or $\pi$ modulo $2\pi$. Substituting these four points into $d_z$ gives $M+2,M,M,M-2$, respectively. The only possible transitions therefore occur at $M=-2,0,2$.
 
-We can compute $C_-$ without integrating a complicated function. Return to the lower-band eigenket in spherical coordinates. Multiplying that eigenket by $e^{\ii\varphi}$ gives a different gauge, which is smooth at the south pole rather than the north pole:
+We will compute $C_-$ by counting the winding of the Bloch vector around the north pole. Return to the lower-band eigenket in spherical coordinates. Multiplying that eigenket by $e^{\ii\varphi}$ gives a different gauge, which is smooth at the south pole rather than the north pole:
 \begin{equation}
 \ket{u_-^{\mathrm S}}=
 \begin{pmatrix}-\sin(\vartheta/2)\\e^{\ii\varphi}\cos(\vartheta/2)\end{pmatrix},
 \qquad
 \mathcal A_{-,\varphi}^{\mathrm S}=-\cos^2(\vartheta/2).
 \end{equation}
-The connection follows from the gauge transformation by $\beta=-\varphi$. Near the north pole $\vartheta=0$, the corresponding line integral is approximately $-\oint\dd\varphi$. This gauge is otherwise smooth. We can therefore use it on the momentum torus after removing a tiny disk around each momentum that maps to the north pole. Stokes' theorem gives the curvature flux as a sum of integrals around the disk boundaries. Each boundary is oriented clockwise because it surrounds a hole in the remaining surface.
+The connection follows from the gauge transformation by $\beta=-\varphi$. At the north pole $\vartheta=0$ the phase of the second component depends on $\varphi$. This is the singular point of this gauge. Near that point $\mathcal A^{\mathrm S}\cdot\dd\vect k\simeq-\dd\varphi$. We can therefore use it on the momentum torus after removing a tiny disk around each momentum that maps to the north pole. Stokes' theorem gives the curvature flux as a sum of integrals around the disk boundaries. Each boundary is oriented clockwise because it surrounds a hole in the remaining surface.
 
-For a small counterclockwise circle around one removed momentum, the angle $\varphi$ changes by $+2\pi$ or $-2\pi$ if $(n_x,n_y)$ winds once positively or negatively, respectively. The disk boundary has the opposite orientation, and $\mathcal A^{\mathrm S}\simeq-\dd\varphi$, so the flux contribution is $+2\pi$ or $-2\pi$, respectively. As the disks shrink, the omitted curvature flux tends to zero because the band is gapped and its curvature is finite. It follows that $C_-$ is the signed count of north-pole preimages. No half-integer contribution needs to be assigned to an isolated continuum cone.
+For a small counterclockwise circle around one removed momentum, the angle $\varphi$ changes by $+2\pi$ or $-2\pi$ if $(n_x,n_y)$ winds once positively or negatively, respectively. The disk boundary has the opposite orientation, and $\mathcal A^{\mathrm S}\simeq-\dd\varphi$, so the flux contribution is $+2\pi$ or $-2\pi$, respectively. As the disks shrink, the omitted curvature flux tends to zero because the band is gapped and its curvature is finite. It follows that $C_-$ is the signed count of north-pole preimages.
 
 The north-pole preimages require $d_x=d_y=0$ and $d_z>0$. Near a regular preimage the determinant of the derivative of $(n_x,n_y)$ with respect to $(k_x,k_y)$ tells us the orientation: a positive determinant preserves the orientation of a small loop and a negative determinant reverses it.
 
@@ -216,7 +222,7 @@ Only columns with positive mass contribute. When $M<-2$ there are no positive ma
 \end{cases}}
 \label{eq:q-w-z-phase}
 \end{equation}
-The invariant is not defined at the three gap-closing values. Writing the contribution weight as $(1+\operatorname{sgn}m)/2$, which equals one for positive $m$ and zero for negative $m$ and the fact that the four orientation signs sum to zero, we can also write
+The three gap-closing values separate the four gapped phases. Since $(1+\operatorname{sgn}m)/2$ selects the positive masses and the four orientation signs sum to zero, we can equivalently write
 \begin{equation}
 C_-=\tfrac12[\operatorname{sgn}(M+2)-2\operatorname{sgn}(M)+\operatorname{sgn}(M-2)].
 \end{equation}
@@ -237,37 +243,71 @@ For an independent check, insert $\vect d$ directly into Eq.~\eqref{eq:chern-two
 \frac{\cos k_x+\cos k_y+M\cos k_x\cos k_y}
 {2[\sin^2k_x+\sin^2k_y+(M+\cos k_x+\cos k_y)^2]^{3/2}} .
 \end{equation}
-Numerically integrating this function provides a check of the analytic phase diagram. The gap closing and the change in the Chern number are two descriptions of the same phase transition. The Haldane model provides another example of a quantum Hall phase without a net external magnetic field~\cite{Haldane1988}.
+Numerically integrating this function provides a check of the analytic phase diagram. The gap closing and the change in the Chern number are two descriptions of the same phase transition.
 
 \interactiveguide{IC-08-06}{Chern insulator phase diagram}{After calculating the four momentum-point contributions, scan the mass parameter. Compare bulk gap closings and the numerical curvature integral with the analytic Chern numbers.}
 
 \subsection*{5) From band geometry to a velocity response}
 
-We next explain how Berry curvature enters an observable rather than simply quoting the quantized Hall formula. We need a first-order correction to the adiabatic approximation from the quantum-dynamics chapter. Let a Bloch Hamiltonian depend on slowly changing parameters, and follow an isolated band $\lambda$. At one instant choose a local phase for $\ket{u_\lambda}$ satisfying $\braket{u_\lambda}{\dot u_\lambda}=0$ (the parallel-transport gauge along the time path). The Berry phase is not absent globally; this choice merely simplifies the local calculation. Write the evolving state as
+To connect the Chern number to a current, we first calculate the velocity of a state following a slowly varying Hamiltonian. We need the first-order correction to the adiabatic state from the quantum-dynamics chapter. Let a Bloch Hamiltonian depend on slowly changing parameters, and follow an isolated band $\lambda$. Along the time path choose the phase $\ket{u_\lambda'}=e^{-\ii\beta(t)}\ket{u_\lambda}$ with $\dot\beta=-\mathcal A_{\lambda,t}$. The transformed connection vanishes, so $\braket{u_\lambda'}{\dot u_\lambda'}=0$. We use this phase choice below and drop the prime. Write the evolving state as
 \begin{equation}
 \ket{\psi(t)}=e^{-\frac{\ii}{\hbar}\int^t E_\lambda(t')\dd t'}
 \bigl(\ket{u_\lambda(t)}+\ket{\delta u_\lambda(t)}\bigr),
 \qquad \braket{u_\lambda}{\delta u_\lambda}=0.
 \end{equation}
-Here $\ket{\delta u_\lambda}$ is of first order in the rate of parameter variation. Substituting into the Schr\"odinger equation and retaining terms through first order gives
+Here $\ket{\delta u_\lambda}$ is the correction of first order in the drive rate. For a smooth drive with characteristic rate $\epsilon$, its time derivative is of order $\epsilon^2$ in the adiabatic response. Insert the state into the Schr\"odinger equation and cancel the common dynamical phase:
+\begin{equation}
+E_\lambda(\ket{u_\lambda}+\ket{\delta u_\lambda})
++\ii\hbar(\ket{\dot u_\lambda}+\ket{\delta\dot u_\lambda})
+=\op h(\ket{u_\lambda}+\ket{\delta u_\lambda}).
+\end{equation}
+Using $\op h\ket{u_\lambda}=E_\lambda\ket{u_\lambda}$ and keeping first-order terms gives
 \begin{equation}
 (\op h-E_\lambda)\ket{\delta u_\lambda}
 =\ii\hbar\ket{\dot u_\lambda}.
 \end{equation}
-Indeed, the derivative of the dynamical phase produces $E_\lambda$ times both kets; the zeroth-order eigenvalue terms cancel, and the derivative of the first-order correction is of second order for a smooth slow drive. We assume the adiabatic response, with no initial transient interband coherence. Project onto the other instantaneous eigenstates $\ket{u_\mu}$ to find
+For the adiabatic response, with the drive switched on smoothly, expand $\ket{\delta u_\lambda}$ in the other instantaneous eigenstates. Projection onto $\bra{u_\mu}$ gives
+\begin{equation}
+(E_\mu-E_\lambda)\braket{u_\mu}{\delta u_\lambda}
+=\ii\hbar\braket{u_\mu}{\dot u_\lambda}\quad(\mu\ne\lambda).
+\end{equation}
+Dividing by the energy difference and reconstructing the ket yields
 \begin{equation}
 \ket{\delta u_\lambda}
 =\ii\hbar\sum_{\mu\ne\lambda}
 \ket{u_\mu}\frac{\braket{u_\mu}{\dot u_\lambda}}{E_\mu-E_\lambda}.
 \end{equation}
-Although this correction tends to zero with the drive rate, it produces the leading geometric contribution to the velocity.
+We now use this correction to calculate the velocity.
 
-In the cell-position convention the velocity along direction $i$ is $\op v_i=\hbar^{-1}\partial_{k_i}\op h$. For example, in momentum representation the cell-position operator is $\ii\partial_{k_i}$, and $(\ii/\hbar)[\op h,\ii\partial_{k_i}]=\hbar^{-1}\partial_{k_i}\op h$. We calculate the expectation to first order:
+Use the cell position as the lattice position. For a wave packet with internal momentum-space coefficients $f(\vect k)$, the position acts as $\op x_i f=\ii\partial_{k_i}f$. This follows from Fourier transformation: $\ii\partial_{k_i}e^{-\ii\vect k\cdot\vect r}=r_i e^{-\ii\vect k\cdot\vect r}$. The Heisenberg equation then gives the velocity operator. Acting on $f$,
+\begin{equation}
+\begin{aligned}
+[\op h,\op x_i]f
+&=\ii h\,\partial_{k_i}f-\ii\partial_{k_i}(hf)\\
+&=-\ii(\partial_{k_i}h)f,\qquad
+\op v_i=\frac{\ii}{\hbar}[\op h,\op x_i]
+=\frac1\hbar\partial_{k_i}\op h .
+\end{aligned}
+\end{equation}
+Using the corrected adiabatic state, calculate the expectation through first order:
 \begin{equation}
 \langle v_i\rangle=\hbar^{-1}\mel{u_\lambda}{\partial_{k_i}\op h}{u_\lambda}
 +\frac2\hbar\operatorname{Re}\mel{u_\lambda}{\partial_{k_i}\op h}{\delta u_\lambda}.
 \end{equation}
-Differentiate the eigenvalue equation and project onto eigenstates. For the diagonal and off-diagonal matrix elements this gives, respectively,
+To evaluate these matrix elements, differentiate the bra eigenvalue equation:
+\begin{equation}
+\bra{\partial_{k_i}u_\lambda}\op h+
+\bra{u_\lambda}\partial_{k_i}\op h
+=(\partial_{k_i}E_\lambda)\bra{u_\lambda}
++E_\lambda\bra{\partial_{k_i}u_\lambda}.
+\end{equation}
+Multiply from the right by $\ket{u_\mu}$ and use $\op h\ket{u_\mu}=E_\mu\ket{u_\mu}$:
+\begin{equation}
+\mel{u_\lambda}{\partial_{k_i}\op h}{u_\mu}
+=(\partial_{k_i}E_\lambda)\delta_{\lambda\mu}
++(E_\lambda-E_\mu)\braket{\partial_{k_i}u_\lambda}{u_\mu}.
+\end{equation}
+The diagonal and off-diagonal cases are
 \begin{equation}
 \begin{aligned}
 \mel{u_\lambda}{\partial_{k_i}\op h}{u_\lambda}
@@ -277,7 +317,7 @@ Differentiate the eigenvalue equation and project onto eigenstates. For the diag
 \quad(\mu\ne\lambda).
 \end{aligned}
 \end{equation}
-For the second equality differentiate the bra eigenvalue equation $\bra{u_\lambda}\op h=E_\lambda\bra{u_\lambda}$ and multiply on the right by $\ket{u_\mu}$. Substituting the correction cancels the energy denominators:
+Substituting the correction cancels the energy denominators:
 \begin{equation}
 \begin{aligned}
 \frac2\hbar\operatorname{Re}\mel{u_\lambda}{\partial_{k_i}\op h}{\delta u_\lambda}
@@ -326,8 +366,8 @@ The group-velocity contribution vanishes because the integral of a derivative of
 \boxed{\sigma_{yx}\equiv j_y/\mathcal E_x=\frac{e^2}{h}\sum_{\lambda\in\mathrm{occupied}}C_\lambda,
 \qquad \sigma_{xy}=-\sigma_{yx}.}
 \end{equation}
-Here the first tensor index is the current direction and the second the electric-field direction. Different Berry-curvature or Hall orientation conventions may reverse the written sign. This is the clean, noninteracting, filled-band adiabatic form of the TKNN result~\cite{TKNN1982}.
+Here the first tensor index is the current direction and the second the electric-field direction. This is the clean, noninteracting, filled-band adiabatic form of the TKNN result~\cite{TKNN1982}.
 
-The corresponding boundary statement is that an interface between gapped two-dimensional phases carries a net number of chiral channels fixed by the difference of their Chern numbers. For an interface with vacuum, $|C|=1$ means one net chiral channel. Unlike the SSH end state, which is a localized discrete level, such a channel disperses with momentum along the edge and connects the lower and upper bulk bands. A full proof of this two-dimensional bulk--boundary theorem is beyond our introductory models~\cite{QiZhang2011}. Its physical content is that a local boundary perturbation cannot remove the net chirality while the bulk gap and the assumptions of the invariant remain intact.
+The corresponding boundary statement is that an interface between gapped two-dimensional phases carries a net number of chiral channels fixed by the difference of their Chern numbers. For an interface with vacuum, $|C|=1$ means one net chiral channel. Such a channel is localized perpendicular to the edge and disperses along the edge, connecting the lower and upper bulk bands. The two-dimensional bulk--boundary correspondence relates this net chirality to the Chern number~\cite{QiZhang2011}.
 
 We will now use the same curvature and velocity calculation to understand quantized transport in a one-dimensional system whose parameters change in time.

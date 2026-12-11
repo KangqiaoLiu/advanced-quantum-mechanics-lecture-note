@@ -5,17 +5,17 @@ We now choose a concrete two-orbital Hamiltonian. The Su--Schrieffer--Heeger (SS
 
 \subsection*{1) Real-space Hamiltonian and the unit cell}
 
-Each cell $n$ contains sites $A_n$ and $B_n$, with localized states $\ket{n,A}$ and $\ket{n,B}$. The hopping $t_1$ connects $A_n$ to $B_n$ within a cell, and $t_2$ connects $B_n$ to $A_{n+1}$ between cells. We take $t_1,t_2$ real and nonnegative. Unlike the one-orbital example, we choose positive matrix elements here; this is the SSH sign convention used throughout the chapter. In second quantization,
+Each cell $n$ contains sites $A_n$ and $B_n$, with localized states $\ket{n,A}$ and $\ket{n,B}$. The hopping $t_1$ connects $A_n$ to $B_n$ within a cell, and $t_2$ connects $B_n$ to $A_{n+1}$ between cells. We take $t_1,t_2$ real and nonnegative. We use positive hopping matrix elements for the SSH model. In second quantization,
 \begin{equation}
 \op H=\sum_n(t_1\op a_n^\dagger\op b_n+t_2\op a_{n+1}^\dagger\op b_n+\mathrm{h.c.}).
 \label{eq:ssh-real}
 \end{equation}
-Here $\op a_n,\op b_n$ annihilate a particle on $A_n,B_n$, respectively; h.c.\ adds the Hermitian conjugates of both terms. The one-particle Hamiltonian is
+Here $\op a_n,\op b_n$ annihilate a particle on $A_n,B_n$, respectively. The abbreviation h.c.\ denotes the reverse hopping terms $t_1\op b_n^\dagger\op a_n+t_2\op b_n^\dagger\op a_{n+1}$. The one-particle Hamiltonian is
 \begin{equation}
 \op H=\sum_n\bigl(t_1\ket{n,A}\bra{n,B}
 +t_2\ket{n+1,A}\bra{n,B}+\mathrm{h.c.}\bigr)
 \end{equation}
-on the one-particle sector. Both forms describe the same hopping processes. The model will be used for noninteracting spinless electrons when discussing filling and charge transport.
+on the one-particle sector. Both forms describe the same hopping processes.
 
 \begin{center}
 \begin{tikzpicture}[x=1.08cm,y=1cm,>=Latex]
@@ -34,11 +34,20 @@ on the one-particle sector. Both forms describe the same hopping processes. The 
 \end{center}
 The boxes define the unit-cell convention. The last illustrated cell represents the end of a chain; for the bulk calculation we also connect $B_N$ to $A_1$. Later we remove precisely that bond when discussing the open chain.
 
-For the remaining sections measure distance in units of the cell spacing $a$, so that $a=1$ and $k$ denotes the dimensionless crystal wavevector $ka$ of the previous section. Thus the BZ is $[-\pi,\pi)$, and the allowed momenta on a ring are $k=2\pi m/N$ modulo $2\pi$. This convention also applies in the two-dimensional examples.
+We use the cell spacing as the unit of length, setting $a=1$ from here onward. The BZ is $[-\pi,\pi)$, with momenta $k=2\pi m/N$ modulo $2\pi$.
 
 \subsection*{2) Derive the Bloch Hamiltonian before using it}
 
-The Bloch states from the previous section are $\ket{k,A}=N^{-1/2}\sum_n e^{\ii kn}\ket{n,A}$ and similarly for $B$. By $\ket{k,A}=\op a_k^\dagger\ket0$, the corresponding creation operator is $\op a_k^\dagger=N^{-1/2}\sum_n e^{\ii kn}\op a_n^\dagger$. Taking its adjoint and using Fourier orthogonality, Eq.~\eqref{eq:topology-fourier-orthogonality}, gives the inverse transforms
+The Bloch states from the previous section are $\ket{k,A}=N^{-1/2}\sum_n e^{\ii kn}\ket{n,A}$ and similarly for $B$. By $\ket{k,A}=\op a_k^\dagger\ket0$, the corresponding creation operator is $\op a_k^\dagger=N^{-1/2}\sum_n e^{\ii kn}\op a_n^\dagger$. The same change of basis defines the momentum-mode operators throughout Fock space. Take the adjoint and then invert the Fourier transform:
+\begin{equation}
+\begin{aligned}
+\op a_k&=\frac1{\sqrt N}\sum_m e^{-\ii km}\op a_m,\\
+\frac1{\sqrt N}\sum_k e^{\ii kn}\op a_k
+&=\sum_m\left(\frac1N\sum_k e^{\ii k(n-m)}\right)\op a_m
+=\op a_n .
+\end{aligned}
+\end{equation}
+The factor in parentheses is $\delta_{nm}$ for cells within one period. Applying the same calculation to $\op b_k$ and taking adjoints gives
 \begin{equation}
 \begin{aligned}
 \op a_n&=\frac1{\sqrt N}\sum_k e^{\ii kn}\op a_k,&
@@ -83,7 +92,7 @@ Comparing with the Pauli-matrix expansion from the previous section,
 \begin{equation}
 d_x=t_1+t_2\cos k,\qquad d_y=t_2\sin k,\qquad d_z=d_0=0 .
 \end{equation}
-In particular $q=d_x-\ii d_y$. This relation fixes the sign of the winding and of the eigenvector phase later.
+In particular $q=d_x-\ii d_y$.
 
 \subsection*{3) Energy bands and the gap}
 
@@ -104,13 +113,13 @@ Thus
 \begin{equation}
 \boxed{E_\pm(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k}.}
 \end{equation}
-For nonnegative hoppings the smallest value of $|q|$ is at $k=\pi$ (or all $k$ when one hopping vanishes). There $q=t_1-t_2$, so the band gap is $2|t_1-t_2|$. If $t_1=t_2>0$ the two bands touch at $k=\pi$; if both vanish the entire spectrum is zero.
+The minimum occurs at $k=\pi$, where $\cos k=-1$ and $q=t_1-t_2$. Hence the bulk gap is $2|t_1-t_2|$. The transition between the two dimerized regimes occurs at $t_1=t_2>0$, where the gap closes at $k=\pi$.
 
-Notice that exchanging $t_1$ and $t_2$ does not change the dispersion. The two insulating systems $(t_1,t_2)=(2t,t)$ and $(t,2t)$ have identical bands for any $t>0$. Yet, as we will see, they have different boundary states for the specified termination. The energy bands by themselves cannot explain that difference.
+The two insulating systems $(t_1,t_2)=(2t,t)$ and $(t,2t)$ have identical dispersions. To distinguish them, we will examine the direction of $\vect d(k)$.
 
 \subsection*{4) Chiral symmetry constrains the Bloch vector}
 
-The two orbital types form two sublattices, meaning all $A$ sites and all $B$ sites. The operator $\Gamma=\sigma_z$ assigns sign $+1$ to $A$ and $-1$ to $B$. It is Hermitian and $\Gamma^2=\mathbf1_2$. Multiplication gives
+The two orbital types form two sublattices: all $A$ sites and all $B$ sites. Every hopping connects opposite sublattices. To express this property as an operator relation, introduce $\Gamma=\sigma_z$, which multiplies $A$ amplitudes by $+1$ and $B$ amplitudes by $-1$. It is Hermitian and $\Gamma^2=\mathbf1_2$. Multiplication gives
 \begin{equation}
 \Gamma h(k)\Gamma
 =\begin{pmatrix}1&0\\0&-1\end{pmatrix}
@@ -147,7 +156,7 @@ The center is $(t_1,0)$ and the radius is $t_2$. The circle is traversed counter
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-The winding number measures how many times the vector turns around the origin. To express that mathematically, write $d_x+\ii d_y=|q|e^{\ii\varphi(k)}$ with a continuously followed angle $\varphi(k)$, not an angle reset to the principal branch at every point. This is possible along the interval as long as $|q|>0$. Because the complex number at $k=\pi$ equals that at $k=-\pi$, their angles differ by an integer multiple of $2\pi$:
+The winding number measures how many times the vector turns around the origin. To express that mathematically, write $d_x+\ii d_y=|q|e^{\ii\varphi(k)}$ with an angle $\varphi(k)$ followed continuously as $k$ increases. This is possible along the interval as long as $|q|>0$. Because the complex number at $k=\pi$ equals that at $k=-\pi$, their angles differ by an integer multiple of $2\pi$:
 \begin{equation}
 e^{\ii[\varphi(\pi)-\varphi(-\pi)]}=1,\qquad
 \varphi(\pi)-\varphi(-\pi)=2\pi\nu,\quad \nu\in\mathbb Z.
@@ -160,7 +169,7 @@ Equivalently,
 \end{equation}
 One can see the two values without a drawing: if $t_1>t_2$, continuously reduce $t_2$ to zero and the loop becomes a point without crossing zero. If $t_2>t_1$, continuously reduce $t_1$ to zero and the loop becomes $t_2e^{\ii k}$, whose angle increases by $2\pi$. Along either deformation the integer changes continuously and so must stay constant. At $t_1=t_2$ the loop passes through zero, where the angle ceases to exist and the bands touch. This is why the winding can distinguish gapped regions even when their energies look alike.
 
-The invariant is defined for the chosen unit cell and orbital basis. Moving an orbital to a neighboring cell changes its momentum-dependent basis phase and can change the winding; the boundary comparison must use the same unit-cell convention. A phase change of an eigenket at fixed basis is a separate gauge freedom.
+We keep the unit cell fixed as in Eq.~\eqref{eq:ssh-real}. The winding is defined relative to this choice.
 
 \interactiveguide{IC-08-02}{SSH bands and winding}{After deriving the Bloch matrix and winding number, vary the two hopping amplitudes. Watch the gap close and reopen, and trace the complex winding curve before comparing open-boundary spectra.}
 
@@ -192,6 +201,6 @@ Integrating over the closed BZ gives the Zak phase, i.e.\ the Berry phase of a o
 \boxed{\gamma_{\mathrm{Zak}}=\oint_{\mathrm{BZ}}\mathcal A_-(k)\dd k
 =\tfrac12[\varphi(\pi)-\varphi(-\pi)]=\pi\nu\pmod{2\pi}.}
 \end{equation}
-With the gauge convention of the Berry-phase chapter, $\ket{u_-'}=e^{-\ii\beta(k)}\ket{u_-}$, the connection changes by $+\partial_k\beta$; a single-valued periodic eigenket phase changes the integral only by a multiple of $2\pi$. The Zak phase here is calculated in the fixed cell-orbital basis, not including an additional physical orbital-position embedding. The relation to polarization in a real crystal requires specifying that embedding and the origin. The winding integer contains more information than the phase modulo $2\pi$.
+With the gauge convention of the Berry-phase chapter, $\ket{u_-'}=e^{-\ii\beta(k)}\ket{u_-}$, the connection changes by $+\partial_k\beta$; a single-valued periodic eigenket phase changes the integral only by a multiple of $2\pi$. This Zak phase uses the fixed cell-orbital basis. It is $0$ or $\pi$ modulo $2\pi$ in the two gapped regimes.
 
 We have found two distinct bulk phases. The next physical question is whether this difference can be detected without calculating a Berry phase. Opening the ring will give an explicit answer.

@@ -1,9 +1,9 @@
 % Teaching route: from the previously derived many-particle Hamiltonian and Berry phase.
 \section{From a Periodic Chain to Energy Bands}
 
-In the previous chapter we learned to express a Hamiltonian using creation and annihilation operators. In this chapter we use that language to understand a remarkable property of solids: two systems can both have an insulating bulk, yet one can have boundary states inside the bulk energy gap and the other need not. In two dimensions, the quantum Hall effect provides a particularly important example: the transverse conductance of a filled band can be an integer multiple of $e^2/h$, where $e>0$ is the elementary charge and $h=2\pi\hbar$~\cite{TKNN1982,QiZhang2011}. Why should an electrical response be an integer, and why does the boundary know about the bulk?
+Consider two insulating chains built from the same orbitals, with the same bulk energy bands. We will see that one of them can support states at its ends inside the bulk energy gap. Our aim is to understand how the bulk Hamiltonian predicts these boundary states.
 
-Our route to an answer begins with a one-dimensional lattice. We first reduce its large Hamiltonian to small matrices using translation symmetry. We then examine not only the eigenvalues of these matrices, but also how their eigenvectors change across momentum space. The Berry phase from the quantum-dynamics chapter will give us a way to characterize this change. Finally we will calculate boundary wavefunctions and connect the same geometry to electrical transport.
+In the previous chapter we expressed many-particle Hamiltonians using creation and annihilation operators. We now apply that language to a lattice of regularly spaced orbitals. Translation symmetry will give us small Hamiltonian matrices labeled by crystal momentum. The Berry phase introduced in the quantum-dynamics chapter will help us characterize the eigenstates of those matrices across the entire momentum space. We will first solve a one-dimensional chain and then extend the construction to two-dimensional Hall transport.
 
 \subsection*{1) A one-orbital chain: what does hopping mean?}
 
@@ -15,7 +15,7 @@ The term $\ket{n+1}\bra n$ moves the particle from $n$ to $n+1$; its adjoint mov
 \begin{equation}
 \op H\ket n=-t(\ket{n+1}+\ket{n-1}).
 \end{equation}
-Thus a localized site is generally not an energy eigenstate. We want a superposition whose shape is unchanged by this action.
+The Hamiltonian moves the amplitude to neighboring sites. To find an energy eigenstate, we seek a superposition that is multiplied by a single scalar under this action.
 
 \begin{center}
 \begin{tikzpicture}[x=1.15cm,y=1cm,>=Latex]
@@ -44,7 +44,7 @@ Equating coefficients yields $c_{n-1}=e^{-\ii ka}c_n$, or $c_n=e^{\ii ka}c_{n-1}
 \qquad k=\frac{2\pi m}{Na},\quad m=0,\ldots,N-1.}
 \label{eq:topology-bloch-ket}
 \end{equation}
-Here $k$ is the crystal wavevector; $\hbar k$ is called crystal momentum. It labels the phase acquired between cells, not necessarily the mechanical momentum of the particle. The translation eigenvalue has a minus sign because translation acts on the site kets rather than shifting the argument of a coefficient in the same direction.
+Here $k$ is the crystal wavevector; $\hbar k$ is called crystal momentum. It determines the relative phase $e^{\ii ka}$ between neighboring cell amplitudes. 
 
 The $N$ states are orthonormal. Explicitly,
 \begin{equation}
@@ -90,7 +90,11 @@ Now put two orbitals $A,B$ in every cell. Translation moves both orbitals by one
 \qquad
 \ket{k,B}=\frac1{\sqrt N}\sum_n e^{\ii kna}\ket{n,B}.
 \end{equation}
-Both have translation eigenvalue $e^{-\ii ka}$. A translation-invariant Hamiltonian cannot mix different translation eigenvalues: if $\op U_a\ket\psi=e^{-\ii ka}\ket\psi$ and $[\op H,\op U_a]=0$, then $\op U_a\op H\ket\psi=e^{-\ii ka}\op H\ket\psi$. But it can mix $A$ and $B$ at the same $k$. Consequently an eigenstate has the form
+Both have translation eigenvalue $e^{-\ii ka}$. If the hopping pattern repeats from cell to cell, $[\op H,\op U_a]=0$. Applying $\op H$ to a translation eigenstate gives
+\begin{equation}
+\op U_a\op H\ket\psi=\op H\op U_a\ket\psi=e^{-\ii ka}\op H\ket\psi.
+\end{equation}
+Thus $\op H$ maps the two-dimensional space spanned by $\ket{k,A},\ket{k,B}$ into itself. Consequently an eigenstate has the form
 \begin{equation}
 \ket{\psi_\lambda(k)}
 =u_{\lambda,A}(k)\ket{k,A}+u_{\lambda,B}(k)\ket{k,B},
@@ -98,13 +102,18 @@ Both have translation eigenvalue $e^{-\ii ka}$. A translation-invariant Hamilton
 \ket{u_\lambda(k)}=
 \begin{pmatrix}u_{\lambda,A}(k)\\u_{\lambda,B}(k)\end{pmatrix},
 \end{equation}
-where $\lambda$ labels the band. Inserting this expansion in the eigenvalue equation and projecting onto $\bra{k,A}$ and $\bra{k,B}$ gives the two-component equation
+where $\lambda$ labels the band. Insert this expansion into $\op H\ket{\psi_\lambda(k)}=E_\lambda(k)\ket{\psi_\lambda(k)}$. Taking the inner product with $\bra{k,s}$, where $s=A,B$, gives
+\begin{equation}
+\sum_{s'=A,B}\mel{k,s}{\op H}{k,s'}u_{\lambda,s'}(k)
+=E_\lambda(k)u_{\lambda,s}(k).
+\end{equation}
+In matrix notation this is
 \begin{equation}
 \op h(k)\ket{u_\lambda(k)}=E_\lambda(k)\ket{u_\lambda(k)},
 \qquad
 h_{ss'}(k)=\mel{k,s}{\op H}{k,s'},\quad s,s'\in\{A,B\}.
 \end{equation}
-The Bloch Hamiltonian $\op h(k)$ acts on the two-dimensional orbital space. We have replaced a $2N$-dimensional eigenvalue problem by $N$ independent two-dimensional problems. The coefficients $\ket{u_\lambda(k)}$ are the internal Bloch eigenvectors; they are distinct from the full lattice states $\ket{\psi_\lambda(k)}$.
+The Bloch Hamiltonian $\op h(k)$ acts on the two-dimensional orbital space. We have replaced a $2N$-dimensional eigenvalue problem by $N$ independent two-dimensional problems. We call $\ket{u_\lambda(k)}$ the internal Bloch eigenvector, and use $h(k)$ for the matrix representing $\op h(k)$ in this basis.
 
 Any Hermitian two-by-two matrix has real diagonal entries $h_{AA},h_{BB}$ and conjugate off-diagonal entries. Using the Pauli matrices from the spin chapter, write
 \begin{equation}
@@ -115,10 +124,10 @@ Here all four $d_\mu$ are real, $d_0=(h_{AA}+h_{BB})/2$, $d_z=(h_{AA}-h_{BB})/2$
 \begin{equation}
 \det[h(k)-E\mathbf1_2]=(d_0-E)^2-d_z^2-d_x^2-d_y^2=0,
 \end{equation}
-so the eigenvalues are $E_\pm=d_0\pm|\vect d|$. The direct separation at each $k$ is $2|\vect d|$. For a band insulator we additionally need the maximum energy of the occupied band to lie below the minimum of the empty band; a direct gap at each momentum alone is not sufficient if $d_0$ varies.
+so the eigenvalues are $E_\pm=d_0\pm|\vect d|$. The direct band separation at momentum $k$ is $2|\vect d(k)|$. The energy gap between the two bands is $\min_k E_+(k)-\max_k E_-(k)$.
 
 \subsection*{5) What information do the eigenvectors carry?}
 
-For noninteracting spinless electrons with one electron per cell, a lower band of $N$ states is completely filled. If it is separated from the upper band by a finite energy gap, the system is a band insulator. The Pauli principle and the gap prevent low-energy bulk excitations into empty states. Yet the energies do not completely specify the Hamiltonian: different directions of $\vect d$ give the same $|\vect d|$ and hence the same two energies when $d_0$ is fixed.
+For noninteracting spinless electrons with one electron per cell, a lower band of $N$ states is completely filled. If it is separated from the upper band by a finite energy gap, the system is a band insulator. The Pauli principle and the gap prevent low-energy bulk excitations into empty states. The two energies depend on the magnitude of $\vect d(k)$, while the eigenvectors depend on its direction. Following that direction across the BZ supplies the geometric information we need.
 
 Recall the Berry phase: for a normalized eigenvector depending on a parameter $R$, its Berry connection is $\mathcal A(R)=\ii\braket{u(R)}{\partial_Ru(R)}$. Here the parameter is $k$ and the BZ is a closed loop. The internal state $\ket{u_\lambda(k)}$ changes with $k$ even if the energy is constant. This change is the extra information we want to study. We will first compute it in an explicit two-orbital chain and then compare it with the chain's boundary spectrum~\cite{Asboth2016,Zak1989}.
