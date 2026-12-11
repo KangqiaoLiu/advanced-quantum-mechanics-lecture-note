@@ -1,6 +1,6 @@
 \section{How Quantum Circuits Are Trained}
 
-The one-qubit model gave us an exact prediction and an exact gradient. On a quantum device the state is accessed through measurements. We now calculate how many measurements are needed to estimate a prediction and how the derivative can be obtained by running the circuit at different gate angles.
+The training step in Section 9.3 used a prediction and its derivative with respect to the angle. On a quantum device we obtain the prediction by measuring freshly prepared output states. We will first estimate the prediction and then construct its derivative from the same type of measurement.
 
 \subsection*{1) Repeated measurements of a prediction}
 
@@ -15,15 +15,16 @@ For example, 80 positive and 20 negative outcomes in 100 shots give $(80-20)/100
 \mathbb E[\widehat f_\theta(x)]
 =\frac1{N_{\mathrm{shots}}}\sum_s\mathbb E[z_s]=f_\theta(x).
 \end{equation}
-Here $\mathbb E$ denotes averaging over repeated measurement outcomes. Since $z_s^2=1$, the variance of one outcome is
+Here $\mathbb E$ denotes the statistical average over possible measurement records, and $\widehat f_\theta$ denotes the sample estimate of the exact mean $f_\theta$. Since $z_s^2=1$, the variance of one outcome is
 \begin{equation}
 \operatorname{Var}(z_s)=\mathbb E[z_s^2]-\mathbb E[z_s]^2
 =1-f_\theta(x)^2.
 \end{equation}
-If the shots are statistically independent, their covariances vanish. Thus
+For independent shots, $\mathbb E[(z_s-f_\theta)(z_{s'}-f_\theta)]=0$ when $s\ne s'$. Substituting the sample mean into the definition of its variance and expanding the square gives
 \begin{equation}
 \begin{aligned}
 \operatorname{Var}(\widehat f_\theta)
+&=\frac1{N_{\mathrm{shots}}^2}\sum_{s,s'}\mathbb E[(z_s-f_\theta)(z_{s'}-f_\theta)]\\
 &=\frac1{N_{\mathrm{shots}}^2}\sum_s\operatorname{Var}(z_s)\\
 &=\frac{1-f_\theta(x)^2}{N_{\mathrm{shots}}}
 \le\frac1{N_{\mathrm{shots}}}.
@@ -33,14 +34,14 @@ The standard deviation of the estimate is at most $1/\sqrt{N_{\mathrm{shots}}}$.
 
 \subsection*{2) Derive the parameter-shift rule}
 
-To perform gradient descent we need $\partial f_\theta(x)/\partial\theta_j$. Consider one adjustable gate $R(\theta)=e^{-\ii\theta\op G/2}$, with $\op G$ a Pauli matrix or a Pauli product, so that $\op G^2=\mathbf1$. In this calculation $\theta$ is the angle of this single gate. Hold the input and every other gate fixed. Write the complete circuit as $U_{\mathrm{after}}R(\theta)U_{\mathrm{before}}$.
+To perform gradient descent we need $\partial f_\theta(x)/\partial\theta_j$. A possible procedure is to estimate a finite difference $[f(\theta+\delta)-f(\theta-\delta)]/(2\delta)$. Each measured prediction has sampling uncertainty, which is amplified by division by a small $\delta$. For the rotation gates used here, the angle dependence has a special form that gives an exact derivative from two finite shifts. To derive that form, consider one adjustable gate $R(\theta)=e^{-\ii\theta\op G/2}$, with $\op G$ a Pauli matrix or a Pauli product, so that $\op G^2=\mathbf1$. In this calculation $\theta$ is the angle of this single gate. A Pauli product means a tensor product of Pauli matrices and identities, for example $\sigma_x\otimes\sigma_z$; its square is the identity because each factor squares to the identity. Hold the input and every other gate fixed. Write the complete circuit as $U_{\mathrm{after}}R(\theta)U_{\mathrm{before}}$.
 
 Let $\rho_{\mathrm{in}}$ be the initial density matrix. Define the state entering the adjustable gate and the effective readout by
 \begin{equation}
 \rho=U_{\mathrm{before}}\rho_{\mathrm{in}}U_{\mathrm{before}}^\dagger,\qquad
 \op O_{\mathrm{eff}}=U_{\mathrm{after}}^\dagger\op O U_{\mathrm{after}} .
 \end{equation}
-The original prediction becomes
+The output density operator is $\rho_{\mathrm{out}}=U_{\mathrm{after}}R(\theta)\rho R^\dagger(\theta)U_{\mathrm{after}}^\dagger$. Its expectation of $\op O$ is
 \begin{equation}
 \begin{aligned}
 f(\theta)&=\operatorname{tr}\bigl[\op O U_{\mathrm{after}}R(\theta)\rho
@@ -71,7 +72,7 @@ The three coefficients are real and independent of $\theta$. We can differentiat
 \begin{equation}
 f'(\theta)=-B\sin\theta+C\cos\theta.
 \end{equation}
-Now evaluate the same function at two shifted gate angles:
+The derivative interchanges the sine and cosine, with the appropriate signs. Shifting $\theta$ by $\pi/2$ also interchanges them: $\cos(\theta+\pi/2)=-\sin\theta$ and $\sin(\theta+\pi/2)=\cos\theta$. Evaluating at both shifts gives
 \begin{equation}
 \begin{aligned}
 f(\theta+\pi/2)&=A-B\sin\theta+C\cos\theta,\\
@@ -107,13 +108,21 @@ For a parameter appearing in one gate, the last factor is
 =\tfrac12[f_{\theta+(\pi/2)e_j}(x_i)
 -f_{\theta-(\pi/2)e_j}(x_i)] .
 \end{equation}
-Here $e_j$ is the unit coordinate vector in parameter space. In a full-batch training step, evaluate the unshifted prediction for each input, evaluate the two shifted predictions for each gate angle, combine them using the chain rule, and apply the gradient descent update from the first section. For $p$ independent single-gate parameters and one Pauli readout, this procedure uses $M(1+2p)$ circuit settings per step, each with its own repeated shots.
+Here $e_j$ is the unit coordinate vector in parameter space, so that only the $j$-th angle changes. A full-batch update uses all $M$ training examples. For each input it uses one unshifted circuit to obtain the prediction error, and two shifted circuits for each of the $p$ single-gate parameters. Thus there are $M(1+2p)$ circuit evaluations, with $N_{\mathrm{shots}}$ shots per evaluation. After forming the loss derivatives, use the gradient descent update of Section 9.1.
 
-Let us reproduce the first training step of the one-qubit example in Section 9.3 using only shifted circuit predictions. At $\theta=0$, for the input $x_1=0$, the two shifted expectations are $\cos(\pi/2)=0$ and $\cos(-\pi/2)=0$. For the input $x_2=\pi/2$, they are $\cos\pi=-1$ and $\cos0=1$. Thus the derivatives of the two predictions are $0$ and $-1$. Their unshifted errors are $1/2$ and $\sqrt3/2$, respectively. Inserting these into the loss derivative gives
+Let us reproduce the first training step of Section 9.3 at $\theta=0$. The unshifted and shifted circuit settings, together with their exact expectations, are
+\begin{equation}
+\begin{array}{c|c|c|c|c}
+x_i& y_i& f_0(x_i)& f_{\pi/2}(x_i)& f_{-\pi/2}(x_i)\\\hline
+0&1/2&1&0&0\\
+\pi/2&-\sqrt3/2&0&-1&1
+\end{array}
+\end{equation}
+On the quantum device each of the last three columns is estimated by repeated measurements. From the two shifted columns the prediction derivatives are $(0-0)/2=0$ and $(-1-1)/2=-1$. Subtracting the target column from the unshifted column gives errors $1/2$ and $\sqrt3/2$. Inserting these into the loss derivative gives
 \begin{equation}
 \mathcal L'(0)=\frac22\left[\tfrac12\cdot0+\tfrac{\sqrt3}2\cdot(-1)\right]
 =-\frac{\sqrt3}2.
 \end{equation}
-With learning rate $1/4$, the updated angle is $\sqrt3/8$, the same value found by analytic differentiation. This completes a training step using expectation values alone.
+With learning rate $1/4$, the updated angle is $\sqrt3/8$, the same value found by analytic differentiation. This completes the training step using the measured expectations and the known targets. With finite shots, the measured values fluctuate, so the update fluctuates as well.
 
 \interactiveguide{IC-09-03}{Parameter-shift training}{After deriving the two-shift gradient formula, train a small circuit by combining shifted predictions with the squared-error derivative. Vary shot noise and the learning rate to see their effect on the updates.}

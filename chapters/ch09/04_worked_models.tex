@@ -1,10 +1,10 @@
 \section{Learning from Quantum States}
 
-The examples so far encoded classical inputs using rotation gates. In a quantum experiment the input can already be a quantum state $\rho$. A measurement-based model can use this state to estimate an unknown physical quantity or assign a label to it. We will construct a simple example in which the quantity of interest is entanglement.
+So far the input was a classical number encoded by rotation gates. Now suppose an experiment supplies repeated copies of a two-qubit state $\rho$. We wish to determine a property of that state from measurements. We first construct a measurement that reveals entanglement, then use its result as a feature in a supervised calibration problem.
 
 \subsection*{1) Choose a measurable feature of the state}
 
-Recall the Bell state $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ from our study of composite systems. Define its projector
+Recall the Bell state $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ from Section 9.2 and our study of composite systems. We can quantify how much an input state resembles it by measuring the projector
 \begin{equation}
 \op P_{\Phi^+}=\ket{\Phi^+}\bra{\Phi^+}.
 \end{equation}
@@ -30,14 +30,14 @@ Taking the overlap with the Bell state and applying the Cauchy--Schwarz inequali
 =\tfrac12.
 \end{aligned}
 \end{equation}
-In the overlap, $\ket{a,b}$ denotes $\ket a\otimes\ket b$. A separable mixed state can be written as
+Here $\ket{a,b}$ denotes $\ket a\otimes\ket b$. The Cauchy--Schwarz inequality is applied to the normalized vectors with components $(a_0^*,a_1^*)$ and $(b_0,b_1)$. A separable mixed state is a probabilistic mixture of product states and can be written as
 $\rho_{\mathrm{sep}}=\sum_\ell q_\ell\ket{a_\ell,b_\ell}\bra{a_\ell,b_\ell}$, with $q_\ell\ge0$ and $\sum_\ell q_\ell=1$. Each term obeys the overlap bound, so
 \begin{equation}
 F(\rho_{\mathrm{sep}})
 =\sum_\ell q_\ell|\braket{\Phi^+}{a_\ell,b_\ell}|^2
 \le\tfrac12\sum_\ell q_\ell=\tfrac12.
 \end{equation}
-Define the Hermitian observable
+The bound $F\le1/2$ gives a test for entanglement. To express the test as the sign of one measurement expectation, define
 \begin{equation}
 \op W=\tfrac12\mathbf1_4-\op P_{\Phi^+}.
 \end{equation}
@@ -69,8 +69,15 @@ The same feature can be extracted from measurements of local Pauli correlations.
 \op P_{\Phi^+}=\tfrac12(\ket{00}\bra{00}+\ket{11}\bra{11}
 +\ket{00}\bra{11}+\ket{11}\bra{00}).
 \end{equation}
-Using $\ket0\bra0=(\mathbf1_2+\sigma_z)/2$ and $\ket1\bra1=(\mathbf1_2-\sigma_z)/2$, the first two terms inside the parentheses sum to
-$(\mathbf1_2\otimes\mathbf1_2+\sigma_z\otimes\sigma_z)/2$.
+Using $\ket0\bra0=(\mathbf1_2+\sigma_z)/2$ and $\ket1\bra1=(\mathbf1_2-\sigma_z)/2$, the diagonal terms give
+\begin{equation}
+\begin{aligned}
+\ket{00}\bra{00}+\ket{11}\bra{11}
+&=\tfrac14[(\mathbf1_2+\sigma_z)\otimes(\mathbf1_2+\sigma_z)\\
+&\qquad+(\mathbf1_2-\sigma_z)\otimes(\mathbf1_2-\sigma_z)]\\
+&=\tfrac12(\mathbf1_2\otimes\mathbf1_2+\sigma_z\otimes\sigma_z).
+\end{aligned}
+\end{equation}
 The off-diagonal operators obey $\ket0\bra1=(\sigma_x+\ii\sigma_y)/2$ and $\ket1\bra0=(\sigma_x-\ii\sigma_y)/2$. Hence
 \begin{equation}
 \begin{aligned}
@@ -103,21 +110,80 @@ Use a linear prediction model $f_{w,b}(\rho)=wF(\rho)+b$. In a supervised calibr
 \begin{equation}
 \mathcal L(w,b)=\tfrac12[(w/4+b)^2+(w+b-1)^2].
 \end{equation}
-The minimum value is zero when both errors vanish. Solving the two linear equations $w/4+b=0$ and $w+b=1$ gives
+The minimum value is zero when both errors vanish. Subtracting $w/4+b=0$ from $w+b=1$ gives $3w/4=1$. Substituting $w=4/3$ back into the first equation gives
 \begin{equation}
 w=\frac43,\qquad b=-\frac13,\qquad
 f_{w,b}(\rho)=\frac{4F(\rho)-1}{3}.
 \end{equation}
-For a new state in this family, a measured feature of $5/8$ gives the predicted mixing parameter $1/2$. Substituting $F=5/8$ into the witness expectation gives $1/2-5/8=-1/8$, so the state is certified to be entangled.
+For a new state in this family with exact feature $F=5/8$, the model predicts $s=(4\times5/8-1)/3=1/2$. The witness expectation is $1/2-5/8=-1/8$, certifying entanglement. In an experiment the feature is estimated from repeated copies, and the measurement uncertainty determines the precision of the inferred $s$ and of the witness test.
 
 The example uses a feature chosen from physical knowledge and a prediction rule determined by calibration data. In a trainable quantum classifier one may also adjust the measurement circuit. For instance, applying a unitary $U_\theta$ to the unknown input state before measuring $\op O$ produces the prediction
 \begin{equation}
 f_\theta(\rho)=\operatorname{tr}(\op O U_\theta\rho U_\theta^\dagger).
 \end{equation}
-Given labeled input states $(\rho_i,y_i)$, the same squared-error loss and parameter-shift calculation developed earlier apply to this prediction. The quantum circuit processes the input state directly.
+Given labeled input states $(\rho_i,y_i)$, form the same mean squared error, $\mathcal L(\theta)=M^{-1}\sum_i[f_\theta(\rho_i)-y_i]^2$. The parameter-shift derivation in Section 9.4 started with a general density matrix, so it applies directly to each of these input states when the gates have the stated generators.
 
 \section{Perspective: Quantum Models for Learning}
 
 We have developed two ways of constructing learning models using quantum states. A parameterized quantum circuit produces a prediction by measuring an observable, and its gate angles are fitted to examples. A quantum kernel method uses overlaps of encoded states as similarities and constructs predictions from those similarities. For inputs supplied as quantum states, physically meaningful observables can provide the features for a learning problem.
 
 These examples use the same basic quantum-mechanical tools: state preparation, unitary evolution, tensor products, density matrices, and measurement. A learning task supplies the input, target and loss; quantum mechanics supplies a way to evaluate the prediction or its features. This connection is also the starting point for more advanced quantum models, including quantum convolutional circuits and quantum generative models~\cite{Cerezo2021,Abbas2021}.
+
+\subsection*{Further reading: concentration in the Hilbert space}
+
+In Section 9.6 we calculated gradient fluctuations for a product circuit with random rotation angles. Here we calculate the corresponding moments for a uniform ensemble of pure states in a high-dimensional Hilbert space.
+
+Let $\ket\psi=\sum_{a=1}^d c_a\ket a$ be drawn from the unitarily invariant (Haar) distribution of normalized pure states in dimension $d\ge2$. This distribution is unchanged by every fixed unitary, including permutations of basis vectors and independent phase changes of their coefficients. Invariance and $\sum_a|c_a|^2=1$ imply
+\begin{equation}
+\mathbb E|c_a|^2=1/d.
+\end{equation}
+Define $A=\mathbb E|c_a|^4$ and $B=\mathbb E(|c_a|^2|c_b|^2)$ for $a\ne b$. Basis permutation invariance makes these numbers independent of the particular indices. Squaring the normalization condition and averaging gives
+\begin{equation}
+1=dA+d(d-1)B.
+\end{equation}
+We need a second relation. A unitary that replaces the first basis vector by $(\ket1+\ket2)/\sqrt2$ makes $(c_1+c_2)/\sqrt2$ have the same distribution as $c_1$. Therefore
+\begin{equation}
+A=\frac14\mathbb E|c_1+c_2|^4.
+\end{equation}
+Expand $|c_1+c_2|^2=|c_1|^2+|c_2|^2+c_1^*c_2+c_2^*c_1$ and square it. Under $c_a\mapsto e^{\ii\varphi_a}c_a$, each term with an unmatched phase has zero average. The square of $|c_1|^2+|c_2|^2$ contributes $2A+2B$, and the square of $c_1^*c_2+c_2^*c_1$ contributes $2B$; the cross terms have zero average. Hence
+\begin{equation}
+\frac14\mathbb E|c_1+c_2|^4=\frac14(2A+4B).
+\end{equation}
+It follows that $A=2B$. Substituting into the normalization identity yields
+\begin{equation}
+B=\frac1{d(d+1)},\qquad A=\frac2{d(d+1)}.
+\end{equation}
+We can now compute the fluctuations of an observable $\op O$. Diagonalize it in an orthonormal basis, with real eigenvalues $o_a$. Haar invariance allows us to use that basis for the coefficients $c_a$. Its expectation in one state is $\langle\op O\rangle_\psi=\sum_a o_a|c_a|^2$. Averaging gives $\mathbb E\langle\op O\rangle_\psi=\operatorname{tr}(\op O)/d$. For a traceless observable, $\sum_a o_a=0$ and hence $\sum_{a\ne b}o_a o_b=-\sum_a o_a^2$. Its variance is
+\begin{equation}
+\begin{aligned}
+\operatorname{Var}(\langle\op O\rangle_\psi)
+&=A\sum_a o_a^2+B\sum_{a\ne b}o_a o_b\\
+&=(A-B)\sum_a o_a^2
+=\frac{\operatorname{tr}(\op O^2)}{d(d+1)}.
+\end{aligned}
+\end{equation}
+For a nonidentity Pauli product on $n$ qubits, $\operatorname{tr}(\op O)=0$, $\op O^2=\mathbf1_d$, and $d=2^n$. Therefore
+\begin{equation}
+\operatorname{Var}(\langle\op O\rangle_\psi)=\frac1{2^n+1}.
+\end{equation}
+For a concrete derivative calculation, start from the same random state, apply $R(\theta)=e^{-\ii\theta X_1/2}$, with $X_1=\sigma_x\otimes\mathbf1_{2^{n-1}}$, and measure the all-zero probability $f(\theta)=|\bra{0^n}R(\theta)\ket\psi|^2$. Set $a=\braket{0^n}{\psi}$ and $b=\braket{10^{n-1}}{\psi}$. The rotation formula gives
+\begin{equation}
+f(\theta)=\left|a\cos(\theta/2)-\ii b\sin(\theta/2)\right|^2.
+\end{equation}
+At zero angle, the amplitude derivative is $-\ii b/2$, so
+\begin{equation}
+f'(0)=2\operatorname{Re}\left(a^*\frac{-\ii b}{2}\right)=\operatorname{Im}(a^*b).
+\end{equation}
+Independent phase invariance makes the average zero. Multiplying $b$ by $\ii$ leaves its distribution unchanged and exchanges the real and imaginary parts of $a^*b$ up to sign, so their mean squares agree. Their sum is $\mathbb E[|a|^2|b|^2]=B$. The fourth moment calculated above gives
+\begin{equation}
+\boxed{\operatorname{Var}[f'(0)]
+=\tfrac12\mathbb E[|a|^2|b|^2]
+=\frac1{2d(d+1)}.}
+\end{equation}
+Figure~\ref{fig:qml-global-gradient} compares this exact result with numerical sampling. Both the expectation and derivative calculations show how the spread decreases as the state-space dimension increases.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.75\linewidth]{figures/qml/global_projector_gradients.pdf}
+\caption{Gradient concentration for this specific global-projector objective: exact Haar variance $[2d(d+1)]^{-1}$ versus 1,800 independent numerically sampled Haar states at each $n$. The model uses the global projector onto the all-zero computational basis state.}
+\label{fig:qml-global-gradient}
+\end{figure}

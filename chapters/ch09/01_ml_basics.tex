@@ -8,7 +8,7 @@ Let the dataset contain $M$ examples,
 \begin{equation}
 \mathcal D=\{(x_i,y_i):i=1,\ldots,M\}.
 \end{equation}
-Here $x_i$ is an input and $y_i$ is the corresponding target. In a regression problem the target is a real number; in binary classification it is a label $0$ or $1$. A model is a function $f_\theta(x)$ whose adjustable parameters are collected in $\theta=(\theta_1,\ldots,\theta_p)$. The input $x$ changes from example to example, while the same parameter values are used for all examples.
+Here $x_i$ is an input and $y_i$ is the corresponding target. In a regression problem the target is a real number; in binary classification it is a label $0$ or $1$. A model is a function $f_\theta(x)$ whose adjustable parameters are collected in $\theta=(\theta_1,\ldots,\theta_p)$. The input $x$ changes from example to example, while the same parameter values are used for all examples. We use $x_i$ for the input of training example $i$ and $x^{(j)}$ for component $j$ of a vector input. In a one-parameter model, $\theta$ denotes the single scalar parameter.
 
 For a simple illustration, consider a model $f_\theta(x)=\theta x$ and the two training examples $(1,2)$ and $(2,4)$. At $\theta=1$ the predictions are $1$ and $2$, and their errors are $-1$ and $-2$. A convenient way to combine these errors into a single number is to square them and take their mean. For a general model this gives the mean squared error, called the loss:
 \begin{equation}
@@ -29,18 +29,37 @@ If we change a parameter by a small amount $\delta\theta$, Taylor expansion give
 \mathcal L(\theta+\delta\theta)
 =\mathcal L(\theta)+\mathcal L'(\theta)\delta\theta+O(\delta\theta^2).
 \end{equation}
-Choose $\delta\theta=-\eta\mathcal L'(\theta)$, with a small positive learning rate $\eta$. The leading change in loss is $-\eta[\mathcal L'(\theta)]^2$. This motivates the update for a model with several parameters:
+Choose $\delta\theta=-\eta\mathcal L'(\theta)$, with a small positive learning rate $\eta$. Substituting gives
+\begin{equation}
+\mathcal L(\theta-\eta\mathcal L'(\theta))-\mathcal L(\theta)
+=-\eta[\mathcal L'(\theta)]^2+O(\eta^2).
+\end{equation}
+The leading term is negative whenever the derivative is nonzero. For several parameters, the first-order change is $\sum_j(\partial_{\theta_j}\mathcal L)\delta\theta_j$. Choosing every $\delta\theta_j=-\eta\partial_{\theta_j}\mathcal L$ gives the leading change $-\eta\sum_j(\partial_{\theta_j}\mathcal L)^2$. This gives the update
 \begin{equation}
 \boxed{\theta_j^{(r+1)}=\theta_j^{(r)}
 -\eta\frac{\partial\mathcal L}{\partial\theta_j}(\theta^{(r)}),}
 \end{equation}
-where $r$ counts training iterations. All derivatives are evaluated at the current parameters. For our example $\mathcal L'(\theta)=5(\theta-2)$. Starting at $\theta^{(0)}=1$ and taking $\eta=0.1$, we get $\theta^{(1)}=1.5$, with loss $5/8$, and $\theta^{(2)}=1.75$, with loss $5/32$. This repeated calculation is gradient descent.
+where $r$ counts training iterations. All derivatives are evaluated at the current parameters. For our example $\mathcal L'(\theta)=5(\theta-2)$. Starting at $\theta^{(0)}=1$ and taking $\eta=0.1$, calculate two steps:
+\begin{equation}
+\begin{aligned}
+\theta^{(1)}&=1-0.1\times5(1-2)=1.5,\\
+\mathcal L(\theta^{(1)})&=\tfrac52(1.5-2)^2=\tfrac58,\\
+\theta^{(2)}&=1.5-0.1\times5(1.5-2)=1.75,\\
+\mathcal L(\theta^{(2)})&=\tfrac52(1.75-2)^2=\tfrac5{32}.
+\end{aligned}
+\end{equation}
+This repeated calculation is gradient descent.
 
-After training we can predict a new target, for example $f_{\theta}(3)$. In practice the training data are used to adjust the parameters, and a separate test set measures prediction quality on unseen examples. This ability to predict new examples is called generalization.
+After two steps the prediction for a new input $x=3$ is $f_{1.75}(3)=5.25$. As the parameter approaches the exact fit $	heta=2$, this prediction approaches $6$. In practice the training data are used to adjust the parameters, and a separate test set measures prediction quality on unseen examples. This ability to predict new examples is called generalization.
 
 \subsection*{3) From a classical model to a quantum model}
 
-A classical neural network constructs a prediction by composing simple functions. For example, with input components $x_j$, a hidden unit can calculate $h_\ell=g(\sum_j w_{\ell j}x_j+b_\ell)$, where $g$ is an activation function, such as $g(z)=\max(0,z)$. An output unit combines the hidden values. The weights and biases are adjusted by minimizing the loss.
+A classical neural network constructs a prediction by composing simple functions. For an input with components $x^{(j)}$, the $\ell$-th hidden unit first forms a weighted sum and then applies a function $g$:
+\begin{equation}
+h_\ell=g\left(\sum_j w_{\ell j}x^{(j)}+b_\ell\right),\qquad
+f_\theta(x)=\sum_\ell v_\ell h_\ell+b_{\mathrm{out}}.
+\end{equation}
+For example, $g(z)=\max(0,z)$ sends negative inputs to zero and leaves positive inputs unchanged. The parameters $\theta$ collect the weights $w_{\ell j},v_\ell$ and the biases $b_\ell,b_{\mathrm{out}}$. The output depends on these parameters through the hidden units. Training uses the loss and gradient update just derived.
 
 In quantum machine learning (QML), a model can be constructed by encoding the input in a quantum state, applying adjustable unitary operations and measuring an observable. Its prediction is a real number determined by the quantum state. We train this model by the same loss-minimization procedure. We will first learn how to evaluate a quantum prediction, then how to calculate its derivative and update its parameters~\cite{Cerezo2021,Abbas2021}.
 
@@ -48,7 +67,7 @@ In quantum machine learning (QML), a model can be constructed by encoding the in
 
 \subsection*{1) The qubit and its measured output}
 
-A qubit is a two-level quantum system. Choose the orthonormal basis $\ket0=(1,0)^{\mathsf T}$ and $\ket1=(0,1)^{\mathsf T}$. In the spin example studied earlier these can be the two eigenstates of $\sigma_z$. A normalized state is
+The basic unit of the quantum model is a qubit, a two-level quantum system. Choose the orthonormal basis $\ket0=(1,0)^{\mathsf T}$ and $\ket1=(0,1)^{\mathsf T}$. In the spin example studied earlier these can be the two eigenstates of $\sigma_z$. A normalized state is
 \begin{equation}
 \ket\psi=\alpha\ket0+\beta\ket1,\qquad |\alpha|^2+|\beta|^2=1.
 \end{equation}
@@ -56,7 +75,7 @@ Measure $\sigma_z=\ket0\bra0-\ket1\bra1$. The outcomes $+1,-1$ occur with probab
 \begin{equation}
 \langle\sigma_z\rangle_\psi=(+1)|\alpha|^2+(-1)|\beta|^2=|\alpha|^2-|\beta|^2.
 \end{equation}
-We can use this real expectation as a prediction. For a mixed state the corresponding formula is $\langle\sigma_z\rangle=\operatorname{tr}(\rho\sigma_z)$.
+This real expectation lies in $[-1,1]$ and can serve as a prediction. In an experiment we estimate it by preparing the state repeatedly and averaging the measured outcomes. For a mixed state the corresponding formula is $\langle\sigma_z\rangle=\operatorname{tr}(\rho\sigma_z)$.
 
 \subsection*{2) Quantum gates as rotations}
 
@@ -86,7 +105,7 @@ Its $\sigma_z$ expectation is $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$. We
 
 \subsection*{3) Two qubits and the controlled-NOT gate}
 
-For two qubits write $\ket{ab}=\ket a\otimes\ket b$ with $a,b\in\{0,1\}$. The controlled-NOT gate, abbreviated CNOT, flips the second qubit when the first is in $\ket1$. Its action on the four basis states is
+For two qubits write $\ket{ab}=\ket a\otimes\ket b$ with $a,b\in\{0,1\}$. For $n$ qubits the computational basis consists of the $2^n$ kets $\ket{b_1\cdots b_n}$, with $b_j=0,1$. Measuring in this basis means measuring $\sigma_z$ on each qubit and recording the corresponding bits. The controlled-NOT gate, abbreviated CNOT, flips the second qubit when the first is in $\ket1$. Its action on the four basis states is
 \begin{equation}
 \ket{00}\mapsto\ket{00},\quad \ket{01}\mapsto\ket{01},\quad
 \ket{10}\mapsto\ket{11},\quad \ket{11}\mapsto\ket{10}.
@@ -97,13 +116,13 @@ The gate is unitary because it permutes an orthonormal basis. Linearity determin
 =\mathrm{CNOT}\frac{\ket{00}+\ket{10}}{\sqrt2}
 =\frac{\ket{00}+\ket{11}}{\sqrt2}.
 \end{equation}
-The final state is entangled. Its first-qubit measurement alone gives either outcome with probability $1/2$, while measuring both qubits gives perfectly correlated outcomes.
+The final state is the Bell state $\ket{\Phi^+}$ introduced in the density-operator chapter. Its first-qubit measurement alone gives either outcome with probability $1/2$, while measuring both qubits gives perfectly correlated outcomes. The CNOT lets the state of one qubit influence the joint amplitudes of the two qubits.
 
 \section{A Quantum Neural Network as a Parameterized Circuit}
 
 \subsection*{1) Build the prediction model one operation at a time}
 
-A quantum circuit is a sequence of gates. In this chapter, a quantum neural network (QNN) is a prediction model built from a parameterized circuit. Figure~\ref{fig:qml-model-comparison} shows the two model constructions introduced above. The quantum circuit acts on a state of $n$ qubits, initially $\ket{0^n}=\ket0^{\otimes n}$.
+A quantum circuit is a sequence of gates. In this chapter, a quantum neural network (QNN) is a prediction model built from a parameterized circuit. In Fig.~\ref{fig:qml-model-comparison}, the classical model passes numerical values from the inputs through hidden units to the output. The quantum model passes a quantum state through two stages of gates and then measures it. Follow the right-hand diagram from left to right, starting with $n$ qubits in the state $\ket{0^n}=\ket0^{\otimes n}$.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,x=1cm,y=1cm,thick]
@@ -127,7 +146,7 @@ A quantum circuit is a sequence of gates. In this chapter, a quantum neural netw
 \caption{Two predictive models. Classical networks combine weighted activations; a quantum circuit encodes inputs, applies trainable unitaries and reads out an observable. Both require a loss function and an optimization procedure.}
 \label{fig:qml-model-comparison}
 \end{figure}
-First apply a unitary $U_{\mathrm{enc}}(x)$ whose gate angles depend on the input $x$. This defines the encoded state
+First choose gate angles determined by the input $x$, and apply the resulting unitary $U_{\mathrm{enc}}(x)$. For example, a real number can set the angle of an $R_y$ pulse. This defines the encoded state
 \begin{equation}
 \ket{\phi(x)}=U_{\mathrm{enc}}(x)\ket{0^n}.
 \end{equation}
@@ -165,7 +184,13 @@ The training loop is shown in Fig.~\ref{fig:qml-optimization-loop}. For each inp
 
 \subsection*{2) Solve a complete one-qubit prediction}
 
-Let the input be a real angle $x$. Encode it with $U_{\mathrm{enc}}(x)=R_y(x)$, then apply a trainable gate $U_\theta=R_y(\theta)$. Both exponentials have the same generator and commute, so their product is $R_y(\theta+x)$. The output state is
+Let the input be a real angle $x$. Encode it with $U_{\mathrm{enc}}(x)=R_y(x)$, then apply a trainable gate $U_\theta=R_y(\theta)$. In this circuit the first angle $x$ represents the data and the second angle $\theta$ is adjusted during training. Because both rotations have the same generator,
+\begin{equation}
+R_y(\theta)R_y(x)
+=e^{-\ii\theta\sigma_y/2}e^{-\ii x\sigma_y/2}
+=e^{-\ii(x+\theta)\sigma_y/2}=R_y(x+\theta).
+\end{equation}
+Applying this rotation to $\ket0$ gives
 \begin{equation}
 \ket{\psi_\theta(x)}=\cos\frac{x+\theta}{2}\ket0+
 \sin\frac{x+\theta}{2}\ket1.
@@ -183,7 +208,7 @@ The trainable angle shifts the phase of the cosine. The circuit is a concrete mo
 
 \subsection*{3) Train the one-qubit model}
 
-Suppose the training examples are $(0,1/2)$ and $(\pi/2,-\sqrt3/2)$. The model's loss is
+Suppose an experiment provides the training examples $(0,1/2)$ and $(\pi/2,-\sqrt3/2)$. We will fit one common angle $\theta$ to both targets. The two circuit predictions are $f_\theta(0)=\cos\theta$ and $f_\theta(\pi/2)=-\sin\theta$. Substituting them into the mean squared error in Eq.~\eqref{eq:ml-mse} gives
 \begin{equation}
 \mathcal L(\theta)=\tfrac12[(\cos\theta-\tfrac12)^2+
 (-\sin\theta+\tfrac{\sqrt3}2)^2].
@@ -193,12 +218,18 @@ Differentiating each square by the chain rule gives
 \mathcal L'(\theta)=-(\cos\theta-\tfrac12)\sin\theta
 +(\sin\theta-\tfrac{\sqrt3}2)\cos\theta.
 \end{equation}
-At $\theta^{(0)}=0$ the predictions are $1,0$, the loss is $1/2$, and the derivative is $-\sqrt3/2$. A gradient descent step with $\eta=1/4$ gives
+Start with $\theta^{(0)}=0$. The predictions are $1,0$. Substitution into the two preceding equations gives
+\begin{equation}
+\mathcal L(0)=\tfrac12[(1-\tfrac12)^2+(\tfrac{\sqrt3}2)^2]=\tfrac12,
+\qquad
+\mathcal L'(0)=0-\tfrac{\sqrt3}2=-\tfrac{\sqrt3}2.
+\end{equation}
+A gradient descent step with $\eta=1/4$ gives
 \begin{equation}
 \theta^{(1)}=0-\tfrac14(-\tfrac{\sqrt3}2)=\tfrac{\sqrt3}8
 \simeq0.2165,\qquad \mathcal L(\theta^{(1)})\simeq0.3256.
 \end{equation}
-Repeating these steps trains the angle. In this example the exact fit occurs at $\theta=\pi/3$ modulo $2\pi$.
+At the exact fit the two equations are $\cos\theta=1/2$ and $\sin\theta=\sqrt3/2$, so $\theta=\pi/3$ modulo $2\pi$. The update has moved the angle toward this value. The same trained circuit predicts at a new input, for example $f_{\pi/3}(\pi/3)=\cos(2\pi/3)=-1/2$.
 
 More generally, suppose the targets are generated by $y_i=\cos(x_i+\theta_*)$. Near the exact fit write $\theta=\theta_*+\delta\theta$. Taylor expansion gives
 \begin{equation}
@@ -209,7 +240,7 @@ so the mean squared error becomes
 \mathcal L(\theta_*+\delta\theta)
 =\left[\frac1M\sum_i\sin^2(x_i+\theta_*)\right](\delta\theta)^2+O(\delta\theta^3).
 \end{equation}
-The coefficient gives the local curvature of the loss up to a factor of two. Inputs near cosine extrema provide little first-order information about the angle. Figure~\ref{fig:qml-training-curve} shows training for a larger set of inputs.
+Writing the bracket as $S$, the local loss is $S(\delta\theta)^2$ and the local derivative is $2S\delta\theta$ to leading order. Inputs near cosine extrema give small $S$ and hence a weak gradient. Figure~\ref{fig:qml-training-curve} shows training for a larger set of inputs.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.76\linewidth]{figures/qml/one_qubit_training.pdf}
@@ -227,7 +258,7 @@ After CNOT it is
 \begin{equation}
 c_1c_2\ket{00}+c_1s_2\ket{01}+s_1s_2\ket{10}+s_1c_2\ket{11}.
 \end{equation}
-Measure the second qubit's $\sigma_z$. Its $+1$ outcome comes from basis states $00,10$, and its $-1$ outcome from $01,11$. Thus
+Measure the observable $\mathbf1_2\otimes\sigma_z$. The first qubit is unrestricted. The $+1$ outcome comes from basis states $00,10$, and the $-1$ outcome from $01,11$. The probabilities are sums of the squared amplitudes of these states. Thus
 \begin{equation}
 \begin{aligned}
 f(x^{(1)},x^{(2)})
@@ -237,6 +268,17 @@ f(x^{(1)},x^{(2)})
 \end{aligned}
 \label{eq:qnn-two-qubit}
 \end{equation}
-Adding trainable rotations $R_y(\theta_1),R_y(\theta_2)$ immediately after the two encoding rotations replaces each $x^{(j)}$ by $x^{(j)}+\theta_j$. This gives a two-parameter model whose prediction contains a product of functions of the two inputs.
+For a classification example, take two binary input components $b_1,b_2$ and encode $x^{(j)}=\pi b_j$. Then $\cos(\pi b_j)=(-1)^{b_j}$ and
+\begin{equation}
+f(\pi b_1,\pi b_2)=(-1)^{b_1+b_2},\qquad
+p(y=1|b_1,b_2)=\frac{1-(-1)^{b_1+b_2}}2 .
+\end{equation}
+The output is class 1 when the two bits differ and class 0 when they agree. This is the exclusive-OR (XOR) rule. The two-qubit circuit realizes it through the controlled flip.
+
+To obtain an adjustable model for continuous inputs, add the trainable rotations $R_y(\theta_1)$ and $R_y(\theta_2)$ immediately after the respective encoding rotations, before CNOT. Combining rotations about the same axis gives
+\begin{equation}
+f_\theta(x)=\cos(x^{(1)}+\theta_1)\cos(x^{(2)}+\theta_2).
+\end{equation}
+The two parameters control the dependence on the two input components.
 
 We have evaluated predictions and trained an analytically soluble circuit. For general circuits we need a way to obtain these expectations and their derivatives using measurements.

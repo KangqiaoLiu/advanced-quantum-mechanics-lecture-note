@@ -5,7 +5,7 @@ Use $N_{\mathrm{shots}}$ independent measurements for each shifted expectation $
 \widehat g=\frac{\widehat f_+-\widehat f_-}{2},\qquad
 \mathbb E[\widehat g]=\frac{f_+-f_-}{2}=f'(\theta).
 \end{equation}
-The two batches are independent. Using the sample-mean variance derived above gives
+The two batches are independent, so their covariance is zero. Expanding the variance of the difference and using the sample-mean variance gives
 \begin{equation}
 \begin{aligned}
 \operatorname{Var}(\widehat g)
@@ -18,23 +18,23 @@ For $N_{\mathrm{shots}}=512$ per shift, the standard deviation is at most $1/32=
 
 \subsection*{5) How data encoding determines the prediction functions}
 
-The one-qubit prediction was a cosine. We can understand its origin from the spectrum of the encoding generator. Consider a single data-dependent gate $U_{\mathrm{enc}}(x)=e^{-\ii x\op G}$, where $\op G$ is Hermitian with eigenstates $\ket a$ and eigenvalues $g_a$. Absorb all fixed preceding gates into the initial state $\ket{\psi_0}=\sum_a c_a\ket a$, and all following gates into an effective observable $\op O_{\mathrm{eff}}$. Then
+The one-qubit model can fit shifted cosines. To build models with other input dependences, we need to know which functions a particular encoding can generate. The spectrum of its generator determines the available frequencies. Consider a single data-dependent gate $U_{\mathrm{enc}}(x)=e^{-\ii x\op G/2}$, where $\op G$ is Hermitian with eigenstates $\ket a$ and eigenvalues $g_a$. For the rotation $R_y(x)$, $\op G=\sigma_y$, with eigenvalues $+1,-1$. Absorb all fixed preceding gates into the initial state $\ket{\psi_0}=\sum_a c_a\ket a$, and all following gates into an effective observable $\op O_{\mathrm{eff}}$. Then
 \begin{equation}
-e^{-\ii x\op G}\ket{\psi_0}
-=\sum_a c_a e^{-\ii xg_a}\ket a .
+e^{-\ii x\op G/2}\ket{\psi_0}
+=\sum_a c_a e^{-\ii xg_a/2}\ket a .
 \end{equation}
-The expectation is
+Taking the adjoint gives $\sum_a c_a^*e^{\ii xg_a/2}\bra a$. Insert this bra and the encoded ket on the two sides of $\op O_{\mathrm{eff}}$. The expectation is
 \begin{equation}
 \begin{aligned}
 f_\theta(x)
-&=\sum_{a,b}c_a^*c_b\,e^{\ii xg_a}e^{-\ii xg_b}
+&=\sum_{a,b}c_a^*c_b\,e^{\ii xg_a/2}e^{-\ii xg_b/2}
 \mel a{\op O_{\mathrm{eff}}}b\\
 &=\sum_{\omega\in\Omega}c_\omega(\theta)e^{\ii\omega x},
 \qquad
-\Omega=\{g_a-g_b\}_{a,b}.
+\Omega=\{(g_a-g_b)/2\}_{a,b}.
 \end{aligned}
 \end{equation}
-Here $c_\omega(\theta)$ collects all terms with the same frequency $\omega$. Hermiticity makes the expectation real and gives $c_{-\omega}=c_\omega^*$. For $\op G=\sigma_y/2$, its eigenvalues are $\pm1/2$, so the frequency set is $\{-1,0,1\}$. These frequencies give the constant, sine and cosine terms.
+Here $c_\omega(\theta)$ collects all terms with $(g_a-g_b)/2=\omega$. Interchanging $a$ and $b$ conjugates the coefficient, since $\op O_{\mathrm{eff}}$ is Hermitian, and reverses the sign of the frequency. Hence $c_{-\omega}=c_\omega^*$. For $\op G=\sigma_y$ the eigenvalue differences divided by two are $-1,0,1$. These frequencies give the constant, sine and cosine terms.
 
 Repeatedly encoding the same input can introduce additional frequencies. This is called data re-uploading. Figure~\ref{fig:qml-reupload} shows an example in which two input rotations are separated by a trainable rotation.
 \begin{figure}[htbp]
@@ -55,7 +55,21 @@ To calculate a simple case, set both trainable angles in this figure to zero. Th
 R_y(x)R_y(x)\ket0=R_y(2x)\ket0
 =\cos x\ket0+\sin x\ket1,\qquad f(x)=\cos(2x).
 \end{equation}
-The repeated encoding has made frequency 2 available. With nonzero intervening trainable rotations, the coefficients of the available frequencies depend on their angles. More generally, multiplying several spectral expansions adds their eigenvalue differences, enlarging the set of frequencies that may appear in the prediction~\cite{SchuldSwekeMeyer2021}. The set of functions available to a model is called its expressivity.
+The repeated encoding has made frequency 2 available. To see how a trainable gate controls its coefficient, keep $\theta_2=0$ and allow $\theta_1$ to vary. Write $c=\cos(x/2)$ and $s=\sin(x/2)$. Since $\sigma_z$ is diagonal in the computational basis, the rotation is
+\begin{equation}
+R_z(\theta_1)=\begin{pmatrix}e^{-\ii\theta_1/2}&0\\0&e^{\ii\theta_1/2}\end{pmatrix}.
+\end{equation}
+After the first encoding and the $R_z(\theta_1)$ gate the state is $ce^{-\ii\theta_1/2}\ket0+se^{\ii\theta_1/2}\ket1$. The second encoding gives the amplitude of $\ket1$ as
+\begin{equation}
+s c e^{-\ii\theta_1/2}+c s e^{\ii\theta_1/2}
+=2cs\cos(\theta_1/2).
+\end{equation}
+Since $2cs=\sin x$, the measured expectation is
+\begin{equation}
+f_\theta(x)=1-2\sin^2 x\cos^2(\theta_1/2)
+=\sin^2(\theta_1/2)+\cos^2(\theta_1/2)\cos(2x).
+\end{equation}
+The angle $\theta_1$ therefore changes the coefficient of the second harmonic continuously. More generally, multiplying several spectral expansions adds their eigenvalue differences, enlarging the set of frequencies that may appear in the prediction~\cite{SchuldSwekeMeyer2021}. The set of functions available to a model is called its expressivity.
 
 \section{Quantum Kernel Methods}
 
@@ -63,33 +77,56 @@ So far we have used a circuit to predict an output directly. We now use quantum 
 
 \subsection*{1) From similarity to a prediction}
 
-Suppose each input $x$ is mapped to a real feature vector $\Phi(x)$. A feature vector is a numerical representation of the input. For example, $\Phi(x)=(1,x,x^2)^{\mathsf T}$ allows a linear model in feature space to represent a quadratic function of $x$. Define the kernel as the inner product of feature vectors:
+Suppose each input $x$ is mapped to a real feature vector $\Phi(x)$. For example, take $\Phi(x)=(1,x,x^2)^{\mathsf T}$. A model that is linear in these features,
 \begin{equation}
-K(x,x')=\Phi(x)^{\mathsf T}\Phi(x').
+f_w(x)=w^{\mathsf T}\Phi(x)=w_0+w_1x+w_2x^2,
 \end{equation}
-One learning method constructs a prediction from similarities to the training inputs,
-\begin{equation}
-f_\alpha(x)=\sum_{i=1}^M\alpha_i K(x,x_i),
-\end{equation}
-with adjustable real coefficients $\alpha_i$. This is a linear model in feature space because $f_\alpha(x)=(\sum_i\alpha_i\Phi(x_i))^{\mathsf T}\Phi(x)$.
+can represent a quadratic function of $x$. We learn the feature weights $w$ from the training data.
 
-To determine the coefficients, let $\mathtt K$ denote the $M$-by-$M$ matrix with entries $K(x_i,x_j)$, and let $y=(y_1,\ldots,y_M)^{\mathsf T}$. The predictions on all training examples are the components of $\mathtt K\alpha$. With an additional positive penalty $\lambda\|\sum_i\alpha_i\Phi(x_i)\|^2$, consider the loss
+Consider the sum of squared errors with a penalty on large weights,
 \begin{equation}
-\mathcal L_{\mathrm{ker}}(\alpha)
-=\tfrac12\|\mathtt K\alpha-y\|^2+\tfrac{\lambda}{2}\alpha^{\mathsf T}\mathtt K\alpha,\qquad\lambda>0.
+\mathcal L_{\mathrm{ker}}(w)
+=\tfrac12\sum_{i=1}^M[w^{\mathsf T}\Phi(x_i)-y_i]^2+
+\tfrac{\lambda}{2}w^{\mathsf T}w,\qquad \lambda>0.
 \end{equation}
-Since $\mathtt K^{\mathsf T}=\mathtt K$, differentiation gives
+Here $\lambda$ sets the strength of the penalty, which favors smaller weights when several fits have similar prediction errors. The factor $1/2$ simplifies differentiation. At a minimum, the derivative with respect to $w$ vanishes:
 \begin{equation}
-\nabla_\alpha\mathcal L_{\mathrm{ker}}
-=\mathtt K(\mathtt K\alpha-y)+\lambda\mathtt K\alpha .
+\begin{aligned}
+0&=\sum_i[w^{\mathsf T}\Phi(x_i)-y_i]\Phi(x_i)+\lambda w,\\
+w&=\sum_i\alpha_i\Phi(x_i),\qquad
+\alpha_i=\frac{y_i-w^{\mathsf T}\Phi(x_i)}{\lambda}.
+\end{aligned}
 \end{equation}
-A solution with zero gradient is
+This equation shows why a fitted weight vector is a linear combination of the training feature vectors. Substitute it into the prediction:
 \begin{equation}
-\alpha=(\mathtt K+\lambda\mathbf1_M)^{-1}y.
+f_w(x)=\sum_i\alpha_i\Phi(x_i)^{\mathsf T}\Phi(x).
 \end{equation}
-The kernel matrix is positive semidefinite: for every real $v$,
-$v^{\mathsf T}\mathtt K v=\|\sum_i v_i\Phi(x_i)\|^2\ge0$.
-Therefore $\mathtt K+\lambda\mathbf1_M$ is invertible, and the loss has a positive semidefinite Hessian. The displayed solution minimizes it. This is kernel ridge regression. Once the kernel values are known, the training and prediction use ordinary matrix algebra.
+The prediction uses only inner products between features. Define these inner products as the kernel,
+\begin{equation}
+K(x,x')=\Phi(x)^{\mathsf T}\Phi(x'),\qquad
+f_\alpha(x)=\sum_i\alpha_i K(x,x_i).
+\end{equation}
+For the quadratic features above, $K(x,x')=1+xx'+x^2x'^2$. A kernel specifies which features enter the prediction through their inner products.
+
+We can now determine the coefficients without explicitly forming the feature weights. Let $\mathtt K$ be the $M$-by-$M$ matrix with entries $K(x_i,x_j)$, and $y=(y_1,\ldots,y_M)^{\mathsf T}$. From the definition of $\alpha_i$ above,
+\begin{equation}
+\lambda\alpha_i=y_i-\sum_jK(x_i,x_j)\alpha_j .
+\end{equation}
+Collecting the $M$ equations in matrix form gives
+\begin{equation}
+(\mathtt K+\lambda\mathbf1_M)\alpha=y .
+\end{equation}
+The kernel matrix is positive semidefinite because, for any real column vector $v$,
+\begin{equation}
+v^{\mathsf T}\mathtt K v
+=\sum_{ij}v_i v_j\Phi(x_i)^{\mathsf T}\Phi(x_j)
+=\left\|\sum_i v_i\Phi(x_i)\right\|^2\ge0.
+\end{equation}
+Adding $\lambda\mathbf1_M$ makes every eigenvalue strictly positive. We can therefore solve the linear system:
+\begin{equation}
+\boxed{\alpha=(\mathtt K+\lambda\mathbf1_M)^{-1}y.}
+\end{equation}
+The original loss is a convex quadratic with a positive quadratic penalty, so its stationary weight vector minimizes it. This method is called kernel ridge regression. To train it, calculate the kernel matrix and solve the linear system; to predict at a new input, calculate its kernel values with the training inputs and form their weighted sum. We will now obtain these inner products from quantum measurements.
 
 \subsection*{2) Quantum feature states}
 
@@ -98,7 +135,7 @@ Choose the same state encoding as before,
 \ket{\phi(x)}=U_{\mathrm{enc}}(x)\ket{0^n},\qquad
 \rho_x=\ket{\phi(x)}\bra{\phi(x)}.
 \end{equation}
-We can use the density operators themselves as feature vectors, with the trace inner product. Their kernel is
+The Hermitian density operators form a real vector space with inner product $(A,B)=\operatorname{tr}(AB)$. In an orthonormal basis of Hermitian matrices this inner product is the ordinary dot product of their real expansion coefficients. Thus we can choose $\rho_x$ as the feature associated with input $x$. Its kernel is
 \begin{equation}
 \begin{aligned}
 K(x,x')&=\operatorname{tr}(\rho_x\rho_{x'})\\
@@ -154,7 +191,13 @@ Figure~\ref{fig:qml-kernel-matrix} plots the matrix of these similarities on a g
 \caption{Exact one-qubit quantum kernel $K(x_i,x_j)=\cos^2[(x_i-x_j)/2]$ on 17 equally spaced inputs in $[-\pi,\pi]$. The diagonal entries equal one; off-diagonal similarities depend on the relative encoded angle.}
 \label{fig:qml-kernel-matrix}
 \end{figure}
-Take two training inputs $x_1=0$, $x_2=\pi$, with targets $y_1=1$, $y_2=0$. The two feature states are orthogonal, so the kernel matrix is $\mathtt K=\mathbf1_2$. With $\lambda=1$, the fitted coefficients are
+Take two training inputs $x_1=0$, $x_2=\pi$, with targets $y_1=1$, $y_2=0$. The two feature states are $\ket0,\ket1$. Their overlaps give
+\begin{equation}
+\mathtt K=\begin{pmatrix}
+K(0,0)&K(0,\pi)\\K(\pi,0)&K(\pi,\pi)
+\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{equation}
+With penalty strength $\lambda=1$, the fitted coefficients are
 \begin{equation}
 \alpha=(2\mathbf1_2)^{-1}\begin{pmatrix}1\\0\end{pmatrix}
 =\begin{pmatrix}1/2\\0\end{pmatrix}.
