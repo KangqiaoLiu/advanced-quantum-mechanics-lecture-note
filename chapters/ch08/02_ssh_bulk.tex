@@ -1,7 +1,7 @@
 % The Fourier transform is derived at its first use.
 \section{The Su--Schrieffer--Heeger Chain}
 
-We now choose a concrete two-orbital Hamiltonian. The Su--Schrieffer--Heeger (SSH) chain has alternating nearest-neighbor hopping amplitudes. It is a minimal model in which two gapped bulk systems have distinct winding numbers and distinct boundary spectra~\cite{Asboth2016}.
+We now choose a concrete two-orbital Hamiltonian. The Su--Schrieffer--Heeger (SSH) chain has alternating nearest-neighbor hopping amplitudes. It was introduced to describe the electronic structure of polyacetylene, where alternating carbon bonds give alternating hopping strengths. It also provides a simple model for coupled optical resonators and other artificial lattices~\cite{Asboth2016,On2024}. Its two dimerization patterns will allow us to relate the momentum-space geometry to a localized physical state.
 
 \subsection*{1) Real-space Hamiltonian and the unit cell}
 
@@ -167,7 +167,7 @@ Equivalently,
 =\begin{cases}0,&t_1>t_2,\\1,&t_2>t_1.\end{cases}}
 \label{eq:ssh-wind}
 \end{equation}
-One can see the two values without a drawing: if $t_1>t_2$, continuously reduce $t_2$ to zero and the loop becomes a point without crossing zero. If $t_2>t_1$, continuously reduce $t_1$ to zero and the loop becomes $t_2e^{\ii k}$, whose angle increases by $2\pi$. Along either deformation the integer changes continuously and so must stay constant. At $t_1=t_2$ the loop passes through zero, where the angle ceases to exist and the bands touch. This is why the winding can distinguish gapped regions even when their energies look alike.
+One can see the two values without a drawing: if $t_1>t_2$, continuously reduce $t_2$ to zero and the loop becomes a point without crossing zero. If $t_2>t_1$, continuously reduce $t_1$ to zero and the loop becomes $t_2e^{\ii k}$, whose angle increases by $2\pi$. During either deformation the loop moves continuously in the plane. Its continuously followed angle changes by an integer multiple of $2\pi$ on completing the BZ. The integer is therefore fixed throughout the deformation. This is the sense in which the winding is topological: it characterizes the whole loop, and is unchanged by smooth distortions that keep the loop away from the origin. Here the condition of avoiding the origin has a direct physical meaning, $|q(k)|>0$ at every momentum, which is precisely the condition that the two chiral bands stay separated. At $t_1=t_2$ the loop passes through zero, where the angle ceases to exist and the bands touch. This is why the winding can distinguish gapped regions even when their energies look alike.
 
 We keep the unit cell fixed as in Eq.~\eqref{eq:ssh-real}. The winding is defined relative to this choice.
 

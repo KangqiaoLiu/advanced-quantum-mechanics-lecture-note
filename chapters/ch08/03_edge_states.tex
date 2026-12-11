@@ -129,6 +129,30 @@ E_\pm(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k+\Delta^2}.
 \end{equation}
 For $\Delta\ne0$ the gap never closes even at $t_1=t_2$. We can connect the two original dimerized limits by first turning on $\Delta$, then changing the hoppings, then turning $\Delta$ off. The planar winding is no longer a protected invariant because $\vect d$ can move out of the plane. For $t_2>t_1$, the left-edge state in Eq.~\eqref{eq:ssh-leftedge} remains an eigenstate of the staggered Hamiltonian: $\sigma_z\ket{\psi_L}=\ket{\psi_L}$ in the orbital space, so its energy shifts to $+\Delta$. The zero-energy pinning in the original SSH model follows from chiral symmetry.
 
-The next section asks how the geometry changes when the momentum parameter space has two independent directions.
+\subsection*{5) What a boundary mode does in an experiment}
+
+We can now see how the localized state survives changes in the individual bonds. Let the intra-cell and inter-cell hoppings vary from cell to cell, denoted $t_{1,n}$ and $t_{2,n}$, while keeping the on-site energies zero. The zero-energy equation on $B_n$ becomes
+\begin{equation}
+t_{1,n}u_n+t_{2,n}u_{n+1}=0,\qquad
+u_n=u_1\prod_{j=1}^{n-1}\left(-\frac{t_{1,j}}{t_{2,j}}\right).
+\end{equation}
+For nonzero $t_{2,j}$, if every ratio satisfies $|t_{1,j}/t_{2,j}|\le r_{\max}<1$, the amplitudes obey $|u_n|\le |u_1|r_{\max}^{n-1}$. This guarantees a normalizable zero-energy state on the semi-infinite chain. Changing a few couplings changes its shape, while the destructive interference at every $B_n$ still fixes its energy. This is a concrete mechanism of robustness under hopping disorder.
+
+The mode can be detected by injecting energy or particles near the end of the chain and scanning the excitation frequency or energy. For a normalized eigenstate $\ket{\psi_\ell}$ with energy $E_\ell$, the local spectral weight at $A_1$ is $|\braket{1,A}{\psi_\ell}|^2$. The local density of states is the sum of these weights at the corresponding energies:
+\begin{equation}
+D_{A_1}(E)=\sum_\ell|\braket{1,A}{\psi_\ell}|^2\delta(E-E_\ell).
+\end{equation}
+In our semi-infinite SSH chain the boundary mode contributes $(1-r^2)\delta(E)$, by Eq.~\eqref{eq:ssh-leftedge}. It gives an in-gap peak in a local spectroscopic measurement.
+
+The same Hamiltonian can describe classical light. Consider an array of identical optical resonators, each with resonance angular frequency $\omega_0$. In a frame rotating at $\omega_0$, the slowly varying complex field amplitudes $a_n,b_n$ obey coupled-mode equations with real coupling rates $t_{1,n}/\hbar,t_{2,n}/\hbar$. In the lossless coupled-mode approximation,
+\begin{equation}
+\begin{aligned}
+\ii\hbar\dot a_n&=t_{1,n}b_n+t_{2,n-1}b_{n-1},\\
+\ii\hbar\dot b_n&=t_{1,n}a_n+t_{2,n}a_{n+1}.
+\end{aligned}
+\end{equation}
+For a normal mode set $a_n=u_ne^{-\ii(\omega-\omega_0)t}$ and $b_n=v_ne^{-\ii(\omega-\omega_0)t}$. The time derivative supplies the factor $\hbar(\omega-\omega_0)$, and we recover the SSH recurrences with $E=\hbar(\omega-\omega_0)$. A zero-energy boundary state is therefore an optical mode at the central resonance frequency, with its field concentrated near the end. By changing which couplings are strong, we can design where light is localized. In 2024, a programmable silicon photonic circuit experimentally implemented the SSH Hamiltonian using coupled ring resonators and resolved its localized edge mode by monitoring the optical power in the rings~\cite{On2024}. Such modes provide a design principle for localized optical resonances and cavities. The zero-frequency-offset property is associated with the chiral coupling pattern, and the mode lifetime is set separately by optical loss.
+
+In two dimensions a boundary is an extended line. A mode confined in the perpendicular direction can propagate along that line. We now study the bulk geometry responsible for such boundary transport.
 
 \interactiveguide{IC-08-03}{SSH boundaries and symmetry}{After deriving the site recurrences, vary the termination, system size and staggered potential. Compare edge localization and finite-size splitting with the predicted decay.}

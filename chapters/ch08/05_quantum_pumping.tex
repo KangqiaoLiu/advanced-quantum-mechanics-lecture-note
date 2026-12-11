@@ -115,6 +115,43 @@ C_{kt}=-1,\qquad Q=-e .
 \end{equation}
 In our convention one electron is pumped toward increasing cell index per cycle. Reversing the drive reverses the orientation and the sign of the transported charge. A sufficiently small loop around a point away from the gap closing can instead be contracted continuously to a static Hamiltonian while preserving the gap. A static Hamiltonian has $\mathcal F_{-,kt}=0$, hence such a contractible loop pumps zero charge. The integer therefore characterizes the entire closed cycle.
 
+\subsection*{5) Watch a particle move through one pumping cycle}
+
+The curvature calculation tells us that the cycle in Eq.~\eqref{eq:rice-mele-cycle} transports one electron toward increasing cell index. To understand the motion in real space, smoothly deform the path into four stages with strong dimerization at $\Delta=0$ and a large staggered potential at the intermediate stages. The path still encircles the same gap-closing point and the gap remains open. We can follow a localized occupied orbital in this limit.
+
+At the start, $t_1\gg t_2$ and $\Delta=0$. The occupied orbital in cell $n$ is approximately $(\ket{n,A}-\ket{n,B})/\sqrt2$. Increasing $\Delta$ makes $B_n$ lower in energy than $A_n$. As the dimerization changes to $t_2\gg t_1$ while $\Delta>0$, the orbital stays concentrated on $B_n$. When $\Delta$ returns to zero, the occupied orbital is the lower-energy combination on the strong bond $B_n$--$A_{n+1}$. Continuing to negative $\Delta$ makes $A_{n+1}$ lower in energy. Finally restore the original strong intra-cell bond and $\Delta=0$: the occupied orbital is now in cell $n+1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.75cm]
+\foreach \y/\lab in {4/{$0$},3/{$T/4$},2/{$T/2$},1/{$3T/4$},0/{$T$}}{
+  \node[anchor=east] at (-.35,\y) {\lab};
+  \foreach \j in {0,1,2,3}{\filldraw[fill=blue!10,draw=blue!60!black] (\j*1.0,\y) circle (.11);}
+}
+\foreach \y in {4,0}{
+  \draw[line width=1.6pt] (.11,\y)--(.89,\y);
+  \draw[line width=1.6pt] (2.11,\y)--(2.89,\y);
+}
+\draw[line width=1.6pt] (1.11,2)--(1.89,2);
+\draw[red!70!black,thick,rounded corners] (-.19,3.78) rectangle (1.19,4.22);
+\draw[red!70!black,thick] (1,3) circle (.20);
+\draw[red!70!black,thick,rounded corners] (.81,1.78) rectangle (2.19,2.22);
+\draw[red!70!black,thick] (2,1) circle (.20);
+\draw[red!70!black,thick,rounded corners] (1.81,-.22) rectangle (3.19,.22);
+\node[above] at (0,4.24) {$A_n$};\node[above] at (1,4.24) {$B_n$};
+\node[above] at (2,4.24) {$A_{n+1}$};\node[above] at (3,4.24) {$B_{n+1}$};
+\node[anchor=west] at (3.55,4) {intra-cell bond};
+\node[anchor=west] at (3.55,3) {$B$ lower};
+\node[anchor=west] at (3.55,2) {inter-cell bond};
+\node[anchor=west] at (3.55,1) {$A$ lower};
+\node[anchor=west] at (3.55,0) {intra-cell bond};
+\end{tikzpicture}
+\end{center}
+The red outlines follow one occupied localized orbital. At the end of the cycle its Hamiltonian is the same as at the beginning, but the orbital has moved by one cell. A filled band has one occupied orbital per cell, so this motion transports one electron through every cell boundary. The integer obtained from the curvature fixes this net transport throughout smooth gapped deformations of the cycle.
+
+In 2016, two experiments realized Thouless pumping using ultracold atoms in optical superlattices~\cite{Nakajima2016,Lohse2016}. Laser interference creates the alternating wells and barriers; varying the relative phase and intensities changes the hopping imbalance and the staggered energy. The experimental observable is the displacement of the atom cloud. Its center of mass moves by one lattice period per cycle for a suitably prepared lowest band and an adiabatic cycle of unit Chern number. Changing the pumping path or reversing its orientation tests the geometric origin of the displacement. These experiments use neutral atoms, so they measure particle transport rather than electrical current.
+
+The pump gives a method for controlled transport of particles by cyclic changes of a Hamiltonian. An electronic realization transferring one electron per period $T$ would produce a current of magnitude $e/T$; at a drive frequency of $1~\mathrm{GHz}$ this would be about $160~\mathrm{pA}$. Accurate quantized transport is therefore relevant to current metrology. Practical implementation requires sufficiently slow driving relative to the gap and reliable filling; quantum pumping in optical lattices is already a useful experimental method for manipulating and investigating quantum matter~\cite{CitroAidelsburger2023}.
+
 \interactiveguide{IC-08-07}{Thouless pumping}{After calculating the integer for a gapped Rice--Mele cycle, vary the pump path and orientation. Compare the transported charge with the curvature integral, and check how gap closure disrupts quantization.}
 
 \section{Other Topological Phases and Present Perspective}
@@ -134,7 +171,7 @@ Thouless pump & $(k,t)$ torus & $C_{kt}$ & Quantized charge per adiabatic cycle 
 \bottomrule
 \end{tabular}
 \end{center}
-The energy gap matters because it makes a band or symmetry sector identifiable throughout the parameter space. A topological invariant cannot change continuously within the class of Hamiltonians for which it is defined. 
+The energy gap keeps the relevant band isolated throughout the parameter space. Each integer is associated with a concrete physical prediction: a localized end mode in the SSH chain, a transverse current in a Chern insulator, or a transported particle number in a pump. In each calculation we start with a Hamiltonian, follow its eigenstates through a closed parameter space, and relate the resulting invariant to a measurement. The gap and the relevant symmetry specify the conditions under which smooth changes of the microscopic couplings preserve the topological prediction. 
 
 \subsection*{2) Symmetry-protected phases beyond these models}
 

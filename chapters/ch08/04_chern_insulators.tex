@@ -1,6 +1,6 @@
 \section{Berry Curvature and the Chern Number}
 
-The SSH model taught us to follow the eigenvectors over an entire Brillouin zone. In one dimension the parameter space is a circle. We now consider a two-dimensional lattice, whose momentum space has two independent periodic coordinates. Our goal is to understand a new integer associated with an isolated energy band and why it controls the transverse electrical response.
+The SSH model taught us to follow the eigenvectors over an entire Brillouin zone. In one dimension the parameter space is a circle. We now consider a two-dimensional lattice, whose momentum space has two independent periodic coordinates. Our goal is to understand a new integer associated with an isolated energy band and why it controls the transverse electrical response. Imagine a rectangular sample with current driven along its length and voltage measured across its width. In the quantum Hall regime, the ratio of transverse voltage to longitudinal current takes discrete values. In the next calculation, the electric field will change the crystal momentum, causing the internal Bloch state to change. We will show that the resulting geometric contribution to the velocity produces the Hall current.
 
 \subsection*{1) From a Berry phase around a small loop to Berry curvature}
 
@@ -369,5 +369,34 @@ The group-velocity contribution vanishes because the integral of a derivative of
 Here the first tensor index is the current direction and the second the electric-field direction. This is the clean, noninteracting, filled-band adiabatic form of the TKNN result~\cite{TKNN1982}.
 
 The corresponding boundary statement is that an interface between gapped two-dimensional phases carries a net number of chiral channels fixed by the difference of their Chern numbers. For an interface with vacuum, $|C|=1$ means one net chiral channel. Such a channel is localized perpendicular to the edge and disperses along the edge, connecting the lower and upper bulk bands. The two-dimensional bulk--boundary correspondence relates this net chirality to the Chern number~\cite{QiZhang2011}.
+
+\subsection*{7) A physical picture of edge current and an electrical resistance standard}
+
+Consider a long strip of a Chern insulator with $C=1$ and the chemical potential inside the bulk gap. The boundary spectrum connects the occupied and empty bands, allowing electrons at the chemical potential to propagate along the edges. For an isolated edge with a single chiral channel, all states at a given energy in the gap propagate in the same direction. A local static defect can change the wavefunction and phase, but elastic reflection would require a state at the same energy moving in the opposite direction. Such a state is absent on that edge. In a wide sample the counterpropagating channel is on the distant edge, with exponentially small overlap. This is the physical origin of suppressed elastic backscattering in the ideal single-channel picture.
+
+We can also understand the conductance directly from a boundary channel. Put the channel on a segment of length $L$ and use the one-dimensional momentum spacing $2\pi/L$. In a monotonic portion of the edge dispersion $E(k)$, a small positive chemical-potential interval $\delta\mu$ contains
+\begin{equation}
+\delta N=\frac{L}{2\pi}\frac{\delta\mu}{|\partial_k E|},
+\qquad
+|v|=\frac{|\partial_k E|}{\hbar}.
+\end{equation}
+An electron in a normalized traveling state carries a current of magnitude $e|v|/L$ across a cut. The extra occupied states therefore contribute
+\begin{equation}
+|\delta I|=\frac{e|v|}{L}\delta N
+=\frac{e}{2\pi\hbar}\delta\mu
+=\frac{e^2}{h}|\delta V|,
+\end{equation}
+where $|\delta\mu|=e|\delta V|$. The velocity cancels the density of states. For ideal contacts this gives one conductance quantum per chiral channel, consistent with the bulk curvature calculation.
+
+For the Hall bar, take a longitudinal current $I_x$ and impose zero transverse current. On a quantized plateau the longitudinal conductivity vanishes in the ideal limit. In our tensor convention $j_x=\sigma_{xy}\mathcal E_y$. If the width is $W$, $I_x=j_x W$ and the magnitude of the Hall voltage is $|V_H|=|\mathcal E_y|W$. Consequently, writing $C=\sum_{\lambda\in\mathrm{occupied}}C_\lambda\ne0$,
+\begin{equation}
+\boxed{|R_H|=\frac{|V_H|}{|I_x|}=\frac1{|\sigma_{xy}|}
+=\frac{h}{|C|e^2}.}
+\end{equation}
+The plateau value is independent of the sample width and the microscopic hopping parameters. For $|C|=1$, $R_K=h/e^2\simeq25\,812.807\,459~\Omega$; a current of $1~\mu\mathrm A$ produces a Hall voltage of about $25.8~\mathrm{mV}$. Because the SI fixes $h$ and $e$, this resistance is a reproducible reference determined by fundamental constants. National metrology institutes and the BIPM use quantum Hall devices for resistance calibration~\cite{BIPMQuantumStandards}. In June 2026 the international Consultative Committee for Electricity and Magnetism published technical guidance on graphene-based quantum Hall resistance devices~\cite{CCEM2026}.
+
+The Chern-insulator model also describes the possibility of quantized Hall transport without an applied magnetic field. In 2013, Chang and collaborators observed the quantum anomalous Hall effect in a chromium-doped magnetic topological-insulator film: its zero-field Hall resistance reached $h/e^2$ while its longitudinal resistance fell substantially~\cite{Chang2013}. Magnetic order breaks time-reversal symmetry and the electronic bands carry nonzero Chern number. Developing zero-field resistance standards and improving the temperature range and usable current of these devices are active research directions.
+
+Boundary transport is also useful for designing wave systems. For example, in 2013 a helical optical waveguide lattice demonstrated directional propagation of visible light along its boundary~\cite{Rechtsman2013}. The propagation direction along the guides plays the role of time in the wave equation. The periodic bending of the guides generates an effective topological band structure. Such experiments motivate optical routing around defects; material absorption and coupling to other modes still determine the overall transmission.
 
 We will now use the same curvature and velocity calculation to understand quantized transport in a one-dimensional system whose parameters change in time.
