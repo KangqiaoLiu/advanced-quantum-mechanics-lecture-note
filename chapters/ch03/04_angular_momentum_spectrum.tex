@@ -65,7 +65,7 @@ Before constructing the ladder, we need to know that it has endpoints. The nonne
 &=\frac12\mel{\lambda,m}{\op J_+\op J_-}{\lambda,m}
 +\frac12\mel{\lambda,m}{\op J_-\op J_+}{\lambda,m}\ge0.
 \end{aligned}\end{equation}
-Thus $\lambda\ge m^2$.
+Thus $\lambda\ge m^2$. In physical units the squared measured projection cannot exceed the squared angular momentum. Because $m$ changes by integer steps, this bound forces each ladder at fixed magnitude to terminate.
 
 \subsection*{4) Raising and lowering operators}
 Using their commutators with $\op{\vect J}^{\,2}$ and $\op J_z$,
@@ -197,6 +197,8 @@ we obtain
 -\frac\hbar{2\ii}\sqrt{(j+m)(j-m+1)}\ket{j,m-1}.
 \end{aligned}\end{equation}
 
+These expressions give the transition matrix elements of transverse angular momentum. A weak magnetic field along $x$ couples neighboring $m$ levels through $\op J_x$, while a field along $z$ shifts their energies through the diagonal $\op J_z$. This is the basis for calculating magnetic-resonance transitions.
+
 \subsection*{8) Common representation of $\op{\vect J}^{\,2}$ and $\op J_z$}
 The basis consists of $\ket{j,m}$. For fixed $j$, the eigenvalue of $\op{\vect J}^{\,2}$ is fixed, and the eigenstates of $\op J_z$ span a subspace of dimension $D=2j+1$. The matrix elements are
 \begin{equation}
@@ -290,3 +292,5 @@ which yields
 1-\cos\beta&\sqrt2\sin\beta&1+\cos\beta
 \end{pmatrix}.}
 \end{equation}
+
+The column indexed by $m$ gives the amplitudes for the possible $J_z$ outcomes after rotating $\ket{j,m}$. For example, rotate $\ket{1,0}$ by $\beta=\pi/2$ about $y$. The middle column gives probabilities $1/2,0,1/2$ for the outcomes $\hbar,0,-\hbar$. This is a direct prediction for a spin-one analyzer following a controlled rotation.
