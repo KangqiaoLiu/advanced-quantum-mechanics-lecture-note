@@ -127,7 +127,7 @@ Define
 \begin{equation}
 s^2=\sum_i s_i^2=\frac{3}{4}\hbar^2\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \end{equation}
-Because $s^2$ is proportional to the identity matrix, every state is its eigenstate, and it has the definite value $3\hbar^2/4$ in every state. Within the spin-$1/2$ space, $\op{s^2}$ therefore commutes with every operator.
+Because $s^2$ is proportional to the identity matrix, every state is its eigenstate, and it has the definite value $3\hbar^2/4$ in every state. Within the spin-$1/2$ space, $\op{s^2}$ therefore commutes with every operator. Changing the measurement axis changes the measured component, while the squared spin magnitude remains $3\hbar^2/4$. For instance, a state with $s_z=\hbar/2$ has $s_x$ and $s_y$ means zero but transverse variances $\hbar^2/4$ each. This is why the spin magnitude cannot be reconstructed by squaring only the mean components.
 \subsection*{3) Conditions for simultaneous measurement of several physical quantities}
 Selecting an $s_z$ beam prepares a definite $s_z$ value, and the $s_x$ analyzer then gives two possible outcomes. We ask when two observables have a common eigenbasis, so that one projective measurement can identify both values. The following algebraic condition answers this question.
 
@@ -193,6 +193,7 @@ For the set $\{\op F,\op G\}$, if the pair of eigenvalues $\{f_i,\gamma_j\}$ cor
 \begin{equation}
 \braket{i,j}{i',j'}=\delta_{ii'}\delta_{jj'}.
 \end{equation}
+A set whose joint eigenvalues uniquely label the basis states is called a complete set of commuting observables. For example, a hydrogen atom in the spinless Coulomb model has states labeled by the energy quantum number $n$, orbital quantum number $l$, and magnetic quantum number $m$. Measuring energy alone identifies $n$, while measurements of $L^2$ and $L_z$ distinguish the angular states within an energy eigenspace.
 \subsection*{5) Cascaded measurements}
 Return to the three-analyzer experiment of Section 1.1. We can now calculate how inserting a measurement between preparation and final readout changes the final outcome distribution. For general rank-one measurements of $\op A,\op B,\op C$, consider the following two procedures.
 
@@ -243,7 +244,7 @@ Or if $[\op B,\op C]=0$, $\op B$ and $\op C$ have common eigenstates $\ket m$, w
 \begin{equation}
 P(c)=\sum_a|\braket a\Psi|^2\,|\braket m a|^2=P'(c).
 \end{equation}
-\textbf{Conclusion.} Since physical quantities have definite values only in their eigenstates, the order of measurements changes the final measurement results.
+For the spin experiment, take $\op A=\op s_z$, $\op B=\op s_x$, $\op C=\op s_z$, with an initial positive $s_z$ state. The two aligned analyzers give a positive final result with probability one. Inserting the $x$ analyzer and averaging over its two outcomes reduces that probability to $1/2$. The intermediate measurement changes the state that enters the final analyzer.
 \subsection*{6) Uncertainty relation}
 For a given prepared state, how large are the spreads of two measurement distributions? We derive a bound on their product using the commutator.
 
@@ -319,4 +320,4 @@ it follows that
 \boxed{\langle(\Delta\op A)^2\rangle\langle(\Delta\op B)^2\rangle
 \ge \left(\frac1{2\ii}\langle[\op A,\op B]\rangle\right)^2.}
 \end{equation}
-This shows that the uncertainties of two physical quantities are controlled by their commutation relation and the state $\ket\psi$.
+For the positive $s_z$ state, $[\op s_x,\op s_y]=\ii\hbar\op s_z$ gives $\Delta s_x\,\Delta s_y\ge\hbar^2/4$. Both measured standard deviations are $\hbar/2$, so the bound is attained. These spreads describe repeated measurements on identically prepared spins. In the next section we will find the analogous lower bound for the position and momentum of a particle.
