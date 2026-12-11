@@ -23,7 +23,12 @@ The two states differ by a phase factor $e^{\ii(\varphi_2-\varphi_1)}$:
 \quad\xrightarrow{\Delta V\text{ constant}}\quad
 -\frac{\Delta V}{\hbar}(t-t_0).
 \end{equation}
-This may seem not to lead to any measurable result. However, interference between the two wavefunctions has a term $\cos(\varphi_2-\varphi_1)$ that depends on the phase difference and is observable.
+If the two evolutions occur in the two arms of an interferometer and are recombined, the amplitude is the sum of the two arm amplitudes. For equal real magnitudes $A_0$ the intensity is
+\begin{equation}
+|A_0e^{\ii\varphi_1}+A_0e^{\ii\varphi_2}|^2
+=2A_0^2[1+\cos(\varphi_2-\varphi_1)].
+\end{equation}
+A potential difference between the arms therefore changes the interference signal.
 
 \subsection*{2) Quantum coherence caused by a gravitational potential difference}
 Consider the motion of thermal neutrons (uncharged) in a gravitational field.
@@ -48,17 +53,17 @@ Although the AB and CD segments also have a gravitational potential difference f
 \begin{equation}
 \varphi_{ABD}-\varphi_{ACD}=-\frac{m}{\hbar}gl_2T\sin\delta.
 \end{equation}
-Since $T=l_1/v$, where $v$ is the neutron (wavepacket) velocity, and $mv=p=\hbar/\lambda$ with $\lambda$ the de Broglie wavelength in the source's convention, we have $T=l_1m\lambda/\hbar$ and
+Since $T=l_1/v$, where $v$ is the neutron (wavepacket) velocity, and $mv=p=\hbar/\lambda$ with $\lambda=\hbar/p$ the reduced de Broglie wavelength (the ordinary wavelength is $2\pi\lambda$), we have $T=l_1m\lambda/\hbar$ and
 \begin{equation}
 \boxed{\varphi_{ABD}-\varphi_{ACD}
 =-\left(\frac{m}{\hbar}\right)^2gl_1l_2\lambda\sin\delta.}
 \end{equation}
-As the angle $\delta$ changes, the interference term $\cos(\varphi_{ABD}-\varphi_{ACD})$ oscillates. Such oscillations have indeed been observed experimentally (see Fig.~2.6 in the source).
+As the angle $\delta$ changes, the interference term $\cos(\varphi_{ABD}-\varphi_{ACD})$ oscillates. Such oscillations have indeed been observed experimentally in neutron interferometry.
 
 This discussion shows that a spatially uniform potential difference may leave the force unchanged while producing a quantum-interference effect.
 
 \subsection*{3) Gauge transformations in electromagnetism}
-Scalar and vector potentials:
+We use Gaussian electromagnetic units in this section, with $e$ the signed particle charge. The fields are expressed through the scalar and vector potentials
 \begin{equation}
 \varphi(\vect x,t),\qquad\vect A(\vect x,t).
 \end{equation}
@@ -113,7 +118,7 @@ In vector notation,
 \left(\frac{\dd\op{\vect x}}{\dd t}\times\vect B
 -\vect B\times\frac{\dd\op{\vect x}}{\dd t}\right)\right].}
 \end{equation}
-This is the Ehrenfest theorem in the Heisenberg picture. Note that the velocity operator $\dd\op{\vect x}/\dd t$ and $\vect B=\vect\nabla\times\vect A$ generally do not commute; operator ordering matters in this expression.
+This operator equation is the quantum form of the Lorentz force. The two terms in the magnetic part give a Hermitian, symmetrically ordered force operator.
 
 In the coordinate representation of the Schr\"odinger picture,
 \begin{equation}
@@ -164,12 +169,12 @@ e^{-\ii e\Lambda/(\hbar c)}
 e^{\ii e\Lambda/(\hbar c)}
 =\op{\vect p}-\frac ec\vect A,
 \end{equation}
-it is easy to show that the two Schr\"odinger equations are consistent. Thus, under a gauge transformation the states differ by a phase factor:
+the transformed kinetic momentum acting on the transformed state equals the original kinetic momentum followed by the same phase factor. Applying this identity twice transforms the kinetic energy, and the scalar potential commutes with the phase factor. Since the phase here is time independent, the time derivative transforms in the same way. Thus, under a gauge transformation the states differ by a phase factor:
 \begin{equation}
 \boxed{\ket{\psi,t}\longrightarrow
 \exp\left(\frac{\ii e}{\hbar c}\Lambda(\op{\vect x})\right)\ket{\psi,t}.}
 \end{equation}
-Does a gauge transformation have observable quantum effects?
+The position density and kinetic-momentum current are invariant under this change of description. We next consider a physical change of magnetic flux in a region excluded from the particle's motion.
 
 \subsection*{4) Aharonov--Bohm (AB) effect}
 Consider a long hollow cylindrical shell with inner radius $\rho_a$ and outer radius $\rho_b$. The particle moves in the shell $\rho_a<\rho<\rho_b$; it cannot enter $\rho<\rho_a$ or $\rho>\rho_b$. The wavefunction vanishes at $\rho=\rho_a$ and $\rho=\rho_b$, so this is a bound-state problem.
@@ -214,7 +219,7 @@ In cylindrical coordinates,
 A_\rho&\rho A_\phi&A_z
 \end{vmatrix}.
 \end{equation}
-One finds
+Cylindrical symmetry allows a choice $\vect A=A_\phi(\rho)\vect e_\phi$. Then $B_z=\rho^{-1}\partial_\rho(\rho A_\phi)$. Integrating from the axis gives $A_\phi=B\rho/2$ inside. Outside, $\rho A_\phi$ is constant, fixed by continuity at $\rho_a$. Thus
 \begin{equation}
 \boxed{\vect A=\begin{cases}
 \dfrac{B\rho_a^2}{2\rho}\vect e_\phi,&\rho>\rho_a,\\[6pt]
@@ -233,7 +238,7 @@ The stationary Schr\"odinger equation is
 +\vect e_z\frac{\partial}{\partial z}\right]^2\psi
 =E\psi,\quad\rho_a<\rho<\rho_b.
 \end{equation}
-Clearly, the magnetic-field term changes the particle's bound-state energies $E$. Crucially, the magnetic field $\vect B$ is absent from the particle's accessible region, while $\vect A$ is present there. In classical mechanics the motion of a charged particle is determined by $\vect E$ and $\vect B$, whereas in quantum mechanics a potential without a field strength can still influence the properties of a system. This is a purely quantum effect.
+The energy levels depend on the enclosed flux $\Phi_B=\pi\rho_a^2B$, even though the magnetic field vanishes in the accessible shell. The phase around a closed path is $e\oint\vect A\cdot\dd\vect x/(\hbar c)=e\Phi_B/(\hbar c)$. It is invariant under single-valued gauge transformations because the integral of a gradient around the loop vanishes. This flux-dependent phase is the physical content of the Aharonov--Bohm effect.
 
 The above is the influence of the AB effect on a bound-state problem.
 

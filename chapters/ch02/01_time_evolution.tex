@@ -1,11 +1,9 @@
 % Faithful translation baseline; Chinese source PDF pp. 25--30.
 \section{Time Evolution and the Schr\"odinger Equation}
-This chapter discusses the time evolution of states and physical quantities in quantum mechanics. Unlike other physical quantities, which are represented by operators, time in nonrelativistic quantum mechanics is only a parameter; it remains a classical quantity and is not an operator.
+Chapter 1 established how a prepared state determines measurement probabilities. We now ask how those probabilities change as the system evolves. Time $t$ is the parameter labeling the evolution, and the Hamiltonian determines the state at each time.
 
 \subsection*{1) Time-evolution (translation) operator}
-Initial state: $\ket{\alpha,t_0}$.
-
-Evolution from $t_0$ to $t$:
+For an initial state $\ket{\alpha,t_0}$, define the linear evolution operator $\op U(t,t_0)$ by
 \begin{equation}
 \ket{\alpha,t}=\op U(t,t_0)\ket{\alpha,t_0}.
 \end{equation}
@@ -14,11 +12,7 @@ Expand $\ket{\alpha,t_0}$ and $\ket{\alpha,t}$ in eigenstates $\ket a$ of an ope
 \ket{\alpha,t_0}=\sum_a\ket a\braket{a}{\alpha,t_0},\qquad
 \ket{\alpha,t}=\sum_a\ket a\braket{a}{\alpha,t}.
 \end{equation}
-Clearly, the probability of occupying a particular eigenstate is not necessarily conserved:
-\begin{equation}
-|\braket{a}{\alpha,t_0}|^2\ne|\braket{a}{\alpha,t}|^2.
-\end{equation}
-However, the normalization condition
+Individual probabilities $|\braket{a}{\alpha,t}|^2$ may change. The normalization condition
 \begin{equation}
 \braket{\alpha,t}{\alpha,t}=\braket{\alpha,t_0}{\alpha,t_0}=1
 \end{equation}
@@ -26,23 +20,23 @@ implies conservation of the total probability,
 \begin{equation}
 \sum_a|\braket{a}{\alpha,t}|^2=\sum_a|\braket{a}{\alpha,t_0}|^2=1,
 \end{equation}
-and the time-evolution operator is unitary:
+For a closed system this norm preservation holds for every initial vector. Taking $\ket v$ to be any vector gives $\mel v{\op U^\dagger\op U-\mathbf1}v=0$. The operator inside the matrix element is Hermitian; evaluating it on its eigenvectors shows that it vanishes. With reversible time evolution, $\op U(t,t_0)$ is unitary:
 \begin{equation}
 \op U^{\dagger}(t,t_0)\op U(t,t_0)=\mathbf1.
 \end{equation}
-Require the composition law for time evolution:
+Evolving to $t_1$ and then to $t_2$ must give the same final state as evolving directly to $t_2$. Since the initial state is arbitrary,
 \begin{equation}
 \op U(t_2,t_0)=\op U(t_2,t_1)\op U(t_1,t_0),\qquad t_2>t_1>t_0.
 \end{equation}
 An infinitesimal time-evolution operator can be written
 \begin{equation}
-\op U(t_0+\dd t,t_0)=\mathbf1-\ii\op\Omega\,\dd t.
+\op U(t_0+\dd t,t_0)=\mathbf1-\ii\op\Omega(t_0)\,\dd t+O((\dd t)^2).
 \end{equation}
-Unitarity, $\op U^{\dagger}\op U=\mathbf1$, requires $\op\Omega$ to be Hermitian:
+Expanding $\op U^\dagger\op U$ through first order gives $\mathbf1+\ii(\op\Omega^\dagger-\op\Omega)\dd t+O((\dd t)^2)$. Comparing the first-order coefficient with the identity requires
 \begin{equation}
 \op\Omega^{\dagger}=\op\Omega.
 \end{equation}
-Since $\op U$ is dimensionless, $\op\Omega$ has dimensions of frequency. By the Planck--Einstein energy--frequency relation $E=\hbar\omega$, we may set
+The generator $\op\Omega$ has units of frequency. Quantum dynamics identifies the energy observable with $\op H(t)=\hbar\op\Omega(t)$. Thus, to first order,
 \begin{equation}
 \op\Omega=\frac{\op H}{\hbar},\qquad
 \boxed{\op U(t_0+\dd t,t_0)=\mathbf1-\frac{\ii}{\hbar}\op H\,\dd t.}
@@ -93,7 +87,12 @@ If the Hamiltonian depends on time and the Hamiltonians at different times do no
 &\qquad\times \op H(t_1)\op H(t_2)\cdots\op H(t_n).
 \end{split}
 \end{equation}
-This is called the Dyson series.
+This is called the Dyson series. It follows by integrating the evolution equation with $\op U(t_0,t_0)=\mathbf1$:
+\begin{equation}
+\op U(t,t_0)=\mathbf1-\frac{\ii}{\hbar}\int_{t_0}^t
+\op H(t_1)\op U(t_1,t_0)\dd t_1.
+\end{equation}
+Substituting the same integral equation for $\op U(t_1,t_0)$ gives the second-order term with $t_2\le t_1$. Repeating this substitution produces all the nested integrals in the displayed series. The latest Hamiltonian always acts on the left.
 
 Below we mainly consider Hamiltonians that do not depend explicitly on time.
 
@@ -124,10 +123,10 @@ and its probability satisfies
 \begin{equation}
 |\braket{E}{\alpha,t}|^2=|\braket{E}{\alpha,t_0}|^2.
 \end{equation}
-The probability of occupying any stationary state is the same at all times as it was initially. Thus, if the system initially occupies a stationary state, it remains in that state; if its initial state is not stationary, it remains nonstationary.
+The energy populations remain fixed, while the relative phase between components of distinct energies changes at a rate set by their energy difference divided by $\hbar$. The next example shows how this relative phase becomes visible in spin measurements.
 
 \subsection*{4) Electron-spin precession}
-Consider the interaction of an electron's spin magnetic moment with an external magnetic field directed along $z$:
+Consider the interaction of an electron's spin magnetic moment with an external magnetic field directed along $z$. In this chapter's Gaussian electromagnetic convention $e$ denotes the signed charge of the electron ($e<0$) and $c$ is the speed of light:
 \begin{equation}
 \op H=-\left(\frac{e}{mc}\right)\op{\vect s}\cdot\vect B
 =-\frac{eB}{mc}\op s_z=\omega\op s_z,
@@ -192,7 +191,7 @@ Similarly,
 \node at (.17,.62){$\alpha$};
 \end{tikzpicture}
 \end{center}
-The expectation value $\langle\vect s\rangle$ precesses about the $z$ axis with time; the trajectory is a cone. This is the spin Larmor precession, with $\omega$ the Larmor frequency.
+For this initial state $\langle s_z\rangle=0$, and the expectation vector rotates in the $xy$ plane. For an initial state with nonzero $\langle s_z\rangle$, the vector traces a cone as illustrated. This is the spin Larmor precession, with $\omega$ the Larmor frequency.
 
 
 \interactiveguide{IC-02-01}{Spin precession}{After deriving spin precession, adjust the magnetic field and the initial spin direction. Track the Bloch vector and the spin probabilities, and check the precession frequency and norm conservation.}
@@ -206,13 +205,7 @@ we obtain $\Delta x\,\Delta p\ge\hbar/2$, where
 \begin{equation}
 \Delta A=\sqrt{\langle(\Delta\op A)^2\rangle}.
 \end{equation}
-By classical analogy, $x=x(t)$ and $p=p(E,p)$, one may suppose
-\begin{equation}
-\Delta t\,\Delta E\ge\frac\hbar2.
-\end{equation}
-This is the energy--time uncertainty relation. However, unlike $x$, $p$, $E$, $\op x$, $\op p$, and $\op H$ in quantum mechanics, time $t$ remains a classical quantity. What does $\Delta t$ mean?
-
-What are $\langle(\Delta\op H)^2\rangle$ and $\langle(\Delta t)^2\rangle$?
+The energy spread is the standard deviation of the Hamiltonian. A useful question is how fast the expectation of a time-independent observable can change for a given energy spread. We will derive a time scale directly from the evolution equation.
 
 For an arbitrary observable $\op O$,
 \begin{equation}
@@ -259,9 +252,9 @@ then
 \begin{equation}
 \boxed{\Delta t\,\Delta E\ge\frac\hbar2.}
 \end{equation}
-Thus $\Delta t$ is the time needed for the expectation value of a physical quantity $\op O$ to change by an amount equal to one standard deviation $\Delta O$. Clearly, both $\Delta t$ and $\Delta E$ are averages and uncertainties of physical quantities.
+Here $\Delta t$ is a local characteristic time, equal to the standard deviation of $O$ divided by the instantaneous rate of change of its mean. The bound relates the speed of state evolution to its energy spread.
 
-\textbf{Example.} In a stationary state $\Delta E=0$, and $\langle\op O\rangle$ is time independent:
+\textbf{Example.} In a stationary state $\Delta E=0$, and $\langle\op O\rangle$ is time independent. For an observable with nonzero spread the characteristic time is infinite:
 \begin{equation}
 \frac{\dd}{\dd t}\langle O\rangle=0,\qquad
 \Delta t=\Delta O\left|\frac{\dd\langle O\rangle}{\dd t}\right|^{-1}\longrightarrow\infty.

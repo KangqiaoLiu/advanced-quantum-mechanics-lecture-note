@@ -15,7 +15,7 @@ The constant term $V(x_0)$ can be incorporated into the energy. At the potential
 \begin{equation}
 V(x)\simeq\frac12V''(x_0)(x-x_0)^2.
 \end{equation}
-This approximates a harmonic-oscillator potential; therefore the harmonic oscillator has general significance.
+When $V''(x_0)>0$, set $m\omega^2=V''(x_0)$ and measure $x$ from $x_0$. Small vibrations of atoms in a solid and normal modes of electromagnetic fields are described by this same quadratic Hamiltonian.
 
 Classically,
 \begin{equation}
@@ -26,7 +26,15 @@ Quantum mechanically,
 \op H=\frac{\op p^2}{2m}+\frac12m\omega^2\op x^2,\qquad
 [\op x,\op p]=\ii\hbar.
 \end{equation}
-Because
+The classical quadratic energy suggests factoring it into two linear combinations of $x$ and $p$. In the quantum product, the commutator supplies an additional constant:
+\begin{equation}
+\left(\op x-\frac{\ii\op p}{m\omega}\right)
+\left(\op x+\frac{\ii\op p}{m\omega}\right)
+=\op x^2+\frac{\op p^2}{m^2\omega^2}
++\frac{\ii}{m\omega}[\op x,\op p]
+=\op x^2+\frac{\op p^2}{m^2\omega^2}-\frac{\hbar}{m\omega}.
+\end{equation}
+Hence
 \begin{equation}
 \op H=\frac{m\omega^2}{2}
 \left(\op x-\frac{\ii\op p}{m\omega}\right)
@@ -45,11 +53,11 @@ Then
 \boxed{\op H=\left(\op a^{\dagger}\op a+\frac12\right)\hbar\omega,\qquad
 [\op a,\op a^{\dagger}]=\mathbf1.}
 \end{equation}
-Clearly, $\op a$ is not Hermitian, $\op a^{\dagger}\ne\op a$. However, $\op a^{\dagger}\op a$ is Hermitian:
+The product $\op a^{\dagger}\op a$ is Hermitian:
 \begin{equation}
 (\op a^{\dagger}\op a)^{\dagger}=\op a^{\dagger}\op a.
 \end{equation}
-Since $\op H$ differs from $\op a^{\dagger}\op a$ only by a constant, they have common eigenstates. Let
+The Hamiltonian is an affine function of $\op a^{\dagger}\op a$, so they have common eigenstates. Let
 \begin{equation}
 \op a^{\dagger}\op a\ket n=n\ket n.
 \end{equation}
@@ -91,7 +99,7 @@ From $[\op a,\op a^{\dagger}]=1$,
 &=(n+1)\op a^{\dagger}\ket n.
 \end{split}
 \end{equation}
-If $\ket n$ is an eigenstate of $\op a^{\dagger}\op a$, so are $\op a\ket n$ and $\op a^{\dagger}\ket n$, with the following relationships:
+Whenever the resulting ket is nonzero, applying $\op a$ lowers the eigenvalue by one, and applying $\op a^\dagger$ raises it by one:
 \begin{equation}
 \begin{array}{c|c}
 \text{Eigenstate}&\text{Eigenvalue of }\op a^{\dagger}\op a\\\hline
@@ -102,7 +110,7 @@ If $\ket n$ is an eigenstate of $\op a^{\dagger}\op a$, so are $\op a\ket n$ and
 \op a^2\ket n&n-2
 \end{array}
 \end{equation}
-Hence $\op a$ is called the lowering (annihilation) operator and $\op a^{\dagger}$ the raising (creation) operator. Together with $n\ge0$, the possible eigenvalues have the form
+Hence $\op a$ is called the lowering (annihilation) operator and $\op a^{\dagger}$ the raising (creation) operator. Repeated lowering must stop before the eigenvalue becomes negative. For any eigenstate the sequence therefore terminates at a nonnegative eigenvalue $n_0$, giving the ladder
 \begin{equation}
 n=n_0,n_0+1,n_0+2,\ldots,\qquad n_0\ge0.
 \end{equation}
@@ -144,7 +152,7 @@ we obtain
 \mel n{\op a\op a^{\dagger}}n=|b_n|^2\braket{n+1}{n+1},\quad
 n+1=|b_n|^2,\quad |b_n|=\sqrt{n+1}.
 \end{equation}
-Choose the phases so that $a_n=\sqrt n$ and $b_n=\sqrt{n+1}$. Thus
+Starting with the normalized ground state, choose each next ket proportional to $\op a^\dagger\ket n$ with positive real coefficient. Adjointness then fixes the lowering coefficient to be positive as well. Thus
 \begin{equation}
 \boxed{\op a\ket n=\sqrt n\ket{n-1},\qquad
 \op a^{\dagger}\ket n=\sqrt{n+1}\ket{n+1}.}
@@ -180,7 +188,7 @@ x_{mn}=\sqrt{\frac\hbar{2m\omega}}
 p_{mn}=\ii\sqrt{\frac{m\hbar\omega}{2}}
 \bigl(-\sqrt n\delta_{m,n-1}+\sqrt{n+1}\delta_{m,n+1}\bigr).
 \end{equation}
-They are nondiagonal matrices. Note that $\mel n{\op x}n=\mel n{\op p}n=0$.
+Both matrices connect neighboring levels. Their diagonal entries vanish, so $\mel n{\op x}n=\mel n{\op p}n=0$.
 
 \subsection*{6) Coordinate representation}
 For the ground state $\ket0$,
@@ -226,16 +234,7 @@ For an excited state,
 \bra x\left(\op x-\frac{\ii}{m\omega}\op p\right)^n\ket0.
 \end{split}
 \end{equation}
-Insert $n$ position completeness relations:
-\begin{equation}
-\begin{split}
-\psi_n(x)=\frac1{\sqrt{n!}}\left(\frac{m\omega}{2\hbar}\right)^{n/2}
-\int\dd x_1\cdots\dd x_n\;&\mel x{\op x-\frac{\ii}{m\omega}\op p}{x_1}
-\mel{x_1}{\op x-\frac{\ii}{m\omega}\op p}{x_2}\\[-2pt]
-&\cdots\mel{x_{n-1}}{\op x-\frac{\ii}{m\omega}\op p}{x_n}\braket{x_n}0.
-\end{split}
-\end{equation}
-Using the position and momentum matrix elements gives
+In the position representation each application of $\op a^\dagger$ acts as $\sqrt{m\omega/(2\hbar)}(x-\hbar\partial_x/(m\omega))$ on the preceding wavefunction. Applying this differential operator $n$ times yields
 \begin{equation}
 \boxed{\psi_n(x)=\frac1{\sqrt{n!}}\left(\frac{m\omega}{2\hbar}\right)^{n/2}
 \left(x-\frac\hbar{m\omega}\frac{\dd}{\dd x}\right)^n\psi_0(x).}
@@ -249,27 +248,21 @@ E_n=\left(n+\frac12\right)\hbar\omega,\qquad n=0,1,2,3,\ldots.
 \end{equation}
 The ground-state energy $E_0=\hbar\omega/2>0$ is the zero-point energy. An excited state involves quanta of energy $\varepsilon=\hbar\omega$. When the oscillator is in the $n$-th excited state, $n$ quanta have been excited.
 
-$n$: quantum number, particle number.
-
-$\op N=\op a^{\dagger}\op a$ is the particle-number operator; $\op a$ is a particle-annihilation operator and $\op a^{\dagger}$ a particle-creation operator.
-
-The common representation of $\op H$ and $\op N$ is the particle-number representation.
-
-To summarize the algebraic solution: bound states $\to$ discrete spectrum $\to$ identify lowering and raising operators for the discrete quantum numbers. The particle-number representation is the foundation of the second-quantization scheme.
+The number operator $\op N=\op a^{\dagger}\op a$ counts excitation quanta of this oscillator mode. For a quantized electromagnetic mode these quanta are photons; for a mechanical vibration they are vibrational excitations. In either case the ladder operators add or remove one quantum of energy $\hbar\omega$. Chapter 7 generalizes this occupation-number description to many modes and identical particles.
 
 \subsection*{8) Casimir effect}
 Does the zero-point energy have observable effects? Consider the vacuum energy of the quantized electromagnetic field.
 
-According to Planck's studies of blackbody radiation, the electromagnetic field consists of harmonic oscillations of different frequencies $\omega_k$ (energy $\hbar\omega_k$). Here $k$ is the wave number, $\omega_k=ck$, and $n$ is the number of photons of energy $\hbar\omega_k$. The total electromagnetic-field energy is written
+According to Planck's studies of blackbody radiation, the electromagnetic field consists of harmonic oscillations of different frequencies $\omega_k$ (energy $\hbar\omega_k$). Here $k$ is the wave number, $\omega_k=ck$, and $n$ is the number of photons of energy $\hbar\omega_k$. For equal populations $n_{\vect k}$ of the two polarizations, the energy per volume $\mathcal V$ is
 \begin{equation}
-E=2\int\frac{\dd^3k}{(2\pi)^3}\sum_{n=0}^{\infty}
-\left(n+\frac12\right)\hbar\omega_k.
+\frac{E}{\mathcal V}=2\int\frac{\dd^3k}{(2\pi)^3}
+\left(n_{\vect k}+\frac12\right)\hbar\omega_k.
 \end{equation}
 Boundary conditions change the distribution of frequencies, hence the distribution of wave numbers $k$.
 
 The vacuum is the unexcited state, $n=0$, with vacuum energy
 \begin{equation}
-E=\int\frac{\dd^3k}{(2\pi)^3}\hbar\omega_k,
+\frac{E}{\mathcal V}=\int\frac{\dd^3k}{(2\pi)^3}\hbar\omega_k,
 \end{equation}
 which is infinite. In ordinary calculations it is subtracted as the background to excitations. The question is whether the vacuum energy itself has observable effects.
 

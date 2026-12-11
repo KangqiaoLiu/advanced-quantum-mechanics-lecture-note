@@ -17,8 +17,7 @@ Let
 Since
 \begin{equation}
 \mel{\vect x}{\op H}{\vect x'}
-=\delta^{(3)}(\vect x-\vect x')
-\left[-\frac{\hbar^2}{2m}\nabla^2+V(\vect x)\right],
+=\left[-\frac{\hbar^2}{2m}\nabla_{\vect x}^2+V(\vect x)\right]\delta^{(3)}(\vect x-\vect x'),
 \end{equation}
 we obtain
 \begin{equation}
@@ -32,7 +31,12 @@ Put
 \begin{equation}
 \psi(\vect x,t)=\varphi(\vect x)T(t).
 \end{equation}
-If $\op H$ has no time dependence, inserting this into the Schr\"odinger equation separates it into two equations. The time-dependent factor is
+For a time-independent potential, insert this product and divide by $\varphi(\vect x)T(t)$ where it is nonzero:
+\begin{equation}
+\ii\hbar\frac{T'(t)}{T(t)}
+=\frac{[-\hbar^2\nabla^2/(2m)+V(\vect x)]\varphi(\vect x)}{\varphi(\vect x)}.
+\end{equation}
+The left side depends only on time and the right only on position, so both equal a constant $E$. Choosing $T(0)=1$ gives
 \begin{equation}
 T(t)=e^{-\ii Et/\hbar}.
 \end{equation}
@@ -45,7 +49,7 @@ A stationary state is
 \begin{equation}
 \psi_E(\vect x,t)=\varphi_E(\vect x)e^{-\ii Et/\hbar}.
 \end{equation}
-For bound states the bound-state condition
+For the usual confining potentials, square-integrability and the bound-state boundary condition
 \begin{equation}
 \lim_{|\vect x|\to\infty}\varphi_E(\vect x)=0
 \end{equation}
@@ -62,7 +66,16 @@ The probability density of finding the particle at a given point is
 \rho(\vect x,t)=|\braket{\vect x}{\psi(t)}|^2
 =|\psi(\vect x,t)|^2=\psi^*(\vect x,t)\psi(\vect x,t).
 \end{equation}
-When $V(\vect x)$ is real, the Schr\"odinger equation can be written as the continuity equation,
+For real $V$, differentiate the probability density and substitute the Schr\"odinger equation and its complex conjugate:
+\begin{equation}
+\begin{aligned}
+\partial_t\rho&=\psi^*\partial_t\psi+\psi\partial_t\psi^*\\
+&=\frac{\ii\hbar}{2m}(\psi^*\nabla^2\psi-\psi\nabla^2\psi^*)\\
+&=\frac{\ii\hbar}{2m}\vect\nabla\cdot
+(\psi^*\vect\nabla\psi-\psi\vect\nabla\psi^*).
+\end{aligned}
+\end{equation}
+This gives the continuity equation
 \begin{equation}
 \boxed{\frac{\partial\rho(\vect x,t)}{\partial t}
 +\vect\nabla\cdot\vect j(\vect x,t)=0,}
@@ -88,12 +101,7 @@ If we integrate over all space,
 \frac{\dd}{\dd t}\int_{\mathbb R^3}\dd^3r\,\rho(\vect r,t)
 =-\oint_{\infty}\dd\vect S\cdot\vect j(\vect r,t)=0.
 \end{equation}
-Therefore $\int\dd^3r\,\rho(\vect r,t)$ is independent of time and is a constant. This implies:
-\begin{enumerate}[label=\alph*)]
-\item Total probability is conserved; particles are neither created nor annihilated. This describes nonrelativistic quantum mechanics.
-\item The normalization of a wavefunction is independent of time. Schr\"odinger evolution preserves normalization.
-\item If $V$ is complex, probability is not conserved, and this can effectively describe creation and annihilation of particles.
-\end{enumerate}
+Therefore $\int\dd^3r\,\rho(\vect r,t)$ is independent of time and is a constant. For vanishing flux at infinity, a normalized initial wavefunction remains normalized. If the potential includes an imaginary part, the same derivation gives a source term $2\operatorname{Im}V\,|\psi|^2/\hbar$ on the right of the continuity equation. This connects directly to the effective loss Hamiltonian introduced earlier.
 
 \subsection*{3) How does a quantum system approach a classical system?}
 An operator in a general state has no definite value, whereas its expectation value does. Thus expectation values of quantum observables correspond to physical quantities in classical mechanics.
@@ -128,7 +136,12 @@ Insert this into the stationary Schr\"odinger equation,
 \left[-\frac{\hbar^2}{2m}\nabla^2+V(\vect r)\right]\psi(\vect r)
 =E\psi(\vect r).
 \end{equation}
-We find
+Differentiate the exponential:
+\begin{equation}
+\vect\nabla\psi=\frac{\ii}{\hbar}(\vect\nabla s)\psi,\qquad
+\nabla^2\psi=\left[\frac{\ii}{\hbar}\nabla^2s-\frac{(\vect\nabla s)^2}{\hbar^2}\right]\psi.
+\end{equation}
+Substitute and cancel the common exponential to find
 \begin{equation}
 \frac{(\vect\nabla s)^2}{2m}+V(\vect r)-E
 -\frac{\ii\hbar}{2m}\nabla^2s=0.
@@ -146,7 +159,7 @@ Equate like powers of $\hbar$:
 &\vdots
 \end{array}
 \end{equation}
-For one dimension,
+In one dimension the leading equation is $(s_0')^2=2m(E-V)$. The next is $s_1's_0'+s_0''/2=0$, so $s_1'=-s_0''/(2s_0')=-p'/(2p)$ in a classically allowed region. Integrating the two equations gives
 \begin{equation}
 s_0(x)=\pm\int^x p(x')\dd x'+C,\qquad
 s_1(x)=-\ln\sqrt{p(x)}+\widetilde C,
@@ -198,6 +211,6 @@ Substitution into the stationary Schr\"odinger equation gives
 -\frac{2m}{\hbar^2}\left.\frac{\dd V}{\dd x}\right|_{x_0}
 (x-x_0)\varphi=0.
 \end{equation}
-The exact solutions are Bessel functions of order $\pm\frac13$. Consider their asymptotic solutions when $|x-x_0|$ is large and require continuity with the classically allowed and forbidden solutions on either side of $x_0$. In this way the constants $C_1,C_2,C_3,C_4$ can be fixed.
+For a simple turning point with $V'(x_0)\ne0$, set $z=[2mV'(x_0)/\hbar^2]^{1/3}(x-x_0)$ using the real cube root. The equation becomes $\dd^2\varphi/\dd z^2-z\varphi=0$, the Airy equation. Its two independent solutions are $\operatorname{Ai}(z)$ and $\operatorname{Bi}(z)$. Their large-$|z|$ behavior connects the oscillating solution in the allowed region to the growing and decaying solutions in the forbidden region. The connection is the basis for semiclassical estimates of tunneling and bound-state energies.
 
 \interactiveguide{IC-02-05}{WKB near a turning point}{After the WKB derivation, compare the approximate wavefunction with the exact reference near a turning point. Locate the region where the semiclassical approximation fails and inspect how the error changes with the parameters.}
