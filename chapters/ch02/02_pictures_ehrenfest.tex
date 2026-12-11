@@ -5,7 +5,7 @@ The time evolution of a measured mean can be calculated by evolving the state, o
 \subsection*{1) Two kinds of unitary transformations}
 Suppose we only want to predict the mean position of a translated wave packet or the mean spin at a later time. Computing every component of the final state may be unnecessary. We can instead transform the measured observable. First recall the two operations acting on states:
 \begin{equation}
-\ket\alpha\longrightarrow\op U(\dd\vect x)\ket\alpha
+\ket\alpha\longrightarrow\op U_{\mathrm{tr}}(\dd\vect x)\ket\alpha
 =\left(\mathbf1-\frac{\ii}{\hbar}\op{\vect p}\cdot\dd\vect x\right)\ket\alpha,
 \end{equation}
 \begin{equation}
@@ -23,7 +23,7 @@ Equivalently, one may leave the state $\ket\alpha$ unchanged and transform the p
 \end{equation}
 The two methods are completely equivalent: the time dependence may be assigned either to the state or to the observable. For example, under a spatial displacement,
 \begin{equation}
-\op x\longrightarrow\op U^{\dagger}(\dd\vect x)\op x\op U(\dd\vect x)
+\op x\longrightarrow\op U_{\mathrm{tr}}^{\dagger}(\dd\vect x)\op x\op U_{\mathrm{tr}}(\dd\vect x)
 =\left(\mathbf1+\frac{\ii}{\hbar}\op{\vect p}\cdot\dd\vect x\right)
 \op x\left(\mathbf1-\frac{\ii}{\hbar}\op{\vect p}\cdot\dd\vect x\right)
 =\op x+\frac{\ii}{\hbar}[\op{\vect p}\cdot\dd\vect x,\op x]

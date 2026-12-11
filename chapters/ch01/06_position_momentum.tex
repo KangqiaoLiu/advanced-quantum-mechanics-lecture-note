@@ -304,3 +304,14 @@ Spherical symmetry gives $\langle\op{\vect p}\rangle=0$ because each component i
 \langle p\rangle=\frac{\displaystyle\int\dd p\,p^3|\braket{\vect p}\psi|^2}
 {\displaystyle\int\dd p\,p^2|\braket{\vect p}\psi|^2}.
 \end{equation}
+The substitution $q=a_0p/\hbar$ removes the dimensional constants from the ratio. The two integrals are
+\begin{equation}
+\int_0^\infty\frac{q^3\,\dd q}{(1+q^2)^4}=\frac1{12},
+\qquad
+\int_0^\infty\frac{q^2\,\dd q}{(1+q^2)^4}=\frac{\pi}{32}.
+\end{equation}
+The first follows from $u=q^2$; the second follows from $q=\tan\vartheta$, which gives $\int_0^{\pi/2}\sin^2\vartheta\cos^4\vartheta\,\dd\vartheta$. Their ratio gives
+\begin{equation}
+\langle p\rangle=\frac{8\hbar}{3\pi a_0}.
+\end{equation}
+The bound electron has zero mean momentum vector, but nonzero mean momentum magnitude of order $\hbar/a_0$. Localization on the atomic length scale produces a momentum distribution on the reciprocal length scale. We will use the same Fourier relation for freely propagating wave packets in Chapter 2.

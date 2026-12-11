@@ -1,13 +1,13 @@
 % SOURCE: Chinese PDF viewer pp. 77--83.
 \section{Eigenvalues and Eigenstates of Angular Momentum}
-We study the eigenvalues and eigenstates of a general angular momentum. The general definition of angular momentum $\op{\vect J}$ is its commutation relation,
+A spin-$1/2$ has two possible outcomes for any component of angular momentum, whereas an orbital state can have more. We will determine the allowed values and the number of states directly from the rotation algebra. The resulting basis will be useful for solving rotationally invariant Hamiltonians. The general definition of angular momentum $\op{\vect J}$ is its commutation relation,
 \begin{equation}
 [\op J_i,\op J_j]=\ii\hbar\epsilon_{ijk}\op J_k.
 \end{equation}
 A mechanical quantity satisfying this relation is called an angular momentum. Orbital angular momentum $\op{\vect L}$ and spin angular momentum are special cases. We employ an algebraic method, analogous to that used for the harmonic oscillator, to find the eigenvalues of $\op{\vect J}^{\,2}$ and $\op J_z$.
 
 \subsection*{1) Definition of angular momentum squared}
-Define the operator describing the magnitude of angular momentum:
+The three components generally have no common eigenbasis. The squared magnitude is a natural candidate for a rotationally invariant observable. We will show that it commutes with every component, so a basis can be labeled by the magnitude and one projection. Define
 \begin{equation}
 \op{\vect J}^{\,2}=\op J_x^2+\op J_y^2+\op J_z^2=\op J_i\op J_i.
 \end{equation}
@@ -57,7 +57,7 @@ The new commutation relations are
 \end{equation}
 
 \subsection*{3) Positivity bound}
-Take an expectation value in $\ket{\lambda,m}$:
+Before constructing the ladder, we need to know that it has endpoints. The nonnegative squares of the transverse components limit the size of the projection $m$. Take an expectation value in $\ket{\lambda,m}$:
 \begin{equation}\begin{aligned}
 \mel{\lambda,m}{\op{\vect J}^{\,2}-\op J_z^2}{\lambda,m}
 &=\frac12\mel{\lambda,m}{\op J_+\op J_-+\op J_-\op J_+}{\lambda,m},\\

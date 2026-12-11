@@ -75,7 +75,7 @@ For example, a projective $z$ measurement of $\ket{s_x^+}$ changes its density m
 
 \subsection*{3) A measurement as a system--probe interaction}
 
-Denote the measured system by $S$ and the probe or meter by $M$. Prepare an initially uncorrelated state
+In the preceding calculation the measurement was specified by its system projectors. A detector actually interacts with the system and produces a readout. We will derive the measurement operators on the system from that interaction and a projective readout of the detector. Denote the measured system by $S$ and the probe or meter by $M$. Prepare an initially uncorrelated state
 \begin{equation}
 \ket{\Psi_{SM}(0)}=\ket{\psi}_S\otimes\ket\theta_M.
 \end{equation}
@@ -120,6 +120,7 @@ The system's state generally changes even if no direct projective measurement wa
 \label{fig:indirect-measurement-thesis}
 \end{figure}
 \subsection*{4) POVMs and quantum instruments}
+The induced operators give both an outcome probability and a new conditional state. To predict a detector's outcome statistics for any input, collect the positive operators that enter those probabilities. The conditional state is obtained using the full induced operators.
 
 For a mixed input, average the outcome probabilities over its pure-state preparations using the trace formula from Section 4.1. This gives $p_j=\operatorname{tr}(\op\rho_S\op M_j^\dagger\op M_j)$. Define the positive operators
 \begin{equation}
