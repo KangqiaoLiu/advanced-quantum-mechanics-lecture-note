@@ -31,6 +31,9 @@ require(all((ROOT/'chapters'/f).exists() for f in ['ch06/03_bosons.tex','ch06/04
 require(main.index(r'\input{chapters/ch02/01_time_evolution}') < main.index(r'\input{chapters/ch01/03a_nonhermitian_dimer}') < main.index(r'\input{chapters/ch02/02_pictures_ehrenfest}'), 'non-Hermitian model follows the Schrödinger equation')
 require(main.index(r'\chapter{Density Operators, Quantum Measurements, and Quantum Information}') < main.index(r'\input{chapters/ch03/03_density_operators}') < main.index(r'\input{chapters/ch03/03a_quantum_measurement}') < main.index(r'\input{chapters/ch03/07_bell_inequality}') < main.index(r'\input{chapters/ch03/08_quantum_teleportation}') < main.index(r'\chapter{Approximation Methods}'), 'density operators, measurements, Bell inequality and teleportation form an independent chapter')
 
+require(main.index(r'\chapter{Identical Particles and Second Quantization}') < main.index(r'\chapter{Topological Condensed Matter Physics}') < main.index(r'\chapter{Quantum Machine Learning}') < main.index(r'\chapter{Relativistic Quantum Mechanics}'), 'many-body, topology, quantum ML and relativity follow the approved order')
+require(main.rfind(r'\chapter{') == main.index(r'\chapter{Relativistic Quantum Mechanics}'), 'relativity is the final chapter')
+
 # Complex winding of q*(k) = t1 + t2 exp(+i k).
 def winding(t1,t2,n=2048):
     a=[cmath.phase(t1+t2*cmath.exp(1j*(-math.pi+2*math.pi*j/n))) for j in range(n+1)]

@@ -15,9 +15,9 @@ The course develops quantum mechanics from its mathematical foundations through 
 5. **Approximation Methods:** perturbation theory, variational methods and driven quantum dynamics.
 6. **Scattering Theory:** Green functions, Lippmann–Schwinger equation, Born approximations and partial-wave scattering.
 7. **Identical Particles and Second Quantization:** permutation symmetry, identical particles, bosons, fermions and second quantization.
-8. **Relativistic Quantum Mechanics:** Pauli and Dirac equations and relativistic spinors.
-9. **Topological Condensed Matter Physics:** SSH chains, edge states, Chern insulators and Thouless pumping.
-10. **Quantum Machine Learning:** quantum circuits, variational training, gradients and quantum kernels.
+8. **Topological Condensed Matter Physics:** SSH chains, edge states, Chern insulators and Thouless pumping.
+9. **Quantum Machine Learning:** quantum circuits, variational training, gradients and quantum kernels.
+10. **Relativistic Quantum Mechanics:** Pauli and Dirac equations and relativistic spinors.
 
 ## Studying with the interactive companion
 

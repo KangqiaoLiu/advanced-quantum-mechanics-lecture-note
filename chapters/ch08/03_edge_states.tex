@@ -1,39 +1,123 @@
 \section{Boundary States and Bulk--Boundary Correspondence}
-We now open the chain, retaining a leftmost $A_1$ and a rightmost $B_N$. On a finite chain the real-space Hamiltonian is Eq.~\eqref{eq:ssh-real} without the last bond between the two ends.
 
-\subsection*{1) The limit of separated dimers}
-When $t_2=0$, each $A_n$ bonds to $B_n$: the chain consists of $N$ isolated dimers, with energies $\pm t_1$ and no leftover sites. When $t_1=0$, the inter-cell bonds connect $B_n$ to $A_{n+1}$. The end orbitals $A_1$ and $B_N$ are unpaired and have exactly zero energy. They are localized at the boundaries.
+The periodic SSH chain has a bulk band gap in both regimes, but its winding depends on which bond is stronger. To see what this predicts physically, we now examine an open chain with $N$ cells. Keep the leftmost $A_1$ and rightmost $B_N$ and remove only the bond from $B_N$ back to $A_1$. This choice of boundary is consistent with the unit cell used to calculate the winding.
 
-\subsection*{2) Constructing an edge-state wavefunction}
-For finite $t_1/t_2$, let a possible left-edge state have amplitudes only on the $A$ sublattice,
-$\ket{\psi_L}=\sum_{n\geq1}u_n\ket{A_n}$.
-At zero energy, the amplitude of each $B_n$ component of $\op H\ket{\psi_L}$ must vanish:
+\subsection*{1) Begin with two limits that can be solved by inspection}
+
+An isolated pair of sites coupled by a positive hopping $t$ has Hamiltonian $t\sigma_x$ in the basis of the two sites. Its eigenstates are their symmetric and antisymmetric combinations, with energies $+t$ and $-t$. A site with no hopping or on-site energy has energy zero.
+
+When $t_2=0$, every cell is an isolated dimer $A_n$--$B_n$. There are $N$ states at $-t_1$ and $N$ at $+t_1$, with no zero-energy end sites. When $t_1=0$, only the bonds $B_n$--$A_{n+1}$ remain. There are $N-1$ dimers, giving $N-1$ states at each of $\pm t_2$, and the two unpaired sites $A_1,B_N$ give two additional states at zero energy. In both cases there are $2N$ states in total.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1cm]
+\foreach \y/\lab in {1.2/{$t_2=0$},0/{$t_1=0$}}{
+\node[anchor=east] at (-.2,\y) {\lab};
+\foreach \j in {0,...,3}{
+\filldraw[fill=blue!15,draw=blue!65!black] (2*\j,\y) circle (.13);
+\filldraw[fill=orange!20,draw=orange!70!black] (2*\j+.8,\y) circle (.13);
+}}
+\foreach \j in {0,...,3}{\draw[line width=2pt] (2*\j+.13,1.2)--(2*\j+.67,1.2);}
+\foreach \j in {0,...,2}{\draw[line width=2pt] (2*\j+.93,0)--(2*\j+1.87,0);}
+\node[below] at (0,-.16) {$A_1$};
+\node[below] at (6.8,-.16) {$B_N$};
+\draw[red!70!black,thick] (0,0) circle (.22);
+\draw[red!70!black,thick] (6.8,0) circle (.22);
+\end{tikzpicture}
+\end{center}
+The red circles mark the unpaired boundary orbitals. Their zero energy lies inside the bulk gap. The two limiting systems have identical bulk energies if their nonzero hoppings are equal, but only the inter-cell dimer pattern leaves these end states for the chosen termination.
+
+\subsection*{2) Follow the left end state away from the isolated-dimer limit}
+
+When we turn on $t_1$, the isolated site $A_1$ couples to $B_1$. We seek a state that remains localized at the left end. Start with a general one-particle wavefunction
 \begin{equation}
- t_1u_n+t_2u_{n+1}=0
- \quad\Longrightarrow\quad
- u_{n+1}=-\frac{t_1}{t_2}u_n.
+\ket\psi=\sum_{n=1}^N\bigl(u_n\ket{n,A}+v_n\ket{n,B}\bigr).
 \end{equation}
-Thus on a semi-infinite chain,
-\begin{equation}\label{eq:ssh-leftedge}
-\boxed{\ket{\psi_L}=\sqrt{1-\left|\frac{t_1}{t_2}\right|^2}
- \sum_{n=1}^{\infty}\left(-\frac{t_1}{t_2}\right)^{n-1}\ket{A_n}}
-\end{equation}
-for $|t_1/t_2|<1$. The sum of squared amplitudes equals unity because it is a geometric series. The localization length (in units of the cell spacing) is
+Here $u_n,v_n$ are complex site amplitudes, not occupations. From the real-space hopping in Eq.~\eqref{eq:ssh-real}, the action on each site is
 \begin{equation}
- \xi^{-1}=\ln\!\left|\frac{t_2}{t_1}\right|.
+\begin{aligned}
+\op H\ket{n,A}&=t_1\ket{n,B}+t_2\ket{n-1,B},\\
+\op H\ket{n,B}&=t_1\ket{n,A}+t_2\ket{n+1,A}.
+\end{aligned}
 \end{equation}
-There is an analogous state on the right end, supported on the $B$ sublattice. On a finite chain the two edge states hybridize weakly; their energies split by an amount exponentially small in the chain length. Exact zero energy follows directly only for an idealized isolated edge or a suitable sublattice imbalance.
-
-\subsection*{3) What is protected?}
-The winding number $\nu=1$ for the periodic chain and the localized end modes for the open chain describe the same phase. This is a simple case of \emph{bulk--boundary correspondence}: a topological invariant of the gapped bulk constrains boundary phenomena. Boundary termination matters, and perturbations preserving chiral symmetry and the bulk gap preserve the appropriate topological distinction. If chiral symmetry is broken, boundary energies can shift and the SSH winding need not remain quantized.
-
-The main result of the SSH model can be summarized in a single connected sequence:
+Terms referring to sites outside the chain are absent. Collecting the coefficients of each site in $\op H\ket\psi=E\ket\psi$ gives
 \begin{equation}
- \text{alternating hopping}\longrightarrow
- \op h(k)\longrightarrow
- \nu\ \text{and}\ \gamma_{\mathrm{Zak}}
- \longrightarrow\text{localized edge states}.
+\begin{aligned}
+E u_n&=t_1v_n+t_2v_{n-1},&v_0&=0,\\
+E v_n&=t_1u_n+t_2u_{n+1},&u_{N+1}&=0.
+\end{aligned}
+\label{eq:ssh-open-recursion}
 \end{equation}
-It provides a starting point for the higher-dimensional invariants studied next~\cite{Asboth2016}.
+The first line collects amplitudes arriving at $A_n$; the second collects those arriving at $B_n$.
 
-\interactiveguide{IC-08-03}{SSH boundaries and symmetry}{After constructing the edge-state wavefunction, vary chain termination, system size and chiral-symmetry-breaking terms. Compare edge localization and finite-size energy splitting with the predicted exponential decay.}
+At $t_1=0$ the left-edge state was entirely on the $A$ sublattice. Moreover chiral symmetry maps an eigenstate at zero energy to another zero-energy state, so a zero-mode eigenspace can be resolved into states of definite sublattice sign. This motivates trying $E=0$ and $v_n=0$ while allowing the amplitudes on $A$ to change. First consider a semi-infinite chain, $n=1,2,\ldots$, so there is no right-end constraint. The first line is automatically satisfied, and the second gives
+\begin{equation}
+t_1u_n+t_2u_{n+1}=0,\qquad u_{n+1}=-\frac{t_1}{t_2}u_n .
+\end{equation}
+The two hopping paths into each $B_n$ cancel. For $t_2>0$, define $r=t_1/t_2$. Starting at $u_1$, the recurrence gives
+\begin{equation}
+u_2=-ru_1,\qquad u_3=r^2u_1,\qquad
+u_n=(-r)^{n-1}u_1.
+\end{equation}
+A nonzero state must have finite norm. For $0\le r<1$,
+\begin{equation}
+\braket\psi\psi=|u_1|^2\sum_{n=1}^{\infty}r^{2(n-1)}
+=\frac{|u_1|^2}{1-r^2}.
+\end{equation}
+Choose $u_1=\sqrt{1-r^2}$, obtaining the exact normalized semi-infinite left-edge eigenstate
+\begin{equation}
+\boxed{\ket{\psi_L}=\sqrt{1-r^2}\sum_{n=1}^{\infty}(-r)^{n-1}\ket{n,A},
+\qquad r=t_1/t_2<1.}
+\label{eq:ssh-leftedge}
+\end{equation}
+For $r=1$ the amplitudes do not decay, and for $r>1$ they grow; the nonzero solution is not normalizable. The alternative zero-mode ansatz on sublattice $B$ gives $t_1v_n+t_2v_{n-1}=0$ and $v_0=0$, which forces every $v_n=0$ when $t_1>0$. Thus for positive hoppings the specified semi-infinite left boundary has a zero mode precisely when $t_2>t_1$. This is exactly the condition $\nu=1$ obtained independently from the periodic bulk.
+
+The amplitude magnitude behaves as $r^{n-1}=e^{-(n-1)/\xi}$. Comparing exponents gives the localization length in units of the cell spacing:
+\begin{equation}
+\xi^{-1}=-\ln r=\ln(t_2/t_1).
+\end{equation}
+The probability decays with twice this exponent. In fact, with $s=r^2$,
+\begin{equation}
+P_n=(1-s)s^{n-1},\qquad
+\langle n\rangle=(1-s)\sum_{n=1}^{\infty}ns^{n-1}
+=\frac1{1-s}.
+\end{equation}
+The last step follows by differentiating $\sum_{n=0}^{\infty}s^n=1/(1-s)$. The mean distance from the first cell is $\langle n\rangle-1$. As $r\to1^-$, both the localization length and mean distance diverge; simultaneously the bulk gap tends to zero.
+
+\subsection*{3) Why a finite chain need not have exact zero energies}
+
+For a finite chain, the last equation for the $B_N$ site requires $t_1u_N=0$ if $E=0$ and $v_n=0$. When both hoppings are nonzero, this is incompatible with the left-edge recurrence for a nonzero $u_1$. Similarly there is no exact right-edge zero mode. The two edges can communicate through exponentially small tails.
+
+For $0<r<1$, truncate the left-edge wavefunction and normalize it:
+\begin{equation}
+\ket{L}=\mathcal N_N\sum_{n=1}^N(-r)^{n-1}\ket{n,A},
+\qquad
+\mathcal N_N=\sqrt{\frac{1-r^2}{1-r^{2N}}}.
+\end{equation}
+By reflection, the corresponding right-edge trial state is $\ket R=\mathcal N_N\sum_{n=1}^N(-r)^{N-n}\ket{n,B}$. They are orthogonal because their sublattices differ. Applying the Hamiltonian gives exact cancellation on every $B_n$ with $n<N$ and leaves only
+\begin{equation}
+\op H\ket L=\mathcal N_N t_1(-r)^{N-1}\ket{N,B}.
+\end{equation}
+Its norm is exponentially small with $N$, and $\|\op H\ket R\|$ is equal by reflection. For any normalized superposition of $\ket L,\ket R$, the norm of $\op H$ applied to it is at most this same small scale, because the two residuals live on different sublattices. The variational principle applied to the positive operator $\op H^2$ therefore ensures at least two eigenvalues of $\op H^2$ no larger than this residual norm squared. Chiral symmetry pairs the corresponding energies as $\pm E$; for a long chain with fixed $r<1$ they lie deep inside the bulk gap. The projected coupling is
+\begin{equation}
+\mel R{\op H}L=\mathcal N_N^2t_1(-r)^{N-1}.
+\end{equation}
+Diagonalizing the Hamiltonian restricted to the span of these trial states gives approximate energies $\pm|\mel R{\op H}L|$. This is a two-state approximation, not an exact formula for a short finite chain. In the isolated-dimer limit the end states are exactly at zero, and in the semi-infinite limit each edge has an exact zero mode.
+
+\subsection*{4) What is protected, and under which assumptions?}
+
+We have found the same condition in two independent calculations: the bulk winding is one when $t_2>t_1$, and the semi-infinite chain with this termination has a localized zero-energy state in the same regime. The relationship between a bulk invariant and boundary modes is called bulk--boundary correspondence. The SSH calculation illustrates it without appealing to a general theorem~\cite{Asboth2016}.
+
+The distinction depends on chiral symmetry. To see why, add a staggered on-site energy: $+\Delta$ on $A$ and $-\Delta$ on $B$. The Bloch Hamiltonian becomes $\op h_\Delta(k)=\op h(k)+\Delta\sigma_z$. Since $\Gamma=\sigma_z$,
+\begin{equation}
+\Gamma h_\Delta(k)\Gamma=-h(k)+\Delta\sigma_z\ne-h_\Delta(k)
+\quad(\Delta\ne0).
+\end{equation}
+Its eigenvalues are
+\begin{equation}
+E_\pm(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k+\Delta^2}.
+\end{equation}
+For $\Delta\ne0$ the gap never closes even at $t_1=t_2$. We can connect the two original dimerized limits by first turning on $\Delta$, then changing the hoppings, then turning $\Delta$ off. The planar winding is no longer a protected invariant because $\vect d$ can move out of the plane. The semi-infinite left state constructed above, if it still exists, shifts from energy zero to $+\Delta$ because it lies entirely on $A$. Hence a symmetry-breaking perturbation need not destroy an edge state immediately, but it removes the protection of its zero energy and of the chiral topological distinction.
+
+The next section asks how the geometry changes when the momentum parameter space has two independent directions.
+
+\interactiveguide{IC-08-03}{SSH boundaries and symmetry}{After deriving the site recurrences, vary the termination, system size and staggered potential. Compare edge localization and finite-size splitting with the predicted decay.}

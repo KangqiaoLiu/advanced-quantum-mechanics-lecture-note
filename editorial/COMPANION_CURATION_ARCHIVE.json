@@ -35,15 +35,15 @@
     },
     {
       "number": 8,
-      "name": "Relativistic Quantum Mechanics"
-    },
-    {
-      "number": 9,
       "name": "Topological Condensed Matter Physics"
     },
     {
-      "number": 10,
+      "number": 9,
       "name": "Quantum Machine Learning"
+    },
+    {
+      "number": 10,
+      "name": "Relativistic Quantum Mechanics"
     }
   ],
   "labs": [
@@ -785,76 +785,8 @@
       "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
     },
     {
-      "id": "IC-07-01",
-      "chapter": 8,
-      "title": "From Schrödinger to Pauli",
-      "level": "guided",
-      "source": "chapters/ch07/01_relativistic_wave_equations.tex",
-      "question": "Where does spin enter the Pauli Hamiltonian with electromagnetic coupling?",
-      "observable": "Spin magnetic term, operator products, sign checks",
-      "route": "core",
-      "stage": "implemented",
-      "minutes": "15–30",
-      "page": "labs/IC-07-01/index.html",
-      "editorial_track": "selected"
-    },
-    {
-      "id": "IC-07-02",
-      "chapter": 8,
-      "title": "Klein–Gordon versus Dirac",
-      "level": "guided",
-      "source": "chapters/ch07/01_relativistic_wave_equations.tex",
-      "question": "Why does linearizing relativistic dispersion require matrix algebra?",
-      "observable": "Dispersion, Clifford anticommutators, spinor dimension",
-      "route": "core",
-      "stage": "implemented",
-      "minutes": "15–30",
-      "page": "labs/IC-07-02/index.html",
-      "editorial_track": "selected"
-    },
-    {
-      "id": "IC-07-03",
-      "chapter": 8,
-      "title": "Dirac spinor components",
-      "level": "guided",
-      "source": "chapters/ch07/03_free_dirac_plane_waves.tex",
-      "question": "How do the components of a free Dirac spinor depend on momentum?",
-      "observable": "Positive-energy spinors, component weights, limit",
-      "route": "extension",
-      "stage": "planned",
-      "minutes": "15–30",
-      "editorial_track": "reading",
-      "reading_resource": {
-        "label": "MIT OCW · Quantum Physics III (2016) lecture notes",
-        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2016/resources/lecture-notes/",
-        "task": "Normalize a positive-energy Dirac spinor and determine the small component's size at p≪mc.",
-        "related_lab": "IC-07-02"
-      },
-      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
-    },
-    {
-      "id": "IC-07-04",
-      "chapter": 8,
-      "title": "Nonrelativistic Dirac limit",
-      "level": "advanced",
-      "source": "chapters/ch07/02_relativistic_covariance.tex",
-      "question": "How does the Dirac equation recover a two-component low-energy theory?",
-      "observable": "Large/small spinors, Pauli limit, relativistic correction",
-      "route": "extension",
-      "stage": "planned",
-      "minutes": "30–60+",
-      "editorial_track": "reading",
-      "reading_resource": {
-        "label": "MIT OCW · Quantum Physics III (2018) lecture notes",
-        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/resources/lecture-notes/",
-        "task": "Expand the Dirac equation at low momentum and recover the leading Pauli term and relativistic corrections.",
-        "related_lab": "IC-07-01"
-      },
-      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
-    },
-    {
       "id": "IC-08-01",
-      "chapter": 9,
+      "chapter": 8,
       "title": "Bloch bands from a real-space chain",
       "level": "foundation",
       "source": "chapters/ch08/01_crystals_bloch.tex",
@@ -874,7 +806,7 @@
     },
     {
       "id": "IC-08-02",
-      "chapter": 9,
+      "chapter": 8,
       "title": "SSH bulk, winding and edges",
       "level": "guided",
       "source": "chapters/ch08/02_ssh_bulk.tex",
@@ -888,7 +820,7 @@
     },
     {
       "id": "IC-08-03",
-      "chapter": 9,
+      "chapter": 8,
       "title": "SSH boundary termination and symmetry",
       "level": "advanced",
       "source": "chapters/ch08/03_edge_states.tex",
@@ -902,7 +834,7 @@
     },
     {
       "id": "IC-08-04",
-      "chapter": 9,
+      "chapter": 8,
       "title": "Zak phase and Berry gauge",
       "level": "guided",
       "source": "chapters/ch08/02_ssh_bulk.tex",
@@ -916,7 +848,7 @@
     },
     {
       "id": "IC-08-05",
-      "chapter": 9,
+      "chapter": 8,
       "title": "Two-dimensional Berry curvature",
       "level": "guided",
       "source": "chapters/ch08/04_chern_insulators.tex",
@@ -936,7 +868,7 @@
     },
     {
       "id": "IC-08-06",
-      "chapter": 9,
+      "chapter": 8,
       "title": "Chern insulator phase diagram",
       "level": "advanced",
       "source": "chapters/ch08/04_chern_insulators.tex",
@@ -950,7 +882,7 @@
     },
     {
       "id": "IC-08-07",
-      "chapter": 9,
+      "chapter": 8,
       "title": "Thouless pumping over a cycle",
       "level": "advanced",
       "source": "chapters/ch08/05_quantum_pumping.tex",
@@ -964,7 +896,7 @@
     },
     {
       "id": "IC-09-01",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Parameterized quantum circuit output",
       "level": "foundation",
       "source": "chapters/ch09/01_ml_basics.tex",
@@ -978,7 +910,7 @@
     },
     {
       "id": "IC-09-02",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Data encoding and decision boundaries",
       "level": "guided",
       "source": "chapters/ch09/01_ml_basics.tex",
@@ -998,7 +930,7 @@
     },
     {
       "id": "IC-09-03",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Parameter-shift training",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1012,7 +944,7 @@
     },
     {
       "id": "IC-09-04",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Finite shots and training noise",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1032,7 +964,7 @@
     },
     {
       "id": "IC-09-05",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Quantum kernel geometry",
       "level": "guided",
       "source": "chapters/ch09/02_training_kernels.tex",
@@ -1046,7 +978,7 @@
     },
     {
       "id": "IC-09-06",
-      "chapter": 10,
+      "chapter": 9,
       "title": "Trainability and gradient concentration",
       "level": "advanced",
       "source": "chapters/ch09/03_scope_limits.tex",
@@ -1060,7 +992,7 @@
     },
     {
       "id": "IC-09-07",
-      "chapter": 10,
+      "chapter": 9,
       "title": "One- and two-qubit worked learning models",
       "level": "advanced",
       "source": "chapters/ch09/04_worked_models.tex",
@@ -1075,6 +1007,74 @@
         "url": "https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design/optimization-loops",
         "task": "Compare a separable ansatz and an entangling ansatz on one precisely defined two-qubit training target.",
         "related_lab": "IC-09-03"
+      },
+      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
+    },
+    {
+      "id": "IC-07-01",
+      "chapter": 10,
+      "title": "From Schrödinger to Pauli",
+      "level": "guided",
+      "source": "chapters/ch07/01_relativistic_wave_equations.tex",
+      "question": "Where does spin enter the Pauli Hamiltonian with electromagnetic coupling?",
+      "observable": "Spin magnetic term, operator products, sign checks",
+      "route": "core",
+      "stage": "implemented",
+      "minutes": "15–30",
+      "page": "labs/IC-07-01/index.html",
+      "editorial_track": "selected"
+    },
+    {
+      "id": "IC-07-02",
+      "chapter": 10,
+      "title": "Klein–Gordon versus Dirac",
+      "level": "guided",
+      "source": "chapters/ch07/01_relativistic_wave_equations.tex",
+      "question": "Why does linearizing relativistic dispersion require matrix algebra?",
+      "observable": "Dispersion, Clifford anticommutators, spinor dimension",
+      "route": "core",
+      "stage": "implemented",
+      "minutes": "15–30",
+      "page": "labs/IC-07-02/index.html",
+      "editorial_track": "selected"
+    },
+    {
+      "id": "IC-07-03",
+      "chapter": 10,
+      "title": "Dirac spinor components",
+      "level": "guided",
+      "source": "chapters/ch07/03_free_dirac_plane_waves.tex",
+      "question": "How do the components of a free Dirac spinor depend on momentum?",
+      "observable": "Positive-energy spinors, component weights, limit",
+      "route": "extension",
+      "stage": "planned",
+      "minutes": "15–30",
+      "editorial_track": "reading",
+      "reading_resource": {
+        "label": "MIT OCW · Quantum Physics III (2016) lecture notes",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2016/resources/lecture-notes/",
+        "task": "Normalize a positive-energy Dirac spinor and determine the small component's size at p≪mc.",
+        "related_lab": "IC-07-02"
+      },
+      "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
+    },
+    {
+      "id": "IC-07-04",
+      "chapter": 10,
+      "title": "Nonrelativistic Dirac limit",
+      "level": "advanced",
+      "source": "chapters/ch07/02_relativistic_covariance.tex",
+      "question": "How does the Dirac equation recover a two-component low-energy theory?",
+      "observable": "Large/small spinors, Pauli limit, relativistic correction",
+      "route": "extension",
+      "stage": "planned",
+      "minutes": "30–60+",
+      "editorial_track": "reading",
+      "reading_resource": {
+        "label": "MIT OCW · Quantum Physics III (2018) lecture notes",
+        "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/resources/lecture-notes/",
+        "task": "Expand the Dirac equation at low momentum and recover the leading Pauli term and relativistic corrections.",
+        "related_lab": "IC-07-01"
       },
       "reading_reason": "This question is suitable for a focused derivation or external exercise alongside existing labs."
     }

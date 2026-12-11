@@ -1,124 +1,45 @@
-% Original worked bridge: Bloch transform, eigenvalues and Berry connection.
-\subsection*{Worked derivation: from SSH hopping to a winding number}
-We now unpack the short step from the real-space hopping
-Hamiltonian to its two-band Bloch matrix. Choose a ring of $N$
-unit cells, momentum values $k=2\pi m/N$, and the Fourier
-conventions of Eq.~\eqref{eq:ssh-real}:
-\begin{equation}
-\op a_n=\frac1{\sqrt N}\sum_k e^{\ii kn}\op a_k,\qquad
-\op b_n=\frac1{\sqrt N}\sum_q e^{\ii qn}\op b_q.
-\end{equation}
-To transform the intracell term, substitute both expansions:
-\begin{align}
-\sum_n \op a_n^\dagger\op b_n
-&=\frac1N\sum_{n,k,q}
- e^{-\ii kn}e^{\ii qn}\op a_k^\dagger\op b_q\notag\\
-&=\sum_{k,q}\left[\frac1N\sum_n
- e^{\ii(q-k)n}\right]\op a_k^\dagger\op b_q
-=\sum_k\op a_k^\dagger\op b_k,
-\end{align}
-where the term in square brackets is $\delta_{kq}$.
-For the intercell term a shift of the position index matters:
-\begin{align}
-\sum_n\op a_{n+1}^\dagger\op b_n
-&=\frac1N\sum_{n,k,q}
- e^{-\ii k(n+1)}e^{\ii qn}
- \op a_k^\dagger\op b_q\notag\\
-&=\sum_k e^{-\ii k}\op a_k^\dagger\op b_k.
-\end{align}
-Together with the Hermitian conjugate,
-\begin{equation}
-\op H=\sum_k\begin{pmatrix}
-\op a_k^\dagger&\op b_k^\dagger
-\end{pmatrix}
-\underbrace{\begin{pmatrix}
-0&t_1+t_2e^{-\ii k}\\
-t_1+t_2e^{\ii k}&0
-\end{pmatrix}}_{h(k)}
-\begin{pmatrix}\op a_k\\\op b_k\end{pmatrix}.
-\end{equation}
-There is now a precise reason for the exponent sign in
-the upper-right matrix entry.
+% Supplementary analytic and discrete checks, placed immediately after the Zak phase.
+\subsection*{7) Two exact limits and a discrete Berry-phase calculation}
 
-\paragraph{Derive the two energies and locate the gap.}
-Let $q=t_1+t_2e^{-\ii k}$. The characteristic polynomial is
+Before opening the chain, check the two simplest cases. If $t_2=0$ and $t_1>0$, then $q=t_1$, so $\varphi=0$ and the lower-band eigenvector is constant:
 \begin{equation}
-\det[h(k)-EI]
-=\begin{vmatrix}-E&q\\q^*&-E\end{vmatrix}
-=E^2-|q|^2.
+\ket{u_-}=\frac1{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix},
+\qquad \mathcal A_-(k)=0,\qquad \gamma_{\mathrm{Zak}}=0 .
 \end{equation}
-Compute the modulus explicitly:
+If $t_1=0$ and $t_2>0$, then $q=t_2e^{-\ii k}$, so $\varphi=k$ and
 \begin{equation}
-\begin{aligned}
-|q|^2
-&=(t_1+t_2e^{-\ii k})(t_1+t_2e^{\ii k})\\
-&=t_1^2+t_2^2+t_1t_2(e^{\ii k}+e^{-\ii k})\\
-&=t_1^2+t_2^2+2t_1t_2\cos k.
-\end{aligned}
+\ket{u_-(k)}=\frac1{\sqrt2}\begin{pmatrix}-e^{-\ii k}\\1\end{pmatrix},
+\qquad \mathcal A_-(k)=\tfrac12,\qquad \gamma_{\mathrm{Zak}}=\pi .
 \end{equation}
-Thus $E_\pm=\pm|q|$. For $t_1,t_2>0$,
-the minimum $|q|$ occurs at $k=\pi$, because
-$\cos k\geq-1$. Hence
-$|q(\pi)|=|t_1-t_2|$ and
-the direct spectral gap is $2|t_1-t_2|$.
+Choosing the same nonzero hopping strength in the two limits gives exactly the same energies in both models, but different eigenvectors and Zak phases.
 
-\paragraph{One explicit lower-band eigenvector.}
-Write the \emph{upper-right} off-diagonal element as
-$q=|q|e^{-\ii\varphi}$, so that
-$q^*=|q|e^{\ii\varphi}$. With
-$\varphi=\arg(t_1+t_2e^{\ii k})$, choose
+In a numerical calculation an eigensolver can choose an arbitrary phase at each momentum. Directly differentiating those vectors can therefore give an unreliable Berry connection. We can instead compute the phase using only inner products. Divide the BZ into $L$ equally spaced points $k_j=-\pi+2\pi j/L$ for $j=0,\ldots,L-1$ and set $\ket{u(k_L)}=\ket{u(k_0)}$. Here $L$ is the number of numerical sampling points, not the number of lattice cells. Define
 \begin{equation}
-\ket{u_-(k)}=\frac1{\sqrt2}
-\begin{pmatrix}-e^{-\ii\varphi(k)}\\1\end{pmatrix}.
+W_L=\prod_{j=0}^{L-1}\braket{u(k_j)}{u(k_{j+1})}.
 \end{equation}
-Multiplication verifies its lower-band eigenvalue:
+Under the phase convention $\ket{u(k_j)}\mapsto e^{-\ii\beta_j}\ket{u(k_j)}$, the $j$-th inner product acquires $e^{\ii(\beta_j-\beta_{j+1})}$. Their product is one because $\beta_L=\beta_0$ modulo $2\pi$. Thus, when none of the overlaps vanish,
 \begin{equation}
-h(k)\ket{u_-}
-=\frac{|q|}{\sqrt2}
-\begin{pmatrix}
-e^{-\ii\varphi}\\-1
-\end{pmatrix}
-=-|q|\ket{u_-}.
+\gamma_L=-\arg W_L\pmod{2\pi}
 \end{equation}
-Now differentiate the state:
-\begin{equation}
-\partial_k\ket{u_-}
-=\frac1{\sqrt2}
-\begin{pmatrix}\ii e^{-\ii\varphi}\partial_k\varphi\\0
-\end{pmatrix}.
-\end{equation}
-Its Berry connection is
-\begin{equation}
-\begin{aligned}
-\mathcal A(k)
-&=\ii\braket{u_-(k)}{\partial_k u_-(k)}\\
-&=\frac{\ii}{2}
- \bigl(-e^{\ii\varphi}\bigr)
- \bigl(\ii e^{-\ii\varphi}\partial_k\varphi\bigr)
-=\frac12\partial_k\varphi.
-\end{aligned}
-\end{equation}
-The map
-$(t_1+t_2\cos k,t_2\sin k)$ is a circle of
-radius $t_2$ centered at $(t_1,0)$ in the complex plane.
-The argument $\varphi$ winds by $2\pi$ if the circle
-encloses the origin (when $t_2>t_1$), and by zero
-if it does not (when $t_1>t_2$).
-Therefore
-\begin{equation}
-\gamma_{\mathrm{Zak}}
-=\oint\mathcal A(k)\dd k
-=\frac12[\varphi(\pi)-\varphi(-\pi)]
-=\pi\nu\pmod{2\pi}.
-\end{equation}
+does not depend on the numerical phase choices.
 
-\paragraph{Physical interpretation and limits.}
-A nonzero winding requires a spectral gap and a fixed
-choice of sublattice/unit-cell convention. At $t_1=t_2$,
-$q(\pi)=0$, so the phase becomes undefined exactly where
-the gap closes. Adding a staggered onsite $\sigma_z$
-term changes the symmetry class, allowing the planar loop
-to move away from the origin in three dimensions.
-The interactive investigations introduced alongside this derivation allow the bulk winding, Berry phase, and finite-chain spectrum to be checked independently.
+To see why it gives the Berry phase, choose a smooth periodic gauge and set $\Delta k=2\pi/L$. Taylor expansion and normalization give
+\begin{equation}
+\braket{u(k)}{u(k+\Delta k)}
+=1+\braket{u(k)}{\partial_k u(k)}\Delta k+O(\Delta k^2)
+=1-\ii\mathcal A(k)\Delta k+O(\Delta k^2).
+\end{equation}
+For small $\Delta k$, the phase of this overlap is $-\mathcal A(k)\Delta k+O(\Delta k^2)$. Summing these phases and taking the limit yields
+\begin{equation}
+\gamma_L\longrightarrow\oint_{\mathrm{BZ}}\mathcal A(k)\dd k
+\quad(\mathrm{mod}\ 2\pi).
+\end{equation}
+For the inter-cell dimer limit $t_1=0$, the inner product of two successive eigenvectors is
+\begin{equation}
+\braket{u_-(k)}{u_-(k+\Delta k)}
+=\frac{1+e^{-\ii\Delta k}}2
+=e^{-\ii\Delta k/2}\cos(\Delta k/2).
+\end{equation}
+When $L>2$ every cosine is positive, and the product has phase $-L\Delta k/2=-\pi$. Thus $\gamma_L=\pi$ modulo $2\pi$ even at finite mesh size. In the intra-cell dimer limit every overlap is one and the result is zero. If a coarse mesh gives a zero overlap, refine the mesh; the phase of zero is undefined.
 
-\interactiveguide{IC-08-04}{Zak phase and Berry gauge}{After computing the lower-band eigenvector and Berry connection explicitly, change the unit-cell or phase convention. Compare discrete overlap phases with the analytic Zak phase and identify which quantities remain gauge invariant.}
+\interactiveguide{IC-08-04}{Zak phase and Berry gauge}{After computing the Berry connection, compare discrete overlap phases with the analytic Zak phase. Change the eigenket gauge or unit-cell convention and distinguish these two operations.}

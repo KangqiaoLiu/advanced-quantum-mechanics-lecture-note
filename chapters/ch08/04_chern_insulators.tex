@@ -1,94 +1,333 @@
 \section{Berry Curvature and the Chern Number}
-The SSH invariant is an integer obtained by winding around a circle. In two dimensions, the Brillouin zone is a torus. An isolated band can carry a different integer invariant, the \emph{first Chern number}, whose physical manifestation includes the quantized Hall response~\cite{TKNN1982,QiZhang2011}.
 
-\subsection*{1) Berry connection in two dimensions}
-Let $\op h(\vect k)$ be a periodic Bloch Hamiltonian with $\vect k=(k_x,k_y)$, and let a normalized isolated band satisfy
-$\op h(\vect k)\ket{u_n(\vect k)}=E_n(\vect k)\ket{u_n(\vect k)}$.
-For a nondegenerate band define
+The SSH model taught us to follow the eigenvectors over an entire Brillouin zone. In one dimension the parameter space is a circle. We now consider a two-dimensional lattice, whose momentum space has two independent periodic coordinates. Our goal is to understand a new integer associated with an isolated energy band and why it controls the transverse electrical response.
+
+\subsection*{1) From a Berry phase around a small loop to Berry curvature}
+
+For a square lattice with cell spacings set to one, the two Bloch momenta $\vect k=(k_x,k_y)$ are independently periodic with period $2\pi$. The BZ is the square $[-\pi,\pi)\times[-\pi,\pi)$ with opposite sides identified. First identify the two vertical sides to make a cylinder; identifying its two ends gives a torus. This is the topology of the parameter space, not the shape of the physical sample.
+
+At each $\vect k$, let an isolated nondegenerate band have normalized eigenket $\ket{u_\lambda(\vect k)}$:
 \begin{equation}
-\mathcal A_{n,i}(\vect k)=\ii\braket{u_n(\vect k)}{\partial_{k_i}u_n(\vect k)}.
+\op h(\vect k)\ket{u_\lambda(\vect k)}
+=E_\lambda(\vect k)\ket{u_\lambda(\vect k)}.
 \end{equation}
-This is a connection in momentum space; it is the same geometric object used in the Berry-phase derivation but evaluated as the Bloch momentum varies. The corresponding \emph{Berry curvature} is
+We use $\lambda$ for the band index and reserve $n$ for lattice cells. Recall from the Berry-phase chapter that the Berry connection in any parameter space is $\ii\braket u{\partial_\mu u}$. With the two momentum coordinates, its two components are
 \begin{equation}
-\Omega_n(\vect k)=\partial_{k_x}\mathcal A_{n,y}-\partial_{k_y}\mathcal A_{n,x}
-=\ii\left(\braket{\partial_{k_x}u_n}{\partial_{k_y}u_n}
--\braket{\partial_{k_y}u_n}{\partial_{k_x}u_n}\right).
+\mathcal A_{\lambda,x}=\ii\braket{u_\lambda}{\partial_{k_x}u_\lambda},
+\qquad
+\mathcal A_{\lambda,y}=\ii\braket{u_\lambda}{\partial_{k_y}u_\lambda}.
 \end{equation}
-Under a gauge transformation $\ket{u_n}\mapsto e^{\ii\chi(\vect k)}\ket{u_n}$, the connection changes by $-\vect\nabla_{\vect k}\chi$, whereas $\Omega_n$ is gauge invariant. Stokes' theorem relates the Berry phase around a contour to the curvature passing through an enclosed surface.
+These are not components of an electromagnetic vector potential in real space. They describe how the internal band eigenket changes with momentum.
 
-\subsection*{2) The Chern number}
-Integrating the curvature over the full Brillouin zone gives
-\begin{equation}\label{eq:chern-def}
-\boxed{C_n=\frac1{2\pi}\int_{\mathrm{BZ}}\Omega_n(\vect k)\,\dd^2k\in\mathbb Z.}
+To understand their curvature, take a small rectangular loop, starting at $(k_x,k_y)$ and traversing first in the positive $k_x$ direction and then in the positive $k_y$ direction. The Berry phase is the sum of the line integrals along its four sides. To first order in the area $\delta k_x\delta k_y$ it is
+\begin{equation}
+\begin{aligned}
+\delta\gamma={}&
+\mathcal A_x(k_x,k_y)\delta k_x+
+\mathcal A_y(k_x+\delta k_x,k_y)\delta k_y\\
+&-\mathcal A_x(k_x,k_y+\delta k_y)\delta k_x
+-\mathcal A_y(k_x,k_y)\delta k_y\\
+\simeq{}&(\partial_{k_x}\mathcal A_y-\partial_{k_y}\mathcal A_x)
+\delta k_x\delta k_y ,
+\end{aligned}
 \end{equation}
-The integral is an integer for a smooth, gapped, isolated band over the periodic Brillouin torus. Intuitively, the curvature is locally analogous to a magnetic field in momentum space, while the integral measures the global twisting of the band eigenstates. A nonzero $C_n$ prevents one from choosing a single smooth, periodic eigenvector gauge everywhere on the torus. Changing an integer requires an occupied band to touch another band or a defining assumption to fail.
-
-For a two-band Hamiltonian $\op h(\vect k)=\vect d(\vect k)\cdot\vect\sigma$ with $\vect d\ne0$, introduce the unit vector $\vect n(\vect k)=\vect d(\vect k)/|\vect d(\vect k)|$. The lower-band curvature can be computed directly from the eigenprojector $P_-=(\mathbf1_2-\vect n\cdot\vect\sigma)/2$:
-\begin{equation}\label{eq:chern-twoband}
-\boxed{\Omega_-(\vect k)=\frac12\vect n\cdot
-\bigl(\partial_{k_x}\vect n\times\partial_{k_y}\vect n\bigr).}
+where we suppressed the band label on $\mathcal A$. This is the leading area term; equivalently it follows from Stokes' theorem. Define the Berry curvature using exactly the antisymmetric tensor convention of the Berry-phase chapter:
+\begin{equation}
+\begin{aligned}
+\mathcal F_{\lambda,k_xk_y}
+&=\partial_{k_x}\mathcal A_{\lambda,y}
+-\partial_{k_y}\mathcal A_{\lambda,x}\\
+&=\ii\bigl(
+\braket{\partial_{k_x}u_\lambda}{\partial_{k_y}u_\lambda}
+-\braket{\partial_{k_y}u_\lambda}{\partial_{k_x}u_\lambda}\bigr).
+\end{aligned}
+\label{eq:topology-curvature}
 \end{equation}
-This gives a geometric picture: as $\vect k$ sweeps the Brillouin torus, $\vect n(\vect k)$ traces the unit sphere, and the Chern number counts the oriented number of sphere coverings. For an upper band the sign is reversed.
+The second line follows from the product rule: terms containing $\partial_{k_x}\partial_{k_y}\ket u$ cancel because mixed partial derivatives commute. This curvature is real, since the two inner products are conjugates. In band theory it is also often denoted $\Omega_\lambda(\vect k)$; here we keep $\mathcal F$ to match the earlier chapter.
 
-\subsection*{3) A minimal Chern insulator}
-Consider the square-lattice two-band model
-\begin{equation}\label{eq:q-w-z}
+Under the same gauge convention $\ket{u_\lambda'}=e^{-\ii\beta(\vect k)}\ket{u_\lambda}$, the connection changes by $+\partial_{k_i}\beta$; the two mixed derivatives of $\beta$ cancel in the curvature. Thus the curvature is independent of the phase choice. It is the Berry phase per infinitesimal oriented area in momentum space.
+
+\subsection*{2) Why integrating the curvature gives an integer}
+
+Define
+\begin{equation}
+C_\lambda=\frac1{2\pi}\int_{\mathrm{BZ}}
+\mathcal F_{\lambda,k_xk_y}\,\dd k_x\dd k_y .
+\label{eq:chern-def}
+\end{equation}
+At first this looks like an arbitrary real number. We will see that it is an integer. There is a subtlety: if one could choose a single smooth periodic eigenket everywhere on the BZ, Stokes' theorem would force the integral to vanish because the torus has no boundary. Nonzero values are possible precisely because a globally smooth periodic eigenket need not exist, even though the eigenspace and curvature are smooth.
+
+Here is a useful proof. Cut the torus along a line of constant $k_y$, leaving a cylinder with $k_x$ periodic and $-\pi\le k_y\le\pi$. On this cylinder we can choose a smooth eigenket periodic in $k_x$. One way to construct it is to choose a smooth eigenket around the lower $k_x$ circle, removing any endpoint phase mismatch by a smoothly varying phase along that circle, and then transport this choice continuously in the $k_y$ direction. The nondegenerate gapped band ensures a smooth rank-one projector, so this continuation can be done without encountering a singular eigenspace. Periodicity in $k_x$ is retained. At the upper and lower edges of the cylinder the Hamiltonian and eigenspace agree, but the eigenkets may differ by a phase:
+\begin{equation}
+\ket{u_\lambda(k_x,\pi)}
+=e^{-\ii\beta(k_x)}\ket{u_\lambda(k_x,-\pi)} .
+\end{equation}
+Therefore $\mathcal A_x(k_x,\pi)=\mathcal A_x(k_x,-\pi)+\partial_{k_x}\beta(k_x)$. Integrate the curvature over the square:
+\begin{equation}
+\begin{aligned}
+2\pi C_\lambda
+&=\int_{-\pi}^{\pi}\dd k_y
+[\mathcal A_y(\pi,k_y)-\mathcal A_y(-\pi,k_y)]\\
+&\quad-\int_{-\pi}^{\pi}\dd k_x
+[\mathcal A_x(k_x,\pi)-\mathcal A_x(k_x,-\pi)]\\
+&=-\int_{-\pi}^{\pi}\partial_{k_x}\beta(k_x)\dd k_x\\
+&=-[\beta(\pi)-\beta(-\pi)] .
+\end{aligned}
+\end{equation}
+The first bracket vanishes by periodicity. Since the relative phase $e^{-\ii\beta(k_x)}$ itself is periodic, the final difference is an integer multiple of $2\pi$. This proves
+\begin{equation}
+\boxed{C_\lambda\in\mathbb Z.}
+\end{equation}
+The integer is called the first Chern number. Just as the SSH winding could not change while its loop avoided the origin, this integer cannot change under a continuous deformation that keeps the band isolated: the curvature integral varies continuously while its value is restricted to integers. Unlike the SSH winding, this Chern number does not require chiral symmetry.
+
+\subsection*{3) Calculate the curvature of a general two-band Hamiltonian}
+
+Consider a two-band Hamiltonian $\op h(\vect k)=\vect d(\vect k)\cdot\vect\sigma$, with $\vect d\ne0$. The scalar identity contribution $d_0\mathbf1_2$ can be omitted here because it changes the energies but not the eigenvectors. Define $\vect n=\vect d/|\vect d|$. This vector has unit length, and we can write its components in spherical coordinates:
+\begin{equation}
+\vect n=(\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta).
+\end{equation}
+The angles $\vartheta,\varphi$ depend on $\vect k$. In the orbital basis,
+\begin{equation}
+\frac{h}{|\vect d|}
+=\begin{pmatrix}
+\cos\vartheta&e^{-\ii\varphi}\sin\vartheta\\
+e^{\ii\varphi}\sin\vartheta&-\cos\vartheta
+\end{pmatrix}.
+\end{equation}
+For the lower eigenvalue $-1$ the first row gives
+$(1+\cos\vartheta)u_A=-e^{-\ii\varphi}\sin\vartheta\,u_B$.
+Using the half-angle formulas, $u_A=-e^{-\ii\varphi}\tan(\vartheta/2)u_B$. Choose $u_B=\cos(\vartheta/2)$ real and normalize:
+\begin{equation}
+\ket{u_-}=
+\begin{pmatrix}
+-e^{-\ii\varphi}\sin(\vartheta/2)\\
+\cos(\vartheta/2)
+\end{pmatrix}.
+\end{equation}
+The second row is also satisfied, since $\sin\vartheta\sin(\vartheta/2)+\cos\vartheta\cos(\vartheta/2)=\cos(\vartheta/2)$. This gauge is smooth at the north pole but not at the south pole, where $\varphi$ is undefined and the first component retains its phase.
+
+Compute the connection in the spherical parameters first:
+\begin{equation}
+\begin{aligned}
+\partial_\vartheta\ket{u_-}
+&=\frac12\begin{pmatrix}-e^{-\ii\varphi}\cos(\vartheta/2)\\-\sin(\vartheta/2)\end{pmatrix},\\
+\partial_\varphi\ket{u_-}
+&=\begin{pmatrix}\ii e^{-\ii\varphi}\sin(\vartheta/2)\\0\end{pmatrix},\\
+\mathcal A_{-,\vartheta}
+&=\ii\,\frac{\sin(\vartheta/2)\cos(\vartheta/2)-\cos(\vartheta/2)\sin(\vartheta/2)}2=0,\\
+\mathcal A_{-,\varphi}&=\sin^2(\vartheta/2)=\frac{1-\cos\vartheta}{2}.
+\end{aligned}
+\end{equation}
+The curvature is
+\begin{equation}
+\mathcal F_{-,\vartheta\varphi}
+=\partial_\vartheta\mathcal A_{-,\varphi}-\partial_\varphi\mathcal A_{-,\vartheta}
+=\tfrac12\sin\vartheta.
+\end{equation}
+This is half the area element of a unit sphere. The result extends smoothly through the poles even when a particular angle or gauge does not.
+
+Now use the chain rule to change the two parameters back to $k_x,k_y$. Since $\mathcal A_{-,k_i}=\mathcal A_{-,\varphi}\partial_{k_i}\varphi$, differentiating and subtracting cancels the mixed second derivatives of $\varphi$ and gives
+\begin{equation}
+\mathcal F_{-,k_xk_y}
+=\frac12\sin\vartheta
+(\partial_{k_x}\vartheta\,\partial_{k_y}\varphi
+-\partial_{k_y}\vartheta\,\partial_{k_x}\varphi).
+\end{equation}
+On the other hand, differentiating the components of $\vect n$ gives
+$\vect n\cdot(\partial_\vartheta\vect n\times\partial_\varphi\vect n)=\sin\vartheta$.
+To verify this identity, use
+\begin{equation}
+\begin{aligned}
+\partial_\vartheta\vect n&=(\cos\vartheta\cos\varphi,\cos\vartheta\sin\varphi,-\sin\vartheta),\\
+\partial_\varphi\vect n&=(-\sin\vartheta\sin\varphi,\sin\vartheta\cos\varphi,0),\\
+\partial_\vartheta\vect n\times\partial_\varphi\vect n&=\sin\vartheta\,\vect n .
+\end{aligned}
+\end{equation}
+Applying the chain rule to the two momentum derivatives of $\vect n$ gives exactly the same combination of angle derivatives. Therefore
+\begin{equation}
+\boxed{\mathcal F_{-,k_xk_y}
+=\tfrac12\vect n\cdot(\partial_{k_x}\vect n\times\partial_{k_y}\vect n)
+=\frac{\vect d\cdot(\partial_{k_x}\vect d\times\partial_{k_y}\vect d)}
+{2|\vect d|^3}.}
+\label{eq:chern-twoband}
+\end{equation}
+For the last equality differentiate $\vect n=\vect d/|\vect d|$. Every derivative term proportional to $\vect d$ drops out of the scalar triple product, leaving three factors of $1/|\vect d|$. This expression can be used without choosing any eigenvector gauge. The upper-band curvature has the opposite sign, as follows by using the orthogonal eigenket $(\cos(\vartheta/2),e^{\ii\varphi}\sin(\vartheta/2))^{\mathsf T}$.
+
+The lower-band Chern number is thus the signed spherical area swept by $\vect n(\vect k)$ divided by $4\pi$, the area of the unit sphere:
+\begin{equation}
+C_-=\frac1{4\pi}\int_{\mathrm{BZ}}
+\vect n\cdot(\partial_{k_x}\vect n\times\partial_{k_y}\vect n)\dd^2k.
+\end{equation}
+The sign records the orientation of the map. If the sphere is covered once with positive orientation the integral is one; if a region is covered twice with opposite orientations the contributions cancel.
+
+\subsection*{4) The Qi--Wu--Zhang model: calculate the phase diagram}
+
+We now need a concrete Hamiltonian for which the vector $\vect n$ can cover the sphere. Take the square-lattice model (all coefficients expressed in a common energy unit)
+\begin{equation}
 \op h(\vect k)=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+
-\bigl(M+\cos k_x+\cos k_y\bigr)\sigma_z.
+(M+\cos k_x+\cos k_y)\sigma_z .
+\label{eq:q-w-z}
 \end{equation}
-Energy bands are $E_\pm=\pm|\vect d|$. They touch only when $d_x=d_y=d_z=0$, which requires $k_x,k_y\in\{0,\pi\}$ and $M=-2,0,2$. These critical values divide the parameter axis into four gapped regimes.
+The real parameter $M$ changes the $z$ component of the Bloch vector. This is a lattice model rather than a continuum Dirac equation. One can construct it using an on-site matrix $M\sigma_z$ and nearest-neighbor hopping matrices $(\sigma_z+\ii\sigma_x)/2$ along positive $x$ and $(\sigma_z+\ii\sigma_y)/2$ along positive $y$, with the adjoints along the reverse directions. In the Fourier convention of the SSH model a forward hopping matrix is multiplied by $e^{-\ii k_i}$. For example, along $x$ the sum of forward and reverse contributions is
+\begin{equation}
+\frac{\sigma_z+\ii\sigma_x}{2}e^{-\ii k_x}
++\frac{\sigma_z-\ii\sigma_x}{2}e^{\ii k_x}
+=\sigma_z\cos k_x+\sigma_x\sin k_x .
+\end{equation}
+The $y$ direction gives the other sine and cosine terms in the same way. The two orbital components need not represent real electron spin. The two energies are $\pm|\vect d|$, so the gap closes only if all three components of $\vect d$ vanish simultaneously. The sine terms vanish only at $k_x,k_y=0$ or $\pi$ modulo $2\pi$. Substituting these four points into $d_z$ gives $M+2,M,M,M-2$, respectively. The only possible transitions therefore occur at $M=-2,0,2$.
 
-Near any crossing, a change $\vect k=\vect K+\vect q$ gives a two-dimensional Dirac form $\op h\simeq v_xq_x\sigma_x+v_yq_y\sigma_y+m_{\vect K}\sigma_z$. The four points have masses and orientation factors
+We can compute $C_-$ without integrating a complicated function. Return to the lower-band eigenket in spherical coordinates. Multiplying that eigenket by $e^{\ii\varphi}$ gives a different gauge, which is smooth at the south pole rather than the north pole:
+\begin{equation}
+\ket{u_-^{\mathrm S}}=
+\begin{pmatrix}-\sin(\vartheta/2)\\e^{\ii\varphi}\cos(\vartheta/2)\end{pmatrix},
+\qquad
+\mathcal A_{-,\varphi}^{\mathrm S}=-\cos^2(\vartheta/2).
+\end{equation}
+The connection follows from the gauge transformation by $\beta=-\varphi$. Near the north pole $\vartheta=0$, the corresponding line integral is approximately $-\oint\dd\varphi$. This gauge is otherwise smooth. We can therefore use it on the momentum torus after removing a tiny disk around each momentum that maps to the north pole. Stokes' theorem gives the curvature flux as a sum of integrals around the disk boundaries. Each boundary is oriented clockwise because it surrounds a hole in the remaining surface.
+
+For a small counterclockwise circle around one removed momentum, the angle $\varphi$ changes by $+2\pi$ or $-2\pi$ if $(n_x,n_y)$ winds once positively or negatively, respectively. The disk boundary has the opposite orientation, and $\mathcal A^{\mathrm S}\simeq-\dd\varphi$, so the flux contribution is $+2\pi$ or $-2\pi$, respectively. As the disks shrink, the omitted curvature flux tends to zero because the band is gapped and its curvature is finite. It follows that $C_-$ is the signed count of north-pole preimages. No half-integer contribution needs to be assigned to an isolated continuum cone.
+
+The north-pole preimages require $d_x=d_y=0$ and $d_z>0$. Near a regular preimage the determinant of the derivative of $(n_x,n_y)$ with respect to $(k_x,k_y)$ tells us the orientation: a positive determinant preserves the orientation of a small loop and a negative determinant reverses it.
+
+For the four candidate momenta $\vect K$, write $\vect k=\vect K+\delta\vect k$ and define $m_{\vect K}=d_z(\vect K)$. If $m_{\vect K}>0$,
+\begin{equation}
+\begin{aligned}
+n_x&\simeq\frac{\cos K_x}{m_{\vect K}}\delta k_x,\qquad
+n_y\simeq\frac{\cos K_y}{m_{\vect K}}\delta k_y,\\
+\det\frac{\partial(n_x,n_y)}{\partial(k_x,k_y)}
+&=\frac{\cos K_x\cos K_y}{m_{\vect K}^2}.
+\end{aligned}
+\end{equation}
+Thus the orientation sign is simply $\operatorname{sgn}(\cos K_x\cos K_y)$. The data needed to count the north-pole coverings are
 \begin{equation}
 \begin{array}{c|cccc}
 \vect K &(0,0)&(\pi,0)&(0,\pi)&(\pi,\pi)\\\hline
 m_{\vect K}&M+2&M&M&M-2\\
-\operatorname{sgn}(v_xv_y)&+1&-1&-1&+1
+\text{orientation}&+1&-1&-1&+1
 \end{array}
 \end{equation}
-A regularized massive Dirac cone changes the lower-band Chern number when its mass crosses zero. Summing the four contributions using Eq.~\eqref{eq:chern-twoband} gives
-\begin{equation}\label{eq:q-w-z-phase}
-\boxed{C_- =\frac12\Bigl[\operatorname{sgn}(M+2)-2\operatorname{sgn}(M)
-+\operatorname{sgn}(M-2)\Bigr]
-=\begin{cases}
+Only columns with positive mass contribute. When $M<-2$ there are no positive masses, so $C_-=0$. When $-2<M<0$, only the first column contributes, giving $+1$. When $0<M<2$, the first three columns contribute, giving $1-1-1=-1$. When $M>2$, all four contribute, giving zero. In summary,
+\begin{equation}
+\boxed{C_-=\begin{cases}
 0,&M<-2,\\
 1,&-2<M<0,\\
 -1,&0<M<2,\\
 0,&M>2.
 \end{cases}}
+\label{eq:q-w-z-phase}
 \end{equation}
-The integer is undefined at the gap-closing points themselves.
+The invariant is not defined at the three gap-closing values. Writing the contribution weight as $(1+\operatorname{sgn}m)/2$, which equals one for positive $m$ and zero for negative $m$ and the fact that the four orientation signs sum to zero, we can also write
+\begin{equation}
+C_-=\tfrac12[\operatorname{sgn}(M+2)-2\operatorname{sgn}(M)+\operatorname{sgn}(M-2)].
+\end{equation}
 
 \begin{center}
 \begin{tikzpicture}[>=Latex,scale=.92]
 \draw[->] (-4.9,0)--(4.9,0) node[right] {$M$};
 \foreach \x/\txt in {-2.5/{$-2$},0/{$0$},2.5/{$2$}}{
 \draw (\x,.11)--(\x,-.11) node[below=.10cm] {\txt};
-\fill[white] (\x,0) circle (.075);\draw (\x,0) circle (.075);
-}
-\node at (-3.65,.43) {$C=0$};
-\node at (-1.22,.43) {$C=1$};
-\node at (1.23,.43) {$C=-1$};
-\node at (3.65,.43) {$C=0$};
+\fill[white] (\x,0) circle (.075);\draw (\x,0) circle (.075);}
+\node at (-3.65,.43) {$C=0$};\node at (-1.22,.43) {$C=1$};
+\node at (1.23,.43) {$C=-1$};\node at (3.65,.43) {$C=0$};
 \end{tikzpicture}
 \end{center}
-This model is a convenient algebraic route to a Chern insulator. The honeycomb-lattice Haldane model established that a quantum Hall phase can arise from an appropriate pattern of complex hopping amplitudes without a net external magnetic field~\cite{Haldane1988}.
-
-\subsection*{4) Hall conductance and boundary transport}
-For completely filled, isolated noninteracting electron bands and under the usual clean-gap assumptions, the transverse conductivity is quantized in units of the conductance quantum:
+For an independent check, insert $\vect d$ directly into Eq.~\eqref{eq:chern-twoband}. The derivative vectors are $(\cos k_x,0,-\sin k_x)$ and $(0,\cos k_y,-\sin k_y)$. Their cross product dotted with $\vect d$ gives
 \begin{equation}
-\boxed{\sigma_{xy}=\frac{e^2}{h}\sum_{n\in\mathrm{occupied}}C_n,}
+\mathcal F_{-,k_xk_y}=
+\frac{\cos k_x+\cos k_y+M\cos k_x\cos k_y}
+{2[\sin^2k_x+\sin^2k_y+(M+\cos k_x+\cos k_y)^2]^{3/2}} .
 \end{equation}
-with sign fixed by the chosen electric-charge and Hall-orientation conventions. This is the TKNN result~\cite{TKNN1982}. At an interface where the Chern number changes, the spectral gap must be bridged by conducting boundary modes. For $|C|=1$ there is one net chiral edge channel, whose direction is tied to the sign of the invariant. A disorder perturbation that respects the bulk mobility gap cannot remove the net chirality of an isolated edge.
+Numerically integrating this function provides a check of the analytic phase diagram. The gap closing and the change in the Chern number are two descriptions of the same phase transition. The Haldane model provides another example of a quantum Hall phase without a net external magnetic field~\cite{Haldane1988}.
 
+\interactiveguide{IC-08-06}{Chern insulator phase diagram}{After calculating the four momentum-point contributions, scan the mass parameter. Compare bulk gap closings and the numerical curvature integral with the analytic Chern numbers.}
 
-\interactiveguide{IC-08-06}{Chern insulator phase diagram}{After working through the two-band Chern number and Qi--Wu--Zhang model, scan the mass parameter. Locate bulk gap closings and compare the computed integer Chern number across the topological transitions.}
+\subsection*{5) From band geometry to a velocity response}
 
-\section{Other Topological Phases and Present Perspective}
-\subsection*{1) Symmetry-protected phases}
-The SSH winding relies on chiral symmetry. Two-dimensional time-reversal-invariant electronic systems can instead support a $\mathbb Z_2$ classification, exemplified by the quantum spin Hall effect: opposite propagation directions can carry opposite Kramers-related spins. The resulting \emph{helical} edges are protected against elastic backscattering by nonmagnetic, time-reversal-symmetric perturbations under the standard single-particle assumptions~\cite{QiZhang2011}. Three-dimensional topological insulators similarly exhibit characteristic surface states. The protecting symmetry and the nature of the gap must always be stated when asserting robustness.
+We next explain how Berry curvature enters an observable rather than simply quoting the quantized Hall formula. We need a first-order correction to the adiabatic approximation from the quantum-dynamics chapter. Let a Bloch Hamiltonian depend on slowly changing parameters, and follow an isolated band $\lambda$. At one instant choose a local phase for $\ket{u_\lambda}$ satisfying $\braket{u_\lambda}{\dot u_\lambda}=0$ (the parallel-transport gauge along the time path). The Berry phase is not absent globally; this choice merely simplifies the local calculation. Write the evolving state as
+\begin{equation}
+\ket{\psi(t)}=e^{-\frac{\ii}{\hbar}\int^t E_\lambda(t')\dd t'}
+\bigl(\ket{u_\lambda(t)}+\ket{\delta u_\lambda(t)}\bigr),
+\qquad \braket{u_\lambda}{\delta u_\lambda}=0.
+\end{equation}
+Here $\ket{\delta u_\lambda}$ is of first order in the rate of parameter variation. Substituting into the Schr\"odinger equation and retaining terms through first order gives
+\begin{equation}
+(\op h-E_\lambda)\ket{\delta u_\lambda}
+=\ii\hbar\ket{\dot u_\lambda}.
+\end{equation}
+Indeed, the derivative of the dynamical phase produces $E_\lambda$ times both kets; the zeroth-order eigenvalue terms cancel, and the derivative of the first-order correction is of second order for a smooth slow drive. We assume the adiabatic response, with no initial transient interband coherence. Project onto the other instantaneous eigenstates $\ket{u_\mu}$ to find
+\begin{equation}
+\ket{\delta u_\lambda}
+=\ii\hbar\sum_{\mu\ne\lambda}
+\ket{u_\mu}\frac{\braket{u_\mu}{\dot u_\lambda}}{E_\mu-E_\lambda}.
+\end{equation}
+Although this correction tends to zero with the drive rate, it produces the leading geometric contribution to the velocity.
 
-\subsection*{2) How to recognize a topological problem}
-A useful sequence of questions is: What is the Hilbert-space basis? Does the model have translation symmetry, giving a Bloch Hamiltonian? Is the occupied spectrum gapped? Which symmetries are present? Can we calculate a Berry phase, winding number, or Chern number? What do the corresponding finite-boundary eigenstates look like? The SSH chain answers all these questions analytically, while higher-dimensional examples require increasingly sophisticated band geometry.
+In the cell-position convention the velocity along direction $i$ is $\op v_i=\hbar^{-1}\partial_{k_i}\op h$. For example, in momentum representation the cell-position operator is $\ii\partial_{k_i}$, and $(\ii/\hbar)[\op h,\ii\partial_{k_i}]=\hbar^{-1}\partial_{k_i}\op h$. We calculate the expectation to first order:
+\begin{equation}
+\langle v_i\rangle=\hbar^{-1}\mel{u_\lambda}{\partial_{k_i}\op h}{u_\lambda}
++\frac2\hbar\operatorname{Re}\mel{u_\lambda}{\partial_{k_i}\op h}{\delta u_\lambda}.
+\end{equation}
+Differentiate the eigenvalue equation and project onto eigenstates. For the diagonal and off-diagonal matrix elements this gives, respectively,
+\begin{equation}
+\begin{aligned}
+\mel{u_\lambda}{\partial_{k_i}\op h}{u_\lambda}
+&=\partial_{k_i}E_\lambda,\\
+\mel{u_\lambda}{\partial_{k_i}\op h}{u_\mu}
+&=(E_\lambda-E_\mu)\braket{\partial_{k_i}u_\lambda}{u_\mu}
+\quad(\mu\ne\lambda).
+\end{aligned}
+\end{equation}
+For the second equality differentiate the bra eigenvalue equation $\bra{u_\lambda}\op h=E_\lambda\bra{u_\lambda}$ and multiply on the right by $\ket{u_\mu}$. Substituting the correction cancels the energy denominators:
+\begin{equation}
+\begin{aligned}
+\frac2\hbar\operatorname{Re}\mel{u_\lambda}{\partial_{k_i}\op h}{\delta u_\lambda}
+&=2\operatorname{Re}\left[-\ii\sum_{\mu\ne\lambda}
+\braket{\partial_{k_i}u_\lambda}{u_\mu}\braket{u_\mu}{\dot u_\lambda}\right]\\
+&=2\operatorname{Im}\braket{\partial_{k_i}u_\lambda}{\dot u_\lambda}.
+\end{aligned}
+\end{equation}
+In the last line we used completeness and $\braket{u_\lambda}{\dot u_\lambda}=0$. The Berry-curvature convention of Eq.~\eqref{eq:topology-curvature} implies
+$\mathcal F_{\lambda,k_it}=-2\operatorname{Im}\braket{\partial_{k_i}u_\lambda}{\dot u_\lambda}$, where the time derivative follows the changing parameters. The velocity response is therefore
+\begin{equation}
+\boxed{\langle v_i\rangle=\frac1\hbar\partial_{k_i}E_\lambda
+-\mathcal F_{\lambda,k_it}.}
+\label{eq:topology-adiabatic-velocity}
+\end{equation}
+The first term is the familiar group velocity; the second comes from the slow change in the band eigenket. This formula is gauge invariant and will also be used for a one-dimensional pump.
 
-Beyond these introductory models, current research investigates interacting topological phases, topological superconductivity, higher-order boundary states, driven and dissipative systems, and non-Hermitian spectra. The derivations above provide the basic language for approaching these topics. A deeper introduction to band topology is given in \emph{A Short Course on Topological Insulators}~\cite{Asboth2016}; the broad review of topological insulators and superconductors by Qi and Zhang~\cite{QiZhang2011} explains the connection to real materials and symmetry classifications.
+\subsection*{6) The quantized Hall response and boundary transport}
+
+For an electron of charge $-e$ in a weak uniform electric field $\mathcal E_x$ along $x$, the acceleration theorem is $\hbar\dot k_x=-e\mathcal E_x$, with $\dot k_y=0$. To see the sign, the electrostatic potential energy is $+e\mathcal E_x x$. If $f(\vect k,t)$ is the two-component momentum-space wavefunction, then the Schr\"odinger equation is
+\begin{equation}
+\ii\hbar\partial_t f=h(\vect k)f+\ii e\mathcal E_x\partial_{k_x}f,
+\qquad
+\ii\hbar\left(\partial_t-\frac{e\mathcal E_x}{\hbar}\partial_{k_x}\right)f=h(\vect k)f .
+\end{equation}
+The derivative in parentheses is the total time derivative along $\dot k_x=-e\mathcal E_x/\hbar$. Along this trajectory the internal state evolves with the slowly varying Bloch Hamiltonian used above. The chain rule gives
+$\mathcal F_{\lambda,k_yt}=\dot k_x\mathcal F_{\lambda,k_yk_x}
+=-\dot k_x\mathcal F_{\lambda,k_xk_y}$. Consequently Eq.~\eqref{eq:topology-adiabatic-velocity} yields
+\begin{equation}
+\langle v_y\rangle=\frac1\hbar\partial_{k_y}E_\lambda
++\dot k_x\mathcal F_{\lambda,k_xk_y}.
+\end{equation}
+A completely filled band contains one state per area $(2\pi)^2$ in momentum space per unit sample area (cell spacing one). This follows from the momentum grid spacing $2\pi/N_x,2\pi/N_y$ on a sample of area $N_xN_y$. The current density is the charge times the velocity summed over occupied states:
+\begin{equation}
+\begin{aligned}
+j_y&=-e\int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}
+\left[\hbar^{-1}\partial_{k_y}E_\lambda
+-\frac{e\mathcal E_x}{\hbar}\mathcal F_{\lambda,k_xk_y}\right]\\
+&=\frac{e^2\mathcal E_x}{\hbar(2\pi)^2}\int_{\mathrm{BZ}}
+\mathcal F_{\lambda,k_xk_y}\dd^2k
+=\frac{e^2}{h}C_\lambda \mathcal E_x .
+\end{aligned}
+\end{equation}
+The group-velocity contribution vanishes because the integral of a derivative of a periodic energy is zero. Thus the geometric contribution remains even in a filled band. With our curvature and current conventions,
+\begin{equation}
+\boxed{\sigma_{yx}\equiv j_y/\mathcal E_x=\frac{e^2}{h}\sum_{\lambda\in\mathrm{occupied}}C_\lambda,
+\qquad \sigma_{xy}=-\sigma_{yx}.}
+\end{equation}
+Here the first tensor index is the current direction and the second the electric-field direction. Different Berry-curvature or Hall orientation conventions may reverse the written sign. This is the clean, noninteracting, filled-band adiabatic form of the TKNN result~\cite{TKNN1982}.
+
+The corresponding boundary statement is that an interface between gapped two-dimensional phases carries a net number of chiral channels fixed by the difference of their Chern numbers. For an interface with vacuum, $|C|=1$ means one net chiral channel. Unlike the SSH end state, which is a localized discrete level, such a channel disperses with momentum along the edge and connects the lower and upper bulk bands. A full proof of this two-dimensional bulk--boundary theorem is beyond our introductory models~\cite{QiZhang2011}. Its physical content is that a local boundary perturbation cannot remove the net chirality while the bulk gap and the assumptions of the invariant remain intact.
+
+We will now use the same curvature and velocity calculation to understand quantized transport in a one-dimensional system whose parameters change in time.

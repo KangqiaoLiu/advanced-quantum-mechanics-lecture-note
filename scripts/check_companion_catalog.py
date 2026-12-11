@@ -24,7 +24,7 @@ for x in labs:
     original_chapter=int(x["id"][3:5])
     expected_chapter=(2 if x["id"]=="IC-01-09" else
                       4 if re.fullmatch(r"IC-03-0[3-7]",x["id"]) else
-                      original_chapter+1 if original_chapter>=4 else original_chapter)
+                      {7:10, 8:8, 9:9}.get(original_chapter, original_chapter+1) if original_chapter>=4 else original_chapter)
     assert x["chapter"]==expected_chapter, x["id"]
     assert x["title"] and x["question"] and x["minutes"]
     assert x.get("page") or x.get("reading"), x["id"]

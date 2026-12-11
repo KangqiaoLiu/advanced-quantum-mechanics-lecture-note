@@ -1,43 +1,124 @@
-An ordinary insulator has an energy gap that prevents electrons from moving freely through its interior. Yet some insulating materials possess conducting states at their edges or surfaces. A striking example comes from the quantum Hall effect: for electrons confined approximately to two dimensions in a strong magnetic field, the transverse electrical conductance can form remarkably precise plateaus at integer multiples of $e^2/h$. The precision of these plateaus survives moderate changes in the sample and experimental conditions. Such observations suggest that certain properties of quantum states are controlled by something more global than the energy of an electron at a particular point.
-
-To see what that global structure means, imagine following an electron state while a parameter changes continuously and eventually returns to its starting value. The state may turn or acquire a phase along the way. A closed curve can wind around a point, and a surface can wrap around a sphere; these whole-path properties are familiar ideas from topology. In a crystal, the relevant parameter is often the electron's \emph{crystal momentum}, and the family of quantum eigenstates across all momenta can have a nontrivial geometric structure. Topological invariants assign discrete values to aspects of this structure. As long as the bulk energy gap stays open and the symmetries needed for the invariant are maintained, the value cannot change continuously.
-
-This leads to an important connection between the interior and the boundary of a material. Two insulating systems can have different topological invariants even when both possess an energy gap. Joining them can produce states localized near their interface; in a two-dimensional quantum Hall system, the corresponding boundary channels carry current. The connection between the topology of the bulk and the possible boundary states is called \emph{bulk--boundary correspondence}~\cite{TKNN1982,QiZhang2011}. It provides a way to understand transport and boundary phenomena from the quantum states inside a material.
-
-We will build this picture using a chain of sites connected by alternating hopping strengths. Depending on the pattern of strong and weak connections, an open chain can have localized states near its ends. The \emph{Su--Schrieffer--Heeger} (SSH) model makes the relation between this boundary behavior, a winding number, and a Berry phase accessible through two-component quantum states. We then extend the same geometric ideas to two-dimensional bands and their quantized Hall response. Along the way, the Berry phase developed in the quantum-dynamics chapter becomes a practical tool for describing matter.
-
+% Teaching route: from the previously derived many-particle Hamiltonian and Berry phase.
 \section{From a Periodic Chain to Energy Bands}
-A crystal contains a very large number of repeating microscopic units. Its atomic spacing provides a natural length scale, and the periodicity allows us to describe one-particle states using a wavevector $k$. We first construct this description for a simple chain, then use the resulting energy bands and eigenstates to examine topology.
 
-\subsection*{1) A tight-binding chain}
-Consider one localized orbital $\ket n$ in each unit cell $n$ of a one-dimensional lattice, with lattice spacing $a$. The states are orthonormal, $\braket m n=\delta_{mn}$. An electron can move between neighboring sites by the \emph{hopping amplitude} $t$:
-\begin{equation}
- \op H=-t\sum_n\bigl(\ket{n+1}\bra n+\ket n\bra{n+1}\bigr).
-\end{equation}
-With periodic boundary conditions, $\ket{n+N}=\ket n$. Define the normalized Bloch states
-\begin{equation}
-\ket k=\frac1{\sqrt N}\sum_{n=0}^{N-1}e^{\ii kna}\ket n,
-\qquad k=\frac{2\pi m}{Na},\ m=0,\ldots,N-1.
-\end{equation}
-Translation by one cell multiplies $\ket k$ by $e^{-\ii ka}$, and the Hamiltonian acts diagonally:
-\begin{equation}
- \op H\ket k=-2t\cos(ka)\ket k.
-\end{equation}
-The dispersion $E(k)=-2t\cos(ka)$ repeats under $k\mapsto k+2\pi/a$. The interval $[-\pi/a,\pi/a)$ is one \emph{Brillouin zone}. A band is the energy of an eigenstate of the periodic Hamiltonian as a function of crystal momentum.
+In the previous chapter we learned to express a Hamiltonian using creation and annihilation operators. In this chapter we use that language to understand a remarkable property of solids: two systems can both have an insulating bulk, yet one can have boundary states inside the bulk energy gap and the other need not. In two dimensions, the quantum Hall effect provides a particularly important example: the transverse conductance of a filled band can be an integer multiple of $e^2/h$, where $e>0$ is the elementary charge and $h=2\pi\hbar$~\cite{TKNN1982,QiZhang2011}. Why should an electrical response be an integer, and why does the boundary know about the bulk?
 
-\subsection*{2) More than one orbital per unit cell}
-Suppose a cell has two orbitals, $A$ and $B$. The Bloch wavefunction has a two-component coefficient $\ket{u(k)}=(u_A(k),u_B(k))^{\mathsf T}$, and its energies follow from a $2\times2$ Hermitian \emph{Bloch Hamiltonian}:
-\begin{equation}
- \op h(k)\ket{u_n(k)}=E_n(k)\ket{u_n(k)},\qquad n=1,2.
-\end{equation}
-Any $2\times2$ Hermitian matrix can be written
-\begin{equation}
- \op h(k)=d_0(k)\mathbf1_2+\vect d(k)\cdot\vect\sigma,\qquad
- E_\pm(k)=d_0(k)\pm|\vect d(k)|.
-\end{equation}
-The bands are separated by a gap whenever $\vect d(k)\ne0$. At fixed particle filling, a band insulator results if all occupied bands are separated from the empty bands by a finite gap. These are single-particle bands: interactions may require a more general many-body description.
+Our route to an answer begins with a one-dimensional lattice. We first reduce its large Hamiltonian to small matrices using translation symmetry. We then examine not only the eigenvalues of these matrices, but also how their eigenvectors change across momentum space. The Berry phase from the quantum-dynamics chapter will give us a way to characterize this change. Finally we will calculate boundary wavefunctions and connect the same geometry to electrical transport.
 
-\subsection*{3) The role of geometry}
-Besides its energy, a Bloch eigenstate has a direction in the internal space of orbital amplitudes. A smoothly evolving normalized eigenvector $\ket{u_n(k)}$ is defined only up to a $k$-dependent phase:
-$\ket{u_n(k)}\mapsto e^{\ii\chi(k)}\ket{u_n(k)}$.
-Exactly this freedom appeared in the Berry-phase discussion. As $k$ traverses the Brillouin zone, the eigenvector can accumulate a geometric phase. Certain quantized properties of the eigenvectors remain unchanged when the Hamiltonian is smoothly deformed without closing the gap and without breaking the symmetry that protects the invariant. Such properties are the starting point of topological band theory~\cite{Asboth2016,Zak1989}.
+\subsection*{1) A one-orbital chain: what does hopping mean?}
+
+Consider a ring of $N$ cells separated by a distance $a$. Each cell has one localized orthonormal orbital $\ket n$, with $n=0,\ldots,N-1$ and $\ket{n+N}=\ket n$. We restrict attention to one particle and neglect interactions. A tight-binding model retains these orbitals and describes motion by matrix elements between them. For real nearest-neighbor hopping amplitude $-t$, with $t>0$ having units of energy,
+\begin{equation}
+\op H=-t\sum_{n=0}^{N-1}(\ket{n+1}\bra n+\ket n\bra{n+1}).
+\end{equation}
+The term $\ket{n+1}\bra n$ moves the particle from $n$ to $n+1$; its adjoint moves it back. This is the one-particle version of $\op a_{n+1}^\dagger\op a_n$ and its adjoint. Acting on a single site,
+\begin{equation}
+\op H\ket n=-t(\ket{n+1}+\ket{n-1}).
+\end{equation}
+Thus a localized site is generally not an energy eigenstate. We want a superposition whose shape is unchanged by this action.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm,>=Latex]
+\foreach \j in {0,...,5}{\filldraw[fill=blue!12,draw=blue!65!black] (\j,0) circle (.12);}
+\foreach \j in {0,...,4}{\draw[thick] (\j+.12,0)--(\j+.88,0);}
+\draw[<->] (2,-.38)--(3,-.38) node[midway,below] {$a$};
+\node[above] at (2,0.14) {$n$};
+\node[above] at (3,0.14) {$n+1$};
+\node[above] at (2.5,.46) {$-t$};
+\node at (-.48,0) {$\cdots$};\node at (5.48,0) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2) Translation symmetry determines the eigenstates}
+
+Define the translation operator $\op U_a$ by $\op U_a\ket n=\ket{n+1}$. It is unitary because it permutes an orthonormal basis, and $\op U_a^N=\mathbf1$ on the ring. In fact $\op H=-t(\op U_a+\op U_a^\dagger)$, so an eigenvector of translation is automatically an eigenvector of this Hamiltonian. Translation eigenvalues have modulus one. Write one as $e^{-\ii ka}$ and expand its eigenvector as $\ket k=\sum_n c_n\ket n$. The eigenvalue equation gives
+\begin{equation}
+\begin{aligned}
+\op U_a\ket k&=\sum_n c_n\ket{n+1}=\sum_n c_{n-1}\ket n,\\
+e^{-\ii ka}\ket k&=\sum_n e^{-\ii ka}c_n\ket n .
+\end{aligned}
+\end{equation}
+Equating coefficients yields $c_{n-1}=e^{-\ii ka}c_n$, or $c_n=e^{\ii ka}c_{n-1}$. Repeating the relation gives $c_n=e^{\ii kna}c_0$. The ring condition $c_N=c_0$ requires $e^{\ii kNa}=1$. Normalization requires $N|c_0|^2=1$. Choosing $c_0=1/\sqrt N$ gives
+\begin{equation}
+\boxed{\ket k=\frac1{\sqrt N}\sum_{n=0}^{N-1}e^{\ii kna}\ket n,
+\qquad k=\frac{2\pi m}{Na},\quad m=0,\ldots,N-1.}
+\label{eq:topology-bloch-ket}
+\end{equation}
+Here $k$ is the crystal wavevector; $\hbar k$ is called crystal momentum. It labels the phase acquired between cells, not necessarily the mechanical momentum of the particle. The translation eigenvalue has a minus sign because translation acts on the site kets rather than shifting the argument of a coefficient in the same direction.
+
+The $N$ states are orthonormal. Explicitly,
+\begin{equation}
+\braket{k'}k=\frac1N\sum_{n=0}^{N-1}e^{\ii(k-k')na}=\delta_{kk'}.
+\label{eq:topology-fourier-orthogonality}
+\end{equation}
+For $k=k'$ the sum contains $N$ ones. Otherwise let $z=e^{\ii(k-k')a}$; the sum is $(1-z^N)/(1-z)=0$ because $z^N=1$ and $z\ne1$. Thus we have found a complete basis. The coefficient $e^{\ii(k+2\pi/a)na}$ is identical to $e^{\ii kna}$ for integer $n$, so we need only one interval of length $2\pi/a$, for instance $[-\pi/a,\pi/a)$. This interval is the first Brillouin zone (BZ); its two endpoints are identified.
+
+\subsection*{3) From discrete energies to a band}
+
+Apply the Hamiltonian to the translation eigenstate:
+\begin{equation}
+\begin{aligned}
+\op H\ket k
+&=-\frac{t}{\sqrt N}\sum_n e^{\ii kna}(\ket{n+1}+\ket{n-1})\\
+&=-\frac{t}{\sqrt N}\sum_n
+(e^{\ii k(n-1)a}+e^{\ii k(n+1)a})\ket n\\
+&=-t(e^{-\ii ka}+e^{\ii ka})\ket k
+=-2t\cos(ka)\ket k .
+\end{aligned}
+\end{equation}
+In the second line we shifted the summation index separately for the two hopping terms, which is allowed on a ring. Hence the band dispersion is
+\begin{equation}
+E(k)=-2t\cos(ka).
+\end{equation}
+As $N$ increases, the allowed $k$ values become closely spaced. The function $E(k)$ is then a continuous energy band. The bandwidth is $4t$, and the energy returns to its original value after traversing the BZ.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.62cm,>=Latex]
+\draw[->] (-3.5,0)--(3.6,0) node[right] {$ka$};
+\draw[->] (0,-2.6)--(0,2.6) node[above] {$E/t$};
+\draw[blue!65!black,thick,domain=-3.14159:3.14159,samples=80] plot (\x,{-2*cos(\x r)});
+\foreach \x/\lab in {-3.14159/$-\pi$,3.14159/$\pi$}{\draw[dashed,gray] (\x,-2.3)--(\x,2.3);\node[below] at (\x,0) {\lab};}
+\node[left] at (0,2) {$2$};\node[left] at (0,-2) {$-2$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{4) Two orbitals per cell: why a matrix remains at each momentum}
+
+Now put two orbitals $A,B$ in every cell. Translation moves both orbitals by one cell without mixing them. The orthonormal momentum basis at fixed $k$ consists of
+\begin{equation}
+\ket{k,A}=\frac1{\sqrt N}\sum_n e^{\ii kna}\ket{n,A},
+\qquad
+\ket{k,B}=\frac1{\sqrt N}\sum_n e^{\ii kna}\ket{n,B}.
+\end{equation}
+Both have translation eigenvalue $e^{-\ii ka}$. A translation-invariant Hamiltonian cannot mix different translation eigenvalues: if $\op U_a\ket\psi=e^{-\ii ka}\ket\psi$ and $[\op H,\op U_a]=0$, then $\op U_a\op H\ket\psi=e^{-\ii ka}\op H\ket\psi$. But it can mix $A$ and $B$ at the same $k$. Consequently an eigenstate has the form
+\begin{equation}
+\ket{\psi_\lambda(k)}
+=u_{\lambda,A}(k)\ket{k,A}+u_{\lambda,B}(k)\ket{k,B},
+\qquad
+\ket{u_\lambda(k)}=
+\begin{pmatrix}u_{\lambda,A}(k)\\u_{\lambda,B}(k)\end{pmatrix},
+\end{equation}
+where $\lambda$ labels the band. Inserting this expansion in the eigenvalue equation and projecting onto $\bra{k,A}$ and $\bra{k,B}$ gives the two-component equation
+\begin{equation}
+\op h(k)\ket{u_\lambda(k)}=E_\lambda(k)\ket{u_\lambda(k)},
+\qquad
+h_{ss'}(k)=\mel{k,s}{\op H}{k,s'},\quad s,s'\in\{A,B\}.
+\end{equation}
+The Bloch Hamiltonian $\op h(k)$ acts on the two-dimensional orbital space. We have replaced a $2N$-dimensional eigenvalue problem by $N$ independent two-dimensional problems. The coefficients $\ket{u_\lambda(k)}$ are the internal Bloch eigenvectors; they are distinct from the full lattice states $\ket{\psi_\lambda(k)}$.
+
+Any Hermitian two-by-two matrix has real diagonal entries $h_{AA},h_{BB}$ and conjugate off-diagonal entries. Using the Pauli matrices from the spin chapter, write
+\begin{equation}
+\op h(k)=d_0(k)\mathbf1_2+\vect d(k)\cdot\vect\sigma
+=\begin{pmatrix}d_0+d_z&d_x-\ii d_y\\d_x+\ii d_y&d_0-d_z\end{pmatrix}.
+\end{equation}
+Here all four $d_\mu$ are real, $d_0=(h_{AA}+h_{BB})/2$, $d_z=(h_{AA}-h_{BB})/2$, $d_x=\operatorname{Re}h_{AB}$ and $d_y=-\operatorname{Im}h_{AB}$. The characteristic equation is
+\begin{equation}
+\det[h(k)-E\mathbf1_2]=(d_0-E)^2-d_z^2-d_x^2-d_y^2=0,
+\end{equation}
+so the eigenvalues are $E_\pm=d_0\pm|\vect d|$. The direct separation at each $k$ is $2|\vect d|$. For a band insulator we additionally need the maximum energy of the occupied band to lie below the minimum of the empty band; a direct gap at each momentum alone is not sufficient if $d_0$ varies.
+
+\subsection*{5) What information do the eigenvectors carry?}
+
+For noninteracting spinless electrons with one electron per cell, a lower band of $N$ states is completely filled. If it is separated from the upper band by a finite energy gap, the system is a band insulator. The Pauli principle and the gap prevent low-energy bulk excitations into empty states. Yet the energies do not completely specify the Hamiltonian: different directions of $\vect d$ give the same $|\vect d|$ and hence the same two energies when $d_0$ is fixed.
+
+Recall the Berry phase: for a normalized eigenvector depending on a parameter $R$, its Berry connection is $\mathcal A(R)=\ii\braket{u(R)}{\partial_Ru(R)}$. Here the parameter is $k$ and the BZ is a closed loop. The internal state $\ket{u_\lambda(k)}$ changes with $k$ even if the energy is constant. This change is the extra information we want to study. We will first compute it in an explicit two-orbital chain and then compare it with the chain's boundary spectrum~\cite{Asboth2016,Zak1989}.

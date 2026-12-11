@@ -1,6 +1,6 @@
 # Course Design: 48 × 40-Minute Board-Led Teaching Route
 
-**Working revision:** 2026-10-16, proposed allocation v0.1  
+**Working revision:** 2026-12-11; instructor-confirmed topic order, provisional period allocation  
 **Status:** Instructor-provided constraints recorded; specific distribution and the two new-topic sequences are **proposals, not yet approved**.  
 **Read together with:** [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md).
 
@@ -61,9 +61,9 @@ AI-supported learning is an explicit design concern: encourage students to **tes
 |---|---:|---:|---|
 | I. Basic Concepts | 12 | 480 | 01–12 |
 | II. Dynamics, gauge and Berry phase | 12 | 480 | 13–24 |
-| III. First encounter with topological matter | 4 | 160 | 25–28 |
-| IV. Density operators and quantum measurements | 4 | 160 | 29–32 |
-| V. Identical particles and second quantization | 8 | 320 | 33–40 |
+| III. Density operators and quantum measurements | 4 | 160 | 25–28 |
+| IV. Identical particles and second quantization | 8 | 320 | 29–36 |
+| V. First encounter with topological matter | 4 | 160 | 37–40 |
 | VI. Quantum neural networks and machine learning | 4 | 160 | 41–44 |
 | VII. Relativistic quantum mechanics | 4 | 160 | 45–48 |
 | **Total** | **48** | **1,920** | **32 clock hours** |
@@ -93,7 +93,7 @@ Each entry identifies **one primary blackboard objective**, prerequisites, and a
 | **11** | Unitary basis transformation and eigenbasis probabilities; introduce tensor-product notation gently | Why physics survives a change of basis; groundwork for two-qubit and Fock examples |
 | **12** | Position/momentum representations and Fourier intuition using one elementary example; short non-Hermitian preview (10–20 min) | Generalized states and the difference between Hermitian and general operators |
 
-**Risk note:** Period 12 attempts two distinct objectives; if practical timing fails, move the position/momentum derivation into carefully signposted reading and keep the non-Hermitian preview as the instructor requested. Formal tensor products also receive a second, slower derivation in period 33. Avoid basing advanced arguments on unverified student mastery of Fourier transforms.
+**Risk note:** Period 12 attempts two distinct objectives; if practical timing fails, move the position/momentum derivation into carefully signposted reading and keep the non-Hermitian preview as the instructor requested. Formal tensor products also receive a second, slower derivation in period 29. Avoid basing advanced arguments on unverified student mastery of Fourier transforms.
 
 **Non-Hermitian preview suggestion:** a simple 2×2 non-Hermitian matrix, complex eigenvalue, and one physical interpretation. State the difference between an effective non-unitary description and unitary evolution of the full closed system, as appropriate. Exceptional points and non-Hermitian topology remain eligible for extended chapters/labs, not forced into these 10–20 minutes.
 
@@ -116,53 +116,53 @@ Each entry identifies **one primary blackboard objective**, prerequisites, and a
 
 **Allocation precision:** the instructor's previous *two periods for Berry phase* are periods **23–24**, with period 22 as the adiabatic prerequisite; the final split is revisable. Full proofs of WKB and path integrals belong in Layer A even if they exceed available board time.
 
-### III. Topological condensed-matter physics — Periods 25–28
+### III. Density operators and quantum measurement — Periods 25–28
+
+| Period | Primary derivation | Result |
+|---|---|---|
+| **25** | Define density matrix via ensembles; compute expectation and trace in a two-state example | Statistical mixtures versus coherent pure states |
+| **26** | Purity and reduced density matrix via a two-qubit state and partial trace | Entanglement, mixed subsystem and operator bookkeeping |
+| **27** | Generalized measurement via projectors → positive operators/POVM; probabilities | Why outcomes are represented by measurement effects |
+| **28** | Instrument/Kraus update with a physical two-outcome example, including selected and unselected outcomes | Probabilities, postmeasurement state, completeness and information obtained |
+
+**Pedagogical precision:** distinguish POVM effects from the physical state-update map; a POVM alone does not specify the postmeasurement state. Explicitly verify trace preservation for the nonselective instrument and trace-decrease before normalization for selective outcomes. These four lectures should create conceptual prerequisites for later quantum learning.
+
+### IV. Identical particles and second quantization — Periods 29–36
+
+| Period | Primary derivation | Result |
+|---|---|---|
+| **29** | Tensor products, exchange operator and indistinguishability | What labeling particles does and does not mean |
+| **30** | Construct normalized symmetric/antisymmetric two-particle states | Bose/Fermi statistics and exclusion |
+| **31** | Two-particle model; spin/space exchange where appropriate | Consequences of exchange symmetry and a worked example |
+| **32** | Define occupation-number states and Fock space | How one describes fluctuating mode occupations |
+| **33** | Bosonic creation/annihilation operators and commutators; derive factors \(\sqrt{n}\) | Number basis action |
+| **34** | Fermionic algebra, exclusion and a careful orbital-order/sign example | The origin and bookkeeping of minus signs |
+| **35** | Derive a general one-body operator \( \hat H_1=\sum_{ij}h_{ij}a_i^\dagger a_j \) | Translation from first to second quantization |
+| **36** | Derive the two-body interaction \( \hat V = \frac12 \sum_{ijkl}V_{ij;kl}\,a_i^\dagger a_j^\dagger a_l a_k \) in a fixed convention | Full interacting many-body Hamiltonian and its matrix elements |
+
+The **final derivation is a non-negotiable curricular anchor**, matching the instructor's previous course endpoint. Keep all tensor-index relabellings, exchange symmetry, and the factor 1/2 explicit; for fermions ensure that the chosen matrix-element convention matches the operator order and whether antisymmetrized integrals are used. Later second-quantized dynamics, examples and many-body extensions belong in the complete notes and exploration track.
+
+### V. Topological condensed-matter physics — Periods 37–40
 
 **Recommended prototype topic: the SSH chain, as an entry point to the broader subject.** This is a teaching anchor using two-component states, matrices, Berry phase and basic finite chains; it does not limit the scope of the textbook extension or interactive reading.
 
 | Period | Primary derivation | Result |
 |---|---|---|
-| **25** | Construct a dimerized 1D chain with sublattices A and B; write real-space tight-binding Hamiltonian and simple eigenproblems | Intra- vs intercell hopping and the appearance of boundary states |
-| **26** | Derive the 2×2 Bloch Hamiltonian H(k) via Fourier transformation and diagonalize it | Bands, gap and gap closing at a parameter transition |
-| **27** | Chiral symmetry, off-diagonal complex function q(k), winding as the loop traced by q; relate to Berry/Zak phase under stated conventions | Meaning and quantization conditions of a 1D invariant |
-| **28** | Construct an open-edge zero mode and derive the decay condition; relate bulk and boundary | Bulk–boundary correspondence **under its symmetry and gap assumptions** |
+| **37** | Construct a dimerized 1D chain with sublattices A and B; write real-space tight-binding Hamiltonian and simple eigenproblems | Intra- vs intercell hopping and the appearance of boundary states |
+| **38** | Derive the 2×2 Bloch Hamiltonian H(k) via Fourier transformation and diagonalize it | Bands, gap and gap closing at a parameter transition |
+| **39** | Chiral symmetry, off-diagonal complex function q(k), winding as the loop traced by q; relate to Berry/Zak phase under stated conventions | Meaning and quantization conditions of a 1D invariant |
+| **40** | Construct an open-edge zero mode and derive the decay condition; relate bulk and boundary | Bulk–boundary correspondence **under its symmetry and gap assumptions** |
 
 **Explicit mathematical spine:**
 
 \[
- H(k)=\begin{pmatrix}0&v+w e^{-ik}\\v+w e^{ik}&0\end{pmatrix},
- \qquad E_\pm(k)=\pm |v+w e^{ik}|.
+ H(k)=\begin{pmatrix}0&t_1+t_2 e^{-ik}\\t_1+t_2 e^{ik}&0\end{pmatrix},
+ \qquad E_\pm(k)=\pm |t_1+t_2 e^{ik}|.
 \]
 
 Here the convention for Fourier transform and unit cell determines phase signs; fix it before deriving the winding/Zak relation. Winding requires a nonzero bulk gap, while its robustness is tied to the symmetry class. A Zak phase by itself is convention-sensitive; explain gauge/unit-cell assumptions and when it is quantized. The demonstration of an edge state is for an explicitly defined open-chain termination, with finite-size effects distinguished from the thermodynamic limit.
 
 **Extended material, kept available:** general Bloch theory; Berry curvature and Chern numbers; Thouless pumping; quantum Hall/Chern-insulator models; bulk–boundary correspondence beyond 1D; symmetry protection; non-Hermitian topology; interacting systems. These form a coherent possible additional notes chapter and interactive learning path, rather than a promise to fit into 160 classroom minutes.
-
-### IV. Density operators and quantum measurement — Periods 29–32
-
-| Period | Primary derivation | Result |
-|---|---|---|
-| **29** | Define density matrix via ensembles; compute expectation and trace in a two-state example | Statistical mixtures versus coherent pure states |
-| **30** | Purity and reduced density matrix via a two-qubit state and partial trace | Entanglement, mixed subsystem and operator bookkeeping |
-| **31** | Generalized measurement via projectors → positive operators/POVM; probabilities | Why outcomes are represented by measurement effects |
-| **32** | Instrument/Kraus update with a physical two-outcome example, including selected and unselected outcomes | Probabilities, postmeasurement state, completeness and information obtained |
-
-**Pedagogical precision:** distinguish POVM effects from the physical state-update map; a POVM alone does not specify the postmeasurement state. Explicitly verify trace preservation for the nonselective instrument and trace-decrease before normalization for selective outcomes. These four lectures should create conceptual prerequisites for later quantum learning.
-
-### V. Identical particles and second quantization — Periods 33–40
-
-| Period | Primary derivation | Result |
-|---|---|---|
-| **33** | Tensor products, exchange operator and indistinguishability | What labeling particles does and does not mean |
-| **34** | Construct normalized symmetric/antisymmetric two-particle states | Bose/Fermi statistics and exclusion |
-| **35** | Two-particle model; spin/space exchange where appropriate | Consequences of exchange symmetry and a worked example |
-| **36** | Define occupation-number states and Fock space | How one describes fluctuating mode occupations |
-| **37** | Bosonic creation/annihilation operators and commutators; derive factors \(\sqrt{n}\) | Number basis action |
-| **38** | Fermionic algebra, exclusion and a careful orbital-order/sign example | The origin and bookkeeping of minus signs |
-| **39** | Derive a general one-body operator \( \hat H_1=\sum_{ij}h_{ij}a_i^\dagger a_j \) | Translation from first to second quantization |
-| **40** | Derive the two-body interaction \( \hat V = \frac12 \sum_{ijkl}V_{ij;kl}\,a_i^\dagger a_j^\dagger a_l a_k \) in a fixed convention | Full interacting many-body Hamiltonian and its matrix elements |
-
-The **final derivation is a non-negotiable curricular anchor**, matching the instructor's previous course endpoint. Keep all tensor-index relabellings, exchange symmetry, and the factor 1/2 explicit; for fermions ensure that the chosen matrix-element convention matches the operator order and whether antisymmetrized integrals are used. Later second-quantized dynamics, examples and many-body extensions belong in the complete notes and exploration track.
 
 ### VI. Quantum neural networks and machine learning — Periods 41–44
 
@@ -198,7 +198,7 @@ This is a transparent example of the parameter-shift rule for an appropriate gat
 | **47** | Derive the spin content from the Dirac matrices/angular momentum or Pauli limit | How intrinsic spin emerges from relativistic equations |
 | **48** | Work one free-spinor / nonrelativistic-limit calculation and synthesize the conceptual route | A coherent stopping point at the instructor's chosen depth |
 
-This route follows the instructor's prior aim. The full Chapter 8 can still discuss Lorentz transformations, spinors, parity, time reversal, charge conjugation, bilinears and related matters without attempting to derive all of them on the blackboard.
+This route follows the instructor's prior aim. The full Chapter 10 can still discuss Lorentz transformations, spinors, parity, time reversal, charge conjugation, bilinears and related matters without attempting to derive all of them on the blackboard.
 
 ## 4. Blackboard writing specification
 
@@ -305,12 +305,12 @@ Each interactive unit should open with a compelling physical question. Use anima
 | Ch. 4 Approximation Methods | Full | No dedicated periods in v0.1 | Perturbation, variational bounds, driven dynamics |
 | Ch. 5 Scattering Theory | Full | No dedicated periods in v0.1 | Born scattering, Green functions, partial waves |
 | Ch. 6 Identical Particles | Full | 33–35 | Exchange and spatial spin correlations |
-| Ch. 7 Second Quantization | Full; remove duplicated source PDF span | 36–40 | Fock algebra, interactions and advanced methods |
+| Ch. 7 Second Quantization | Full; remove duplicated source PDF span | 32–36 | Fock algebra, interactions and advanced methods |
 | Ch. 8 Relativistic QM | Full, final spinor calculation reconstructed | 45–48, focus through spin | Lorentz transformations and spinor symmetries |
 | Added non-Hermitian introduction | An appropriately self-contained supplement, scope open | 10–20 min of 12 | Spectra, effective evolution, exceptional points if approved |
-| Added density & measurements | Thorough module, with cross-references to Ch. 1/3 | 29–32 | State/instrument labs |
+| Added density & measurements | Thorough module, with cross-references to Ch. 1/3 | 25–28 | State/instrument labs |
 | Added Berry phase | Full derivation and physical examples | 22–24 with two main Berry periods | Holonomy and Berry loop labs |
-| Added topological condensed matter | Substantive independent English content; outline open | 25–28 example path | Additional dimensions, phases, symmetries |
+| Added topological condensed matter | Substantive independent English content; outline open | 37–40 example path | Additional dimensions, phases, symmetries |
 | Added quantum neural networks & ML | Substantive independent English content; outline open | 41–44 example path | Kernels, generative learning, optimization, generalization |
 
 **Non-duplication:** the density-operator passage currently in source Ch. 3 and the classroom density-matrix module should share one canonical derivation with backlinks or carefully chosen explanatory recaps. Similarly gauge/Berry/topology and spin/tensor/QML should cross-reference canonical definitions. This applies across all three layers.
