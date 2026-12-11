@@ -123,11 +123,52 @@ f_\theta(\rho)=\operatorname{tr}(\op O U_\theta\rho U_\theta^\dagger).
 \end{equation}
 Given labeled input states $(\rho_i,y_i)$, form the same mean squared error, $\mathcal L(\theta)=M^{-1}\sum_i[f_\theta(\rho_i)-y_i]^2$. The parameter-shift derivation in Section 9.4 started with a general density matrix, so it applies directly to each of these input states when the gates have the stated generators.
 
+\subsection*{4) Why retain quantum data until measurement?}
+
+The Bell measurement above reveals one property of a two-qubit state. It also illustrates a more general opportunity: a joint measurement can extract correlations between quantum systems. Suppose now that an experiment provides two independently prepared copies of an unknown $n$-qubit state $\rho$. We wish to estimate the magnitude of the expectation of a Pauli product $\op P$, where each factor is one of $\mathbf1_2,\sigma_x,\sigma_y,\sigma_z$.
+
+On a single copy, different Pauli products may anticommute, so the choice of measurement determines which information is recorded. With two copies, consider $\op P\otimes\op P$. The expectation factorizes because the copies are independently prepared:
+\begin{equation}
+\operatorname{tr}[(\rho\otimes\rho)(\op P\otimes\op P)]
+=\operatorname{tr}(\rho\op P)^2.
+\end{equation}
+The expectation of the two-copy observable is the square of the original expectation. The nonnegative square root of this exact expectation is the desired magnitude.
+
+For any two Pauli products $\op P,\op Q$, either $\op P\op Q=\op Q\op P$ or $\op P\op Q=-\op Q\op P$. Thus
+\begin{equation}
+(\op P\otimes\op P)(\op Q\otimes\op Q)
+=\op P\op Q\otimes\op P\op Q
+=\op Q\op P\otimes\op Q\op P
+=(\op Q\otimes\op Q)(\op P\otimes\op P).
+\end{equation}
+Even when $\op P,\op Q$ anticommute, the two minus signs cancel. The two-copy observables commute and can be measured jointly. For each pair of corresponding qubits, measure in the Bell basis
+\begin{equation}
+\ket{\Phi^\pm}=\frac{\ket{00}\pm\ket{11}}{\sqrt2},\qquad
+\ket{\Psi^\pm}=\frac{\ket{01}\pm\ket{10}}{\sqrt2}.
+\end{equation}
+The four Bell states are simultaneous eigenstates of $\sigma_x\otimes\sigma_x$ and $\sigma_z\otimes\sigma_z$, as can be checked by applying the matrices:
+\begin{equation}
+\begin{array}{c|rrr}
+ & \sigma_x\otimes\sigma_x & \sigma_y\otimes\sigma_y & \sigma_z\otimes\sigma_z\\\hline
+\Phi^+ & +1&-1&+1\\
+\Phi^- & -1&+1&+1\\
+\Psi^+ & +1&+1&-1\\
+\Psi^- & -1&-1&-1
+\end{array}
+\end{equation}
+For instance, $\sigma_x\otimes\sigma_x$ interchanges $\ket{00}$ and $\ket{11}$, giving eigenvalue $+1$ for $\Phi^+$ and $-1$ for $\Phi^-$. The $z$ product gives $+1$ on both of these kets, and the $y$ product is the negative of the product of the $x$ and $z$ observables. Each Bell outcome therefore gives the three signs at once. The Bell basis is measured by the inverse preparation circuit introduced above: apply CNOT and then $R_y(-\pi/2)$ on the first qubit before measuring both bits. Each Bell state is thereby mapped to a different computational basis ket.
+
+For a general $n$-qubit Pauli product, multiply the appropriate signs recorded for the $n$ pairs. Repeating the joint measurement estimates the squared expectation for any specified $\op P$ from the same collection of Bell outcomes. This is particularly useful when the observable to be predicted is chosen after the experimental data have been collected.
+
+This mechanism has led to rigorous and experimental progress. Huang and collaborators showed in 2022 that, for specified tasks involving unknown quantum states and processes, coherent processing can reduce the required number of experiments exponentially relative to protocols that measure each copy separately and retain classical results. They demonstrated examples on a superconducting processor with up to 40 qubits~\cite{HuangLearning2022}. The advantage concerns the number of experimental repetitions for these tasks. In 2026, Seif and collaborators reported entanglement-assisted characterization of Pauli noise processes, including hypothesis tests on up to 64 qubits and characterization of intrinsic gate noise on up to 16 qubits~\cite{Seif2026}. Such measurements can help diagnose the physical noise affecting quantum processors.
+
+Quantum-state characterization, Hamiltonian and process learning, and the calibration of quantum devices are natural application areas for quantum learning. The joint-measurement example shows how the quantum-mechanical structure of the input can directly change the information acquired in an experiment.
+
 \section{Perspective: Quantum Models for Learning}
 
 We have developed two ways of constructing learning models using quantum states. A parameterized quantum circuit produces a prediction by measuring an observable, and its gate angles are fitted to examples. A quantum kernel method uses overlaps of encoded states as similarities and constructs predictions from those similarities. For inputs supplied as quantum states, physically meaningful observables can provide the features for a learning problem.
 
-These examples use the same basic quantum-mechanical tools: state preparation, unitary evolution, tensor products, density matrices, and measurement. A learning task supplies the input, target and loss; quantum mechanics supplies a way to evaluate the prediction or its features. This connection is also the starting point for more advanced quantum models, including quantum convolutional circuits and quantum generative models~\cite{Cerezo2021,Abbas2021}.
+These examples use the same basic quantum-mechanical tools: state preparation, unitary evolution, tensor products, density matrices, and measurement. A learning task supplies the input, target and loss; quantum mechanics supplies a way to evaluate the prediction or its features. The central research question is when a quantum feature calculation or a coherent measurement yields a more efficient learning procedure. The two examples of quantum kernels and joint measurements illustrate computational cost and experimental sample cost, respectively. More advanced models, including quantum convolutional circuits and quantum generative models, build on the same connection~\cite{Cerezo2021,Abbas2021}.
 
 \subsection*{Further reading: concentration in the Hilbert space}
 

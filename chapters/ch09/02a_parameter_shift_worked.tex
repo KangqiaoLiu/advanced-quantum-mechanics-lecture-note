@@ -209,3 +209,21 @@ f_\alpha(\pi/2)=\tfrac12 K(\pi/2,0)+0\cdot K(\pi/2,\pi)=\tfrac14.
 This example illustrates the full sequence from encoding to kernel measurements, coefficient fitting and prediction. Larger feature maps can be constructed using multiqubit gates~\cite{Havlicek2019}.
 
 \interactiveguide{IC-09-05}{Quantum kernel geometry}{After calculating the one-qubit kernel, generate a small quantum kernel matrix. Compare overlap probabilities, matrix eigenvalues and the analytic kernel values.}
+
+\subsection*{4) Why calculate a kernel with a quantum processor?
+
+The overlap circuit gives us a way of calculating an inner product without explicitly storing its feature vectors. To see the scale of the representation, expand a general encoded state as
+\begin{equation}
+\ket{\phi(x)}=\sum_{b\in\{0,1\}^n}c_b(x)\ket b.
+\end{equation}
+There are $2^n$ basis strings $b$. The density operator contains the products $c_b(x)c_{b'}(x)^*$, and the corresponding real space of Hermitian feature matrices has dimension $4^n$. The kernel can be written as
+\begin{equation}
+K(x,x')=\left|\sum_b c_b(x')^*c_b(x)\right|^2.
+\end{equation}
+The amplitudes are summed before taking the squared modulus, so their relative phases influence the kernel. For example, $(\ket0+\ket1)/\sqrt2$ and $(\ket0-\ket1)/\sqrt2$ have the same computational-basis probabilities, yet their overlap is zero. A direct state-vector calculation stores $2^n$ complex amplitudes. On a quantum device the overlap circuit estimates this scalar by measuring $n$ qubits. If the two encoding circuits can be implemented efficiently, this gives a possible route to computing features that are expensive to evaluate classically.
+
+The useful question is how the total cost scales for a kernel that is suited to the target function. Our one-qubit kernel has an elementary cosine formula; even some many-qubit circuits have efficient classical descriptions. For other feature maps a computational advantage is possible. In 2021, Liu, Arunachalam and Temme proved a quantum speed-up for a specific supervised classification problem using a quantum kernel, under the classical hardness assumption for discrete logarithms and with a fault-tolerant quantum computer~\cite{LiuArunachalamTemme2021}. Discrete logarithms provide a family of mathematical problems believed to be difficult for efficient classical algorithms. This result establishes a concrete setting in which the quantum feature calculation matters to learning.
+
+For either a kernel or a trainable circuit, the benefit depends on the cost of preparing states, evaluating the predictions accurately, and learning the required function. We next examine the measurement and optimization costs of parameterized circuits.
+
+

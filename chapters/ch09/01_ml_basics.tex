@@ -2,6 +2,8 @@
 
 Suppose we are given measurements of a physical system at different control settings, and we want to predict the result at a setting that we have yet to measure. We can construct a mathematical model with adjustable parameters, fit it to the available measurements, and use the fitted model to make predictions. This is a basic example of supervised machine learning. In this chapter we will build such a model using a quantum circuit. The physical ingredients are the quantum states, unitary evolution and measurements studied earlier in this course.
 
+Why use quantum mechanics in a learning algorithm? There are two motivations. A quantum processor can generate features of classical inputs using interference and correlations among qubits. A suitable feature calculation may be much cheaper on the quantum processor than on a classical computer. In experiments on quantum matter, the input may itself be an unknown quantum state. Keeping that state coherent until a suitable joint measurement can reveal information with fewer experimental repetitions. We will return to both motivations with concrete examples after developing the learning procedure.
+
 \subsection*{1) A dataset, a prediction and a loss function}
 
 Let the dataset contain $M$ examples,
@@ -281,4 +283,4 @@ f_\theta(x)=\cos(x^{(1)}+\theta_1)\cos(x^{(2)}+\theta_2).
 \end{equation}
 The two parameters control the dependence on the two input components.
 
-We have evaluated predictions and trained an analytically soluble circuit. For general circuits we need a way to obtain these expectations and their derivatives using measurements.
+The one-qubit cosine and the two-bit XOR rule are simple classical functions, which make them useful for checking our circuit calculations. With more qubits, unitary evolution can create entangled superpositions with many interfering amplitudes. We are interested in finding prediction functions that exploit this structure efficiently for a particular learning task. To train such circuits on a quantum processor, we next need a way to obtain their expectations and derivatives using measurements.
