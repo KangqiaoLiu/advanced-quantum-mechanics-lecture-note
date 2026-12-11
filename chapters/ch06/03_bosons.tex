@@ -21,11 +21,23 @@ An operation which removes a particle takes us from the $N$-particle space to th
 \begin{equation}
 \boxed{\mathcal F_{\mathrm B}=\bigoplus_{N=0}^{\infty}\mathcal H_N^{(\mathrm B)}.}
 \end{equation}
-Different sectors are orthogonal. The normalized zero-particle state is the vacuum $\ket0=\ket{0,0,\ldots}$. It is not the zero vector. A Hamiltonian may conserve particle number even though we work in Fock space: removing and then adding particles can represent a process which preserves the total number.
+For example, with two available orbitals the one-particle sector contains $\ket{1,0}_{\mathrm B},\ket{0,1}_{\mathrm B}$ and the two-particle sector contains $\ket{2,0}_{\mathrm B},\ket{1,1}_{\mathrm B},\ket{0,2}_{\mathrm B}$. The direct sum places all these states in one space without identifying states of different particle numbers. Different sectors are orthogonal. The normalized zero-particle state is the vacuum $\ket0=\ket{0,0,\ldots}$. It is not the zero vector. A Hamiltonian may conserve particle number even though we work in Fock space: removing and then adding particles can represent a process which preserves the total number.
 
 \subsection*{2) Deriving the annihilation operator}
 
-Consider a normalized symmetric $N$-particle state $\ket{\Psi_N}$. The partial inner product \({}_1\bra i\ket{\Psi_N}\) contracts its first tensor factor with orbital $i$, leaving an $(N-1)$-particle symmetric ket. Its squared norm is the probability of finding the first factor in $i$. Since all $N$ factors are equivalent,
+We first recall the partial inner product used in composite systems. Acting with a bra on only the first factor of a product gives
+\begin{equation}
+({}_1\bra i\otimes\mathbf1_2)(\ket j_1\otimes\ket k_2)
+=\braket ij\ket k_2=\delta_{ij}\ket k_2.
+\end{equation}
+In particular, for the normalized symmetric state with one particle in each of two distinct orbitals,
+\begin{equation}
+{}_1\bra i\frac{\ket{i,j}+\ket{j,i}}{\sqrt2}
+=\frac{\ket j_2}{\sqrt2}.
+\end{equation}
+We keep only terms whose first factor is $i$, remove that factor, and retain their coefficients. This is a linear operation, so it also works on arbitrary superpositions.
+
+For a normalized symmetric $N$-particle state $\ket{\Psi_N}$, the notation \({}_1\bra i\ket{\Psi_N}\) means contraction of the first factor with $\bra i$, with identity on all remaining factors. It leaves an $(N-1)$-particle symmetric ket. Its squared norm equals $\mel{\Psi_N}{\ket i_1\bra i_1}{\Psi_N}$, because the adjoint of the partial bra inserts $\ket i$ in the first factor. This is the probability associated with the projector onto orbital $i$ in that factor. The label 1 is a mathematical choice; we are not proposing a measurement of an individual particle identity. Since all $N$ factors are equivalent, this expectation is the same for every factor, and
 \begin{equation}
 \mel{\Psi_N}{\sum_{\alpha=1}^N\ket i_\alpha\bra i_\alpha}{\Psi_N}
 =N\|{}_1\bra i\ket{\Psi_N}\|^2 .
@@ -36,7 +48,12 @@ The left side is the expected total number in orbital $i$. This motivates defini
 \qquad \op a_i\ket0=0 .
 \label{eq:boson-annihilation-contraction}
 \end{equation}
-The remaining factors are relabeled $1,\ldots,N-1$. The factor $\sqrt N$ makes the squared norm of the result the expected occupation of the orbital.
+The remaining factors are relabeled $1,\ldots,N-1$. The factor $\sqrt N$ makes the squared norm of the result the expected occupation of the orbital. Thus, in the preceding two-particle example,
+\begin{equation}
+\op a_i\frac{\ket{i,j}+\ket{j,i}}{\sqrt2}
+=\sqrt2\frac{\ket j}{\sqrt2}=\ket j.
+\end{equation}
+This is a linear operator definition, not a normalized state-update rule for a measurement.
 
 Let us apply this definition to an occupation state with $n_i\ge1$. Its normalized symmetric ket contains $D=N!/\prod_j n_j!$ distinct ordered products, each with coefficient $1/\sqrt D$. The products that survive the contraction are those whose first orbital is $i$. Their number is
 \begin{equation}
@@ -70,13 +87,21 @@ The final normalized state has one particle in each orbital. The coefficient $\s
 
 \subsection*{3) Deriving the creation operator from its adjoint}
 
-Define $\op a_i^\dagger$ as the adjoint of $\op a_i$. Work on the span of finite occupation basis states, where all the following operations are defined. Suppressing unchanged occupations and using the adjoint definition,
+Define $\op a_i^\dagger$ as the adjoint of $\op a_i$. Work on the span of finite occupation basis states, where all the following operations are defined. Fix all occupations other than $n_i$ and use $\ket{\ldots,n,\ldots}_{\mathrm B}$ to denote the state with $n$ particles in orbital $i$ and these fixed occupations elsewhere. Using the adjoint definition,
 \begin{equation}
-\mel m{\op a_i^\dagger}n
-=\bigl(\mel n{\op a_i}m\bigr)^*
+{}_{\mathrm B}\mel{\ldots,m,\ldots}{\op a_i^\dagger}{\ldots,n,\ldots}_{\mathrm B}
+=\bigl({}_{\mathrm B}\mel{\ldots,n,\ldots}{\op a_i}{\ldots,m,\ldots}_{\mathrm B}\bigr)^*
 =\sqrt m\,\delta_{n,m-1}.
 \end{equation}
-Here $m,n$ label the occupation of orbital $i$. The only nonzero coefficient occurs for $m=n+1$. Expanding the output in the occupation basis therefore gives
+Here $m,n$ label the occupation of orbital $i$. Matrix elements with any other occupation changed vanish. The only nonzero coefficient occurs for $m=n+1$. Inserting the occupation basis in this fixed-occupation subspace gives
+\begin{equation}
+\begin{aligned}
+\op a_i^\dagger\ket{\ldots,n,\ldots}_{\mathrm B}
+&=\sum_{m=0}^{\infty}\ket{\ldots,m,\ldots}_{\mathrm B}\sqrt m\,\delta_{n,m-1}\\
+&=\sqrt{n+1}\ket{\ldots,n+1,\ldots}_{\mathrm B}.
+\end{aligned}
+\end{equation}
+Writing the occupation of orbital $i$ explicitly as $n_i$ gives
 \begin{equation}
 \boxed{\op a_i^\dagger\ket{\ldots,n_i,\ldots}_{\mathrm B}
 =\sqrt{n_i+1}\ket{\ldots,n_i+1,\ldots}_{\mathrm B}.}

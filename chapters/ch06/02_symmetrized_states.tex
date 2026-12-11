@@ -37,7 +37,7 @@ For $N$ particles the analog of adding both two-particle assignments is to add a
 \chi_+(P)=1,\qquad \chi_-(P)=\operatorname{sgn}(P),\qquad
 \op{\mathcal P}_\pm=\frac1{N!}\sum_{P\in S_N}\chi_\pm(P)\op P .
 \end{equation}
-The factor $1/N!$ is chosen to make the operator a projector, not to normalize an arbitrary output ket. Both sign functions satisfy $\chi_\pm(PQ)=\chi_\pm(P)\chi_\pm(Q)$ and $\chi_\pm(P^{-1})=\chi_\pm(P)$.
+Why the prefactor $1/N!$? If a state already has the desired symmetry, then $\op P\ket\Psi=\chi_\pm(P)\ket\Psi$. Every term of the signed sum is therefore $\chi_\pm(P)^2\ket\Psi=\ket\Psi$. The sum contains $N!$ terms, so the prefactor makes the operator leave such a state unchanged. It is chosen to make an orthogonal projector, not to normalize an arbitrary output ket. Both sign functions satisfy $\chi_\pm(PQ)=\chi_\pm(P)\chi_\pm(Q)$ and $\chi_\pm(P^{-1})=\chi_\pm(P)$.
 
 To check that the output has the required exchange symmetry, multiply by a permutation $\op Q$ and set $R=QP$. As $P$ runs through the group, so does $R$:
 \begin{equation}
@@ -99,13 +99,13 @@ Equivalently it equals $\op{\mathcal S}_+\ket{i_1,\ldots,i_N}/\sqrt{\prod_i n_i!
 
 For fermions we add the permutations with signs. Suppose the original list contains two identical orbitals in factors $\alpha,\beta$. Then $\op P_{\alpha\beta}\ket{i_1,\ldots,i_N}=\ket{i_1,\ldots,i_N}$. Each term in the signed sum can be paired with the term indexed by $PP_{\alpha\beta}$: their kets are identical, but their signs are opposite. Every pair cancels, and the entire antisymmetrization vanishes.
 
-If all orbitals are distinct, the $N!$ permuted products are orthogonal. Their coefficients have modulus one, so the squared norm of the signed sum is $N!$. Choose the order $i_1<\cdots<i_N$ once and for all, and define
+If all orbitals are distinct, the $N!$ permuted products are orthogonal. Their coefficients have modulus one, so the squared norm of the signed sum is $N!$. Choose the order $i_1<\cdots<i_N$ once and for all. Define the occupation list by $n_r=1$ if orbital $r$ belongs to this list and $n_r=0$ otherwise. Using the same occupation-number notation as for bosons, the normalized state is
 \begin{equation}
-\boxed{\ket{i_1,\ldots,i_N}_{\mathrm F}
+\boxed{\ket{\{n_r\}}_{\mathrm F}
 =\frac1{\sqrt{N!}}\sum_P\operatorname{sgn}(P)\op P\ket{i_1,\ldots,i_N}.}
 \label{eq:normalized-fermion-permutation}
 \end{equation}
-Reordering the list changes only the sign of the state according to the parity of that reordering. A fixed order therefore fixes the otherwise arbitrary phase of every occupation basis vector.
+Reordering the input orbital list changes the sign of the permutation sum according to the parity of the reordering. The increasing-order convention fixes the phase of each occupation basis vector. Throughout this chapter an unsubscripted multi-entry ket denotes an ordered tensor product, whereas a ket with subscript $\mathrm B$ or $\mathrm F$ contains occupation numbers. For instance, $\ket{1,0,1}_{\mathrm F}$ means orbitals 1 and 3 are occupied, with all unlisted occupations zero; it is a two-particle state, not a three-factor tensor product.
 
 Let $\varphi_i(x)=\braket{x}{i}$, where $x$ denotes the full one-particle coordinate. Project the antisymmetric ket onto $\bra{x_1,\ldots,x_N}$. For $N=2$ this gives
 \begin{equation}
@@ -126,6 +126,15 @@ Rows correspond to coordinates and columns to orbitals. Swapping rows exchanges 
 
 \subsection*{5) From orbital lists to occupation numbers}
 
-Different occupation lists have no ordered product in common, so the corresponding normalized states are orthogonal. To see completeness, expand any physical state in the full ordered tensor-product basis and apply the appropriate symmetry projector to both sides. The projected basis vectors are either zero or multiples of the normalized states constructed above. Thus these states span their respective physical sectors.
+Different occupation lists have no ordered product in common, so the corresponding normalized states are orthogonal. To see completeness, let $\ket\Psi$ be a physical state in one of the symmetry sectors. Expand it using the ordered tensor-product basis and then apply the appropriate projector:
+\begin{equation}
+\begin{aligned}
+\ket\Psi&=\sum_{i_1,\ldots,i_N}c_{i_1,\ldots,i_N}\ket{i_1,\ldots,i_N},\\
+\ket\Psi=\op{\mathcal P}_\pm\ket\Psi
+&=\sum_{i_1,\ldots,i_N}c_{i_1,\ldots,i_N}
+\op{\mathcal P}_\pm\ket{i_1,\ldots,i_N}.
+\end{aligned}
+\end{equation}
+Every projected basis vector is either zero or a multiple of one of the normalized states constructed above. Thus these states span their respective physical sectors.
 
 For bosons $n_i$ can be any nonnegative integer; for fermions $n_i=0,1$. In either case the list $\{n_i\}$ determines the physical basis state, with the fixed orbital-order convention for fermions. We no longer need to say which labeled particle occupies a particular orbital. The next section uses this description to construct operators that add and remove occupation from an orbital.

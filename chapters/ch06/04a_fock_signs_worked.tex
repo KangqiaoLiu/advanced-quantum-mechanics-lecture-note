@@ -52,15 +52,15 @@ Now create in mode 2:
 The two minus signs cancel. The matrix element between the initial and final states is therefore $t_{23}$ for this term. The reverse process is obtained by taking the adjoint.
 
 \paragraph{Example 3: direct and exchange contributions to the energy of two fermions.}
-Take two distinct orbitals $i<j$. In the labeled tensor-product space their normalized antisymmetric state is
+Take two distinct orbitals $i<j$, with occupations $n_i=n_j=1$ and all other $n_r=0$. In the labeled tensor-product space the corresponding normalized antisymmetric state is
 \begin{equation}
-\ket{i,j}_{\mathrm F}=\frac{\ket{i,j}-\ket{j,i}}{\sqrt2}
+\ket{\{n_r\}}_{\mathrm F}=\frac{\ket{i,j}-\ket{j,i}}{\sqrt2}
 =\op a_i^\dagger\op a_j^\dagger\ket0.
 \end{equation}
 The first equality uses the ordered tensor-product basis, and the last equality uses the canonical Fock representation of the same physical state. Since there are two particles, the interaction is just $\op v_{12}$. Expanding the bra and ket gives
 \begin{equation}
 \begin{aligned}
-{}_{\mathrm F}\mel{i,j}{\op v_{12}}{i,j}_{\mathrm F}
+{}_{\mathrm F}\mel{\{n_r\}}{\op v_{12}}{\{n_r\}}_{\mathrm F}
 &=\tfrac12\bigl(V_{ij;ij}-V_{ij;ji}-V_{ji;ij}+V_{ji;ji}\bigr)\\
 &=V_{ij;ij}-V_{ij;ji}.
 \end{aligned}
@@ -72,11 +72,11 @@ Only two annihilation sequences can remove both particles without giving zero: $
 \begin{aligned}
 \op a_j\op a_i\op a_i^\dagger\op a_j^\dagger\ket0
 &=\op a_j\op a_j^\dagger\ket0=\ket0,\\
-\op a_i\op a_j\ket{i,j}_{\mathrm F}
-&=-\op a_j\op a_i\ket{i,j}_{\mathrm F}=-\ket0.
+\op a_i\op a_j\ket{\{n_r\}}_{\mathrm F}
+&=-\op a_j\op a_i\ket{\{n_r\}}_{\mathrm F}=-\ket0.
 \end{aligned}
 \end{equation}
-Similarly, $\op a_i^\dagger\op a_j^\dagger\ket0=\ket{i,j}_{\mathrm F}$ and $\op a_j^\dagger\op a_i^\dagger\ket0=-\ket{i,j}_{\mathrm F}$. To obtain a nonzero diagonal matrix element, creation must restore the two original orbitals. There are exactly four contributions:
+Similarly, $\op a_i^\dagger\op a_j^\dagger\ket0=\ket{\{n_r\}}_{\mathrm F}$ and $\op a_j^\dagger\op a_i^\dagger\ket0=-\ket{\{n_r\}}_{\mathrm F}$. To obtain a nonzero diagonal matrix element, creation must restore the two original orbitals. There are exactly four contributions:
 \begin{equation}
 \begin{array}{c|c|c}
 \text{Integral} & \text{Operator product} & \text{Expectation}\\\hline
@@ -86,6 +86,6 @@ V_{ji;ij}&\op a_j^\dagger\op a_i^\dagger\op a_j\op a_i &-1\\
 V_{ji;ji}&\op a_j^\dagger\op a_i^\dagger\op a_i\op a_j &+1
 \end{array}
 \end{equation}
-Multiplying by the factor $1/2$ in Eq.~\eqref{eq:second-quantized-two-body} gives exactly $V_{ij;ij}-V_{ij;ji}$. For two bosons in distinct orbitals, the corresponding four operator signs are all positive and the result is $V_{ij;ij}+V_{ij;ji}$, in agreement with expanding the normalized symmetric state. Thus the difference between the two statistics arises directly from the commutation or anticommutation rules. The same unsymmetrized integrals and the same prefactor apply to both.
+Multiplying by the factor $1/2$ in Eq.~\eqref{eq:second-quantized-two-body} gives exactly $V_{ij;ij}-V_{ij;ji}$. For two bosons in distinct orbitals the same four operator products each have expectation $+1$: each annihilation removes a particle from a singly occupied orbital and each creation inserts into an empty orbital, giving unit coefficients. The result is $V_{ij;ij}+V_{ij;ji}$, in agreement with expanding the normalized symmetric state. Thus the difference between the two statistics arises directly from the commutation or anticommutation rules. The same unsymmetrized integrals and the same prefactor apply to both.
 
 \interactiveguide{IC-06-04}{Fermionic ordering signs}{After the explicit sign calculation, change the occupations and the order of the fermionic operators. Count the occupied lower-index modes and verify the signs and final occupation state.}
